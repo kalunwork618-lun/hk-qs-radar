@@ -446,10 +446,10 @@ export function HongKongTenderMap({
           <div style="font-size:12px;font-weight:600;line-height:1.35;color:#0F172A;margin-bottom:6px;">
             ${escapeHtml(tender.title)}
           </div>
-          <div style="font-size:11px;color:#475569;line-height:1.5;">
-            <div>📍 ${escapeHtml(coords.districtZh)}</div>
-            <div>💰 估計金額：<strong>${escapeHtml(formatHKDMillions(tender.estimatedValueHKD))}</strong></div>
-            <div>⏰ 截標：${escapeHtml(formatDateShort(tender.closingDate))}（${escapeHtml(tender.status === "Awarded" ? "已批出" : countdown.label)}）</div>
+          <div style="font-size:11px;color:#475569;line-height:1.6;">
+            <div style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(coords.districtZh)}</span></div>
+            <div style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>估計金額：<strong style="color:#0F172A;">${escapeHtml(formatHKDMillions(tender.estimatedValueHKD))}</strong></span></div>
+            <div style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>截標：${escapeHtml(formatDateShort(tender.closingDate))}（${escapeHtml(tender.status === "Awarded" ? "已批出" : countdown.label)}）</span></div>
           </div>
         </div>
       `;

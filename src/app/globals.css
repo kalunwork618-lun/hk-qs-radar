@@ -35,6 +35,13 @@
     outline: 2px solid #0284c7;
     outline-offset: 2px;
   }
+
+  button,
+  a,
+  select,
+  input {
+    touch-action: manipulation;
+  }
 }
 
 .tabular-nums {

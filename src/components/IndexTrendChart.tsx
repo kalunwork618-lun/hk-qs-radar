@@ -197,7 +197,24 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
           </div>
         </div>
 
-        <div className="w-full overflow-x-auto">
+        <div
+          className="w-full overflow-x-auto rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
+          tabIndex={0}
+          aria-label="12 個月建築造價與物料指數折線圖，可使用鍵盤左右方向鍵切換檢視月份"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              setHoverIdx((prev) =>
+                Math.max(0, (prev ?? months.length - 1) - 1)
+              );
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              setHoverIdx((prev) =>
+                Math.min(months.length - 1, (prev ?? months.length - 1) + 1)
+              );
+            }
+          }}
+        >
           <svg
             viewBox={`0 0 ${width} ${height}`}
             className="h-auto w-full min-w-[580px] select-none"
@@ -255,13 +272,21 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
               />
             )}
 
-            {/* Series polylines & dots */}
-            {chartData.plotted.map(({ series: s, values }) => {
+            {/* Series polylines & dots (distinct dash patterns for colorblind accessibility) */}
+            {chartData.plotted.map(({ series: s, values }, seriesIdx) => {
               const pathD = values
                 .map((v, i) => `${i === 0 ? "M" : "L"} ${getX(i).toFixed(1)} ${getY(v).toFixed(1)}`)
                 .join(" ");
 
               const activeVal = values[activeHoverIdx];
+              const dashPattern =
+                seriesIdx === 0
+                  ? undefined
+                  : seriesIdx === 1
+                  ? "6 3"
+                  : seriesIdx === 2
+                  ? "2 3"
+                  : "8 3 2 3";
 
               return (
                 <g key={s.id}>
@@ -270,6 +295,7 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
                     fill="none"
                     stroke={s.color}
                     strokeWidth={2.25}
+                    strokeDasharray={dashPattern}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />

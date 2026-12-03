@@ -168,7 +168,7 @@ export function TenderRadarTable({
                 department: e.target.value as DepartmentCode | "ALL",
               })
             }
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-slate-900 focus:outline-none lg:col-span-2"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] lg:col-span-2"
           >
             <option value="ALL">所有部門 (7)</option>
             {DEPARTMENTS.map((dept) => (
@@ -187,7 +187,7 @@ export function TenderRadarTable({
                 category: e.target.value as TenderCategory | "ALL",
               })
             }
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-slate-900 focus:outline-none lg:col-span-2"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] lg:col-span-2"
           >
             <option value="ALL">所有工程類別</option>
             {CATEGORIES.map((cat) => (
@@ -206,7 +206,7 @@ export function TenderRadarTable({
                 status: e.target.value as TenderStatus | "ALL",
               })
             }
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-slate-900 focus:outline-none lg:col-span-2"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] lg:col-span-2"
           >
             <option value="ALL">所有狀態</option>
             {STATUSES.map((st) => (
@@ -225,7 +225,7 @@ export function TenderRadarTable({
                 contractType: e.target.value as ContractType | "ALL",
               })
             }
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-slate-900 focus:outline-none lg:col-span-2"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] lg:col-span-2"
           >
             <option value="ALL">所有合約形式</option>
             {CONTRACT_TYPES.map((ct) => (

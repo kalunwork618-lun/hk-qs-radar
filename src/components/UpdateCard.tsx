@@ -153,7 +153,7 @@ export function UpdateCard({
         <Link
           href={`/updates/${encodeURIComponent(update.id)}`}
           onClick={() => onOpenDetail?.(update.id)}
-          className="mt-3 block focus-visible:outline-none"
+          className="mt-3 block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2"
         >
           <h2
             className={`text-base font-bold leading-snug transition-colors group-hover:text-[#0284C7] sm:text-lg ${

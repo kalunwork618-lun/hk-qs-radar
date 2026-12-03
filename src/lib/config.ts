@@ -7,6 +7,7 @@
  * render with a blur overlay and membership upgrade prompt.
  */
 export const IS_PAYWALL_ENABLED = false;
+export const SHOW_AUTH_NAV_BUTTONS = false;
 
 export const SITE_NAME = "HKQS Pulse";
 export const SITE_NAME_ZH = "港測脈搏";

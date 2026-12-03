@@ -9,6 +9,7 @@ import {
   MapPin,
   RotateCcw,
   Search,
+  X,
 } from "lucide-react";
 import {
   formatDateShort,
@@ -138,14 +139,24 @@ export function TenderRadarTable({
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               id="tender-search-input"
-              type="search"
+              type="text"
               value={filters.q ?? ""}
               onChange={(e) =>
                 onChangeFilters({ ...filters, q: e.target.value })
               }
               placeholder="搜尋標書編號、工程名稱、地點或合約..."
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-8 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
             />
+            {filters.q && (
+              <button
+                type="button"
+                onClick={() => onChangeFilters({ ...filters, q: "" })}
+                aria-label="清除標書搜尋關鍵字"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
 
           <select
@@ -301,7 +312,114 @@ export function TenderRadarTable({
           </button>
         </div>
       ) : (
-        <div className="overflow-x-auto">
+        <>
+          {/* Mobile Ergonomic Card List (< md) — Zero Horizontal Scroll */}
+          <div className="divide-y divide-slate-100 md:hidden">
+            {items.map((tender) => {
+              const countdown = getClosingCountdown(tender.closingDate);
+              const isPending = bookmarkPendingId === tender.id;
+              const isFocused = focusedTenderId === tender.id;
+
+              return (
+                <div
+                  key={`mobile-${tender.id}`}
+                  onClick={() => onSelectTender(tender)}
+                  className={`cursor-pointer p-4 transition-colors ${
+                    isFocused ? "bg-sky-50/70" : "bg-white hover:bg-slate-50/80"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-mono text-xs font-bold text-[#0B1120]">
+                        {tender.tenderRef}
+                      </span>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700">
+                        {tender.department}
+                      </span>
+                      <span
+                        className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
+                          countdown.urgency === "critical"
+                            ? "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200"
+                            : countdown.urgency === "warning"
+                            ? "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200"
+                            : countdown.urgency === "closed"
+                            ? "bg-slate-100 text-slate-500"
+                            : "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200"
+                        }`}
+                      >
+                        {tender.status === "Awarded"
+                          ? "已批出"
+                          : countdown.label}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={isPending}
+                      aria-label={tender.bookmarked ? "取消追蹤" : "加入追蹤"}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleBookmark(tender.id);
+                      }}
+                      className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-sky-600 disabled:opacity-50"
+                    >
+                      <Bookmark
+                        className={`h-4 w-4 ${
+                          tender.bookmarked
+                            ? "fill-sky-600 text-sky-600"
+                            : "text-slate-300"
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  <h3 className="mt-1.5 text-sm font-semibold leading-snug text-[#0B1120]">
+                    {tender.title}
+                  </h3>
+
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-mono font-bold text-[#0B1120] tabular-nums">
+                      {formatHKDMillions(tender.estimatedValueHKD)}
+                    </span>
+                    <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
+                      {tender.contractType}
+                    </span>
+                    <span className="text-[11px] text-slate-500 tabular-nums">
+                      截標 {formatDateShort(tender.closingDate)}
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+                    {onLocateOnMap ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onLocateOnMap(tender);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 active:scale-[0.98]"
+                      >
+                        <MapPin className="h-3 w-3 text-rose-600" />
+                        {tender.location} · 地圖定位
+                      </button>
+                    ) : (
+                      <span className="text-xs text-slate-500">
+                        {tender.location}
+                      </span>
+                    )}
+
+                    <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#0284C7]">
+                      詳情
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop High-Density Table (md+) */}
+          <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[920px] border-collapse text-left">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -436,7 +554,8 @@ export function TenderRadarTable({
               })}
             </tbody>
           </table>
-        </div>
+          </div>
+        </>
       )}
     </section>
   );

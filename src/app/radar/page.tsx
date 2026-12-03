@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { FileSearch, Map as MapIcon } from "lucide-react";
+import { Map as MapIcon } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
 import { Navbar } from "@/components/Navbar";
+import { RadarFeedClient } from "@/components/RadarFeedClient";
 import { StatsBar } from "@/components/StatsBar";
-import { Button } from "@/components/ui/button";
-import { UpdateCard } from "@/components/UpdateCard";
 import {
   filterAndSortUpdates,
   getAllUpdates,
@@ -59,7 +58,7 @@ export default async function RadarPage({ searchParams }: RadarPageProps) {
             </div>
             <Link
               href="/tenders"
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#0B1120] shadow-sm transition-colors hover:bg-[#FBBF24]"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#0B1120] shadow-sm transition-all hover:bg-[#FBBF24] active:scale-[0.98]"
             >
               <MapIcon className="h-3.5 w-3.5" />
               前往公務招標 3D 地圖
@@ -85,31 +84,8 @@ export default async function RadarPage({ searchParams }: RadarPageProps) {
           />
         </Suspense>
 
-        {/* Feed List */}
-        <section aria-label="法例與技術更新清單" className="space-y-3.5">
-          {filteredUpdates.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500">
-                <FileSearch className="h-5 w-5" />
-              </div>
-              <h2 className="mt-3 text-base font-semibold text-slate-900">
-                找不到符合條件的更新項目
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                請嘗試更改搜尋關鍵字、放寬部門或工種篩選條件。
-              </p>
-              <Link href="/radar" className="mt-4 inline-block">
-                <Button type="button" variant="default" size="sm">
-                  重設所有篩選條件
-                </Button>
-              </Link>
-            </div>
-          ) : (
-            filteredUpdates.map((update) => (
-              <UpdateCard key={update.id} update={update} />
-            ))
-          )}
-        </section>
+        {/* Interactive Feed List + Quick Peek Drawer + Saved/Unread Filters */}
+        <RadarFeedClient updates={filteredUpdates} />
       </main>
 
       <footer className="mt-12 border-t border-[#1E293B] bg-[#0F172A] text-slate-300">

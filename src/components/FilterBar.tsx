@@ -2,7 +2,13 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpDown, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
+import {
+  ArrowUpDown,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -89,21 +95,34 @@ export function FilterBar({
   return (
     <section
       aria-label="多維篩選欄"
-      className="rounded-xl border border-slate-200/90 bg-white/95 p-4 shadow-sm backdrop-blur-sm lg:sticky lg:top-[68px] lg:z-30"
+      className="rounded-xl border border-slate-200/90 bg-white/95 p-3.5 shadow-sm backdrop-blur-sm lg:sticky lg:top-[68px] lg:z-30"
     >
       {/* Row 1: Search, Source Toggle, Dept Select, Sort */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-        {/* Keyword Search */}
+      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
+        {/* Keyword Search with instant clear button */}
         <div className="relative md:col-span-4">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <Input
             id="radar-search-input"
-            type="search"
+            type="text"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="搜尋標題、編號 (如 PNRC 85) 或摘要..."
-            className="pl-9"
+            className="pl-9 pr-8"
           />
+          {searchText && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchText("");
+                pushFilters({ q: "" });
+              }}
+              aria-label="清除關鍵字"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
 
         {/* Source Type Toggle */}
@@ -120,7 +139,7 @@ export function FilterBar({
                 type="button"
                 onClick={() => pushFilters({ source: opt.value })}
                 className={cn(
-                  "flex-1 rounded-md px-2 py-1 text-xs font-semibold transition-all",
+                  "flex-1 rounded-md px-2 py-1 text-xs font-semibold transition-all active:scale-[0.98]",
                   active
                     ? "bg-[#0B1120] text-[#FBBF24] shadow-sm"
                     : "text-slate-600 hover:text-slate-900"
@@ -170,10 +189,10 @@ export function FilterBar({
         </div>
       </div>
 
-      {/* Row 2: Trade Pill Filters + Result Summary */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
+      {/* Row 2: Mobile horizontal-scroll / Desktop wrapped Trade Pills + Result Summary */}
+      <div className="mt-2.5 flex flex-col gap-2 border-t border-slate-100 pt-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <span className="mr-0.5 inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-slate-500">
             <SlidersHorizontal className="h-3 w-3 text-[#D97706]" />
             工種：
           </span>
@@ -181,7 +200,7 @@ export function FilterBar({
             type="button"
             onClick={() => pushFilters({ trade: "ALL" })}
             className={cn(
-              "rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors",
+              "shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold transition-all active:scale-[0.98]",
               !filters.trade || filters.trade === "ALL"
                 ? "border-[#0B1120] bg-[#0B1120] text-[#FBBF24]"
                 : "border-slate-200 bg-white text-slate-600 hover:border-[#0284C7]/40 hover:text-slate-900"
@@ -199,7 +218,7 @@ export function FilterBar({
                   pushFilters({ trade: active ? "ALL" : trade })
                 }
                 className={cn(
-                  "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+                  "shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium transition-all active:scale-[0.98]",
                   active
                     ? "border-[#0B1120] bg-[#0B1120] font-semibold text-[#FBBF24]"
                     : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-[#0284C7]/50 hover:bg-sky-50/50 hover:text-[#0B1120]"
@@ -211,7 +230,7 @@ export function FilterBar({
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex shrink-0 items-center justify-between gap-2 text-xs text-slate-500 sm:justify-end">
           <span className="tabular-nums">
             {isPending ? "更新中..." : `顯示 ${filteredCount} / ${totalCount} 則`}
           </span>

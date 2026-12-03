@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   Bookmark,
   Building2,
   CalendarClock,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
   FileText,
   MapPin,
@@ -33,6 +35,12 @@ export function TenderDetailModal({
   onToggleBookmark,
   bookmarkPendingId,
 }: TenderDetailModalProps) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setCopied(false);
+  }, [tender?.id]);
+
   useEffect(() => {
     if (!tender) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -47,16 +55,41 @@ export function TenderDetailModal({
   const countdown = getClosingCountdown(tender.closingDate);
   const isPending = bookmarkPendingId === tender.id;
 
+  const handleCopySummary = async () => {
+    const text = [
+      `【HKQS Pulse 公務招標摘要】`,
+      `[${tender.department} · ${tender.departmentNameZh}] ${tender.tenderRef}`,
+      `工程名稱：${tender.title}`,
+      `估計金額：${formatHKDMillions(tender.estimatedValueHKD)} ｜ 合約：${tender.contractType}`,
+      `截標時間：${formatDateShort(tender.closingDate)} 12:00 HKT（${countdown.label}）`,
+      `地點：${tender.location}`,
+      `資格：${tender.contractorGroup}`,
+      `官方公告：${tender.sourceUrl}`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tender-modal-title"
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="animate-modal-in max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
@@ -213,32 +246,58 @@ export function TenderDetailModal({
           </div>
         </div>
 
-        <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/95 px-6 py-4">
-          <button
-            type="button"
-            disabled={isPending}
-            onClick={() => onToggleBookmark(tender.id)}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-              tender.bookmarked
-                ? "border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100"
-                : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
-            }`}
-          >
-            <Bookmark
-              className={`h-4 w-4 ${tender.bookmarked ? "fill-sky-600 text-sky-600" : ""}`}
-            />
-            {tender.bookmarked ? "已加入追蹤清單" : "加入追蹤清單"}
-          </button>
+        <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50/95 px-6 py-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={isPending}
+              onClick={() => onToggleBookmark(tender.id)}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.98] ${
+                tender.bookmarked
+                  ? "border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100"
+                  : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+              }`}
+            >
+              <Bookmark
+                className={`h-3.5 w-3.5 ${
+                  tender.bookmarked ? "fill-sky-600 text-sky-600" : ""
+                }`}
+              />
+              {tender.bookmarked ? "已追蹤" : "加入追蹤"}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.98] ${
+                copied
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                  : "border-slate-300 bg-white text-slate-700 hover:border-[#0284C7] hover:text-[#0B1120]"
+              }`}
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  已複製摘要 ✓
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 text-[#0284C7]" />
+                  複製招標摘要
+                </>
+              )}
+            </button>
+          </div>
 
           <div className="flex items-center gap-2">
             <a
               href={tender.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1120] px-4 py-2 text-xs font-bold text-[#FBBF24] transition-all hover:bg-[#1E293B] active:scale-[0.98]"
             >
               前往官方招標公告
-              <ExternalLink className="h-4 w-4" />
+              <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>

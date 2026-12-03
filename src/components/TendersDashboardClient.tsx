@@ -248,6 +248,8 @@ export function TendersDashboardClient({
         <KpiStrip
           tenderSummary={tenderSummary}
           indexSummary={indexSummary}
+          activeClosingSoon={filters.status === "Closing Soon"}
+          activeBookmarked={Boolean(filters.bookmarked)}
           onQuickFilterClosingSoon={() =>
             setFilters((prev) => ({
               ...DEFAULT_FILTERS,

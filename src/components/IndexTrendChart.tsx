@@ -117,21 +117,33 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
       aria-label="12 個月建築物料與造價指數走勢"
       className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6"
     >
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <div className="flex items-center gap-2">
-            <LineChart className="h-4 w-4 text-slate-700" />
-            <h2 className="text-base font-semibold text-slate-900">
-              12 個月物料價格與造價指數走勢 (Material & Cost Indices)
-            </h2>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <LineChart className="h-4 w-4 text-[#0284C7]" />
+              <h2 className="text-base font-semibold text-slate-900">
+                12 個月物料價格與造價指數走勢 (Material &amp; Cost Indices)
+              </h2>
+            </div>
+            <p className="mt-0.5 text-xs text-slate-500">
+              整合政府統計處表 E052、建築署 BPI／BSTPI 及建造業議會 CIC 工資數據，支援跨指標正規化比較
+            </p>
           </div>
-          <p className="mt-0.5 text-xs text-slate-500">
-            整合政府統計處表 E052、建築署 BPI／BSTPI 及建造業議會 CIC 工資數據，支援跨指標正規化比較
-          </p>
+
+          {activeTab !== "KEY" && (
+            <button
+              type="button"
+              onClick={() => setNormalized((prev) => !prev)}
+              className="shrink-0 self-start rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-all hover:bg-slate-50 active:scale-[0.98]"
+            >
+              {useNormalized ? "切換為原始數值" : "切換為基期=100"}
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5">
+        <div className="no-scrollbar overflow-x-auto pb-0.5">
+          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/90 p-0.5">
             {TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -140,9 +152,9 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
                   setActiveTab(tab.key);
                   setHiddenIds(new Set());
                 }}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-all ${
+                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.98] ${
                   activeTab === tab.key
-                    ? "bg-white text-slate-900 shadow-sm"
+                    ? "bg-[#0B1120] text-[#FBBF24] shadow-sm"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -150,16 +162,6 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
               </button>
             ))}
           </div>
-
-          {activeTab !== "KEY" && (
-            <button
-              type="button"
-              onClick={() => setNormalized((prev) => !prev)}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
-            >
-              {useNormalized ? "切換為原始數值" : "切換為基期=100"}
-            </button>
-          )}
         </div>
       </div>
 

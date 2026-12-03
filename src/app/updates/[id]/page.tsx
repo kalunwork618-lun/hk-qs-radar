@@ -8,6 +8,7 @@ import {
   Calculator,
   Calendar,
   CalendarClock,
+  ChevronLeft,
   ChevronRight,
   ExternalLink,
   FileWarning,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { PaywallGuard } from "@/components/PaywallGuard";
+import { UpdateDetailActions } from "@/components/UpdateDetailActions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -69,11 +71,22 @@ export default async function UpdateDetailPage({
   params,
 }: UpdateDetailPageProps) {
   const { id } = await params;
-  const update = await getUpdateById(decodeURIComponent(id));
+  const decodedId = decodeURIComponent(id);
+  const [update, allUpdates] = await Promise.all([
+    getUpdateById(decodedId),
+    getAllUpdates(),
+  ]);
 
   if (!update) {
     notFound();
   }
+
+  const currentIdx = allUpdates.findIndex((item) => item.id === update.id);
+  const prevUpdate = currentIdx > 0 ? allUpdates[currentIdx - 1] : null;
+  const nextUpdate =
+    currentIdx >= 0 && currentIdx < allUpdates.length - 1
+      ? allUpdates[currentIdx + 1]
+      : null;
 
   const effectiveStatus = getEffectiveDateStatus(update.effective_date);
   const deptLabel = getDepartmentLabel(update.department);
@@ -197,18 +210,21 @@ export default async function UpdateDetailPage({
             <Separator className="my-5" />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <Link href="/radar">
-                <Button type="button" variant="outline" size="sm">
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  返回情報列表
-                </Button>
-              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link href="/radar">
+                  <Button type="button" variant="outline" size="sm">
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    返回情報列表
+                  </Button>
+                </Link>
+                <UpdateDetailActions update={update} />
+              </div>
 
               <a
                 href={update.original_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-4 text-sm font-bold text-[#0B1120] shadow-sm transition-colors hover:bg-[#FBBF24]"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-4 text-sm font-bold text-[#0B1120] shadow-sm transition-all hover:bg-[#FBBF24] active:scale-[0.98]"
               >
                 <span>查看官方原文 PDF／網頁</span>
                 <ExternalLink className="h-4 w-4" />
@@ -312,6 +328,48 @@ export default async function UpdateDetailPage({
             </div>
           </CardContent>
         </Card>
+
+        {/* Prev / Next Update Sequential Navigation */}
+        {(prevUpdate || nextUpdate) && (
+          <nav
+            aria-label="上下則更新切換"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+          >
+            {prevUpdate ? (
+              <Link
+                href={`/updates/${encodeURIComponent(prevUpdate.id)}`}
+                className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-[#0284C7] hover:shadow-md active:scale-[0.99]"
+              >
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-[#0284C7]">
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  上一則更新 · {prevUpdate.ref_no}
+                </span>
+                <span className="mt-1 line-clamp-1 text-sm font-bold text-[#0B1120] group-hover:text-[#0284C7]">
+                  {prevUpdate.title}
+                </span>
+              </Link>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
+
+            {nextUpdate ? (
+              <Link
+                href={`/updates/${encodeURIComponent(nextUpdate.id)}`}
+                className="group flex flex-col items-end rounded-xl border border-slate-200 bg-white p-4 text-right shadow-sm transition-all hover:border-[#0284C7] hover:shadow-md active:scale-[0.99]"
+              >
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-[#0284C7]">
+                  下一則更新 · {nextUpdate.ref_no}
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </span>
+                <span className="mt-1 line-clamp-1 text-sm font-bold text-[#0B1120] group-hover:text-[#0284C7]">
+                  {nextUpdate.title}
+                </span>
+              </Link>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
+          </nav>
+        )}
 
         {/* Fixed Disclaimer */}
         <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-500">

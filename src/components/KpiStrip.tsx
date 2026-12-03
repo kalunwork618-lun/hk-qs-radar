@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   Bookmark,
   Briefcase,
+  Check,
   DollarSign,
   TrendingUp,
 } from "lucide-react";
@@ -13,6 +14,8 @@ import { IndicesApiResponse, TenderSummaryKpi } from "@/types/radar";
 interface KpiStripProps {
   tenderSummary: TenderSummaryKpi;
   indexSummary: IndicesApiResponse["summary"];
+  activeClosingSoon?: boolean;
+  activeBookmarked?: boolean;
   onQuickFilterClosingSoon: () => void;
   onQuickFilterBookmarked: () => void;
 }
@@ -20,6 +23,8 @@ interface KpiStripProps {
 export function KpiStrip({
   tenderSummary,
   indexSummary,
+  activeClosingSoon = false,
+  activeBookmarked = false,
   onQuickFilterClosingSoon,
   onQuickFilterBookmarked,
 }: KpiStripProps) {
@@ -39,19 +44,34 @@ export function KpiStrip({
           <span className="tabular-nums text-2xl font-bold tracking-tight text-[#0B1120]">
             {tenderSummary.openCount}
           </span>
-          <span className="text-xs text-slate-500">/ {tenderSummary.totalTenders} 份總計</span>
+          <span className="text-xs text-slate-500">
+            / {tenderSummary.totalTenders} 份總計
+          </span>
         </div>
         <p className="mt-1.5 text-xs text-slate-500">涵蓋 7 大工務部門及房委會</p>
       </div>
 
       <button
+        id="kpi-closing-soon-btn"
         type="button"
+        aria-pressed={activeClosingSoon}
         onClick={onQuickFilterClosingSoon}
-        className="group rounded-xl border border-amber-300/80 border-t-4 border-t-[#F59E0B] bg-amber-50/70 p-4 text-left shadow-sm transition-all hover:bg-amber-50 hover:shadow-md"
+        className={`group rounded-xl border border-t-4 border-t-[#F59E0B] p-4 text-left shadow-sm transition-all active:scale-[0.985] ${
+          activeClosingSoon
+            ? "border-[#F59E0B] bg-amber-100/80 ring-2 ring-[#F59E0B] ring-offset-2"
+            : "border-amber-300/80 bg-amber-50/70 hover:bg-amber-50 hover:shadow-md"
+        }`}
       >
-        <div className="flex items-center justify-between text-xs font-semibold text-amber-900">
+        <div className="flex items-center justify-between gap-1 text-xs font-semibold text-amber-900">
           <span>7 天內截標警示</span>
-          <AlertTriangle className="h-4 w-4 text-[#D97706]" />
+          {activeClosingSoon ? (
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#0B1120] px-2 py-0.5 text-[10px] font-bold text-[#FBBF24]">
+              <Check className="h-2.5 w-2.5" />
+              篩選中
+            </span>
+          ) : (
+            <AlertTriangle className="h-4 w-4 text-[#D97706]" />
+          )}
         </div>
         <div className="mt-2 flex items-baseline gap-2">
           <span className="tabular-nums text-2xl font-bold tracking-tight text-amber-950">
@@ -60,18 +80,31 @@ export function KpiStrip({
           <span className="text-xs font-semibold text-[#D97706]">份緊急標書</span>
         </div>
         <p className="mt-1.5 text-xs font-medium text-amber-800 group-hover:underline">
-          點擊篩選即將截標項目 →
+          {activeClosingSoon ? "點擊取消此篩選 ✕" : "點擊篩選即將截標項目 →"}
         </p>
       </button>
 
       <button
+        id="kpi-bookmarked-btn"
         type="button"
+        aria-pressed={activeBookmarked}
         onClick={onQuickFilterBookmarked}
-        className="group rounded-xl border border-sky-200/90 border-t-4 border-t-[#0284C7] bg-sky-50/50 p-4 text-left shadow-sm transition-all hover:bg-sky-50 hover:shadow-md"
+        className={`group rounded-xl border border-t-4 border-t-[#0284C7] p-4 text-left shadow-sm transition-all active:scale-[0.985] ${
+          activeBookmarked
+            ? "border-[#0284C7] bg-sky-100/75 ring-2 ring-[#0284C7] ring-offset-2"
+            : "border-sky-200/90 bg-sky-50/50 hover:bg-sky-50 hover:shadow-md"
+        }`}
       >
-        <div className="flex items-center justify-between text-xs font-semibold text-sky-900">
+        <div className="flex items-center justify-between gap-1 text-xs font-semibold text-sky-900">
           <span>個人追蹤清單</span>
-          <Bookmark className="h-4 w-4 text-[#0284C7]" />
+          {activeBookmarked ? (
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#0284C7] px-2 py-0.5 text-[10px] font-bold text-white">
+              <Check className="h-2.5 w-2.5" />
+              篩選中
+            </span>
+          ) : (
+            <Bookmark className="h-4 w-4 text-[#0284C7]" />
+          )}
         </div>
         <div className="mt-2 flex items-baseline gap-2">
           <span className="tabular-nums text-2xl font-bold tracking-tight text-[#0B1120]">
@@ -80,7 +113,7 @@ export function KpiStrip({
           <span className="text-xs text-sky-800">份重點跟進</span>
         </div>
         <p className="mt-1.5 text-xs font-medium text-[#0284C7] group-hover:underline">
-          切換至追蹤清單檢視 →
+          {activeBookmarked ? "點擊顯示全部標書 ✕" : "切換至追蹤清單檢視 →"}
         </p>
       </button>
 
@@ -94,7 +127,9 @@ export function KpiStrip({
             {formatHKDMillions(tenderSummary.totalEstimatedValueHKD)}
           </span>
         </div>
-        <p className="mt-1.5 text-xs text-emerald-800/80">僅計算招標中及即將截標項目</p>
+        <p className="mt-1.5 text-xs text-emerald-800/80">
+          僅計算招標中及即將截標項目
+        </p>
       </div>
 
       <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-4 text-white shadow-sm transition-shadow hover:shadow-md">

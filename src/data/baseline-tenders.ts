@@ -1,3 +1,4 @@
+import { resolveTenderCoordinates } from "@/lib/hk-geo";
 import { DEPARTMENT_LABELS, DepartmentCode, TenderItem, TenderStatus } from "@/types/radar";
 
 function addDays(base: Date, days: number): Date {
@@ -378,7 +379,7 @@ export function buildBaselineTenders(referenceDate = new Date()): TenderItem[] {
     const closingDate = formatClosingHkIso(addDays(referenceDate, seed.closingDaysOffset));
     const status = deriveStatus(seed.closingDaysOffset, seed.explicitStatus);
 
-    return {
+    const baseItem: TenderItem = {
       id: seed.id,
       tenderRef: seed.tenderRef,
       title: seed.title,
@@ -400,6 +401,11 @@ export function buildBaselineTenders(referenceDate = new Date()): TenderItem[] {
       bookmarked: Boolean(seed.bookmarked),
       sourceMode: "fallback",
       updatedAt: nowIso,
+    };
+
+    return {
+      ...baseItem,
+      coordinates: resolveTenderCoordinates(baseItem),
     };
   });
 }

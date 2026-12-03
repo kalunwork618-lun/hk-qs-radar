@@ -1,4 +1,5 @@
 import { buildBaselineTenders } from "@/data/baseline-tenders";
+import { resolveTenderCoordinates } from "@/lib/hk-geo";
 import {
   DEPARTMENT_LABELS,
   DepartmentCode,
@@ -149,7 +150,7 @@ function createDepartmentTenderAdapter(config: DepartmentAdapterConfig): TenderS
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")}`;
 
-        return {
+        const liveItem: TenderItem = {
           id: slug,
           tenderRef,
           title: anchor.title,
@@ -171,6 +172,12 @@ function createDepartmentTenderAdapter(config: DepartmentAdapterConfig): TenderS
           bookmarked: false,
           sourceMode: "live",
           updatedAt: nowIso,
+        };
+        const coords = resolveTenderCoordinates(liveItem);
+        return {
+          ...liveItem,
+          location: coords.districtZh,
+          coordinates: coords,
         };
       });
 

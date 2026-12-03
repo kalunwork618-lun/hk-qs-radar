@@ -17,6 +17,7 @@ import {
   formatHKDMillions,
   getClosingCountdown,
 } from "@/lib/format";
+import { resolveTenderCoordinates } from "@/lib/hk-geo";
 import { CATEGORY_LABELS, STATUS_LABELS, TenderItem } from "@/types/radar";
 
 interface TenderDetailModalProps {
@@ -143,12 +144,28 @@ export function TenderDetailModal({
             </div>
 
             <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                <MapPin className="h-3.5 w-3.5" />
-                工程地點
+              <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500">
+                <span className="flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-rose-600" />
+                  工程地點
+                </span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${resolveTenderCoordinates(tender).lat},${resolveTenderCoordinates(tender).lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-[11px] font-medium text-sky-700 hover:underline"
+                >
+                  Google Maps
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               </div>
               <div className="mt-1.5 text-xs font-medium text-slate-800">
                 {tender.location}
+              </div>
+              <div className="mt-0.5 font-mono text-[10px] text-slate-500 tabular-nums">
+                {resolveTenderCoordinates(tender).districtZh} ·{" "}
+                {resolveTenderCoordinates(tender).lat.toFixed(4)}°N,{" "}
+                {resolveTenderCoordinates(tender).lng.toFixed(4)}°E
               </div>
             </div>
           </div>

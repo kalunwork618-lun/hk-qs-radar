@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { RefreshCw } from "lucide-react";
+import { HongKongTenderMap } from "@/components/HongKongTenderMap";
 import { Navbar } from "@/components/Navbar";
 import { IndexTrendChart } from "@/components/IndexTrendChart";
 import { KpiStrip } from "@/components/KpiStrip";
@@ -83,9 +84,20 @@ export function TendersDashboardClient({
 
   const [filters, setFilters] = useState<TenderFilterParams>(DEFAULT_FILTERS);
   const [selectedTenderId, setSelectedTenderId] = useState<string | null>(null);
+  const [focusedTenderId, setFocusedTenderId] = useState<string | null>(
+    initialTenders[0]?.id ?? null
+  );
   const [bookmarkPendingId, setBookmarkPendingId] = useState<string | null>(null);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [notice, setNotice] = useState<string | null>(null);
+
+  const handleLocateOnMap = (tender: TenderItem) => {
+    setFocusedTenderId(tender.id);
+    const mapEl = document.getElementById("tender-map");
+    if (mapEl) {
+      mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
 
   const filteredTenders = useMemo(
     () => filterAndSortTenders(tenders, filters),
@@ -248,13 +260,28 @@ export function TendersDashboardClient({
           }
         />
 
+        <HongKongTenderMap
+          tenders={filteredTenders}
+          focusedTenderId={focusedTenderId}
+          onFocusTender={setFocusedTenderId}
+          onOpenDetail={(tender) => {
+            setFocusedTenderId(tender.id);
+            setSelectedTenderId(tender.id);
+          }}
+        />
+
         <TenderRadarTable
           items={filteredTenders}
           totalCount={tenders.length}
           filters={filters}
           onChangeFilters={setFilters}
           onResetFilters={() => setFilters(DEFAULT_FILTERS)}
-          onSelectTender={(tender) => setSelectedTenderId(tender.id)}
+          onSelectTender={(tender) => {
+            setFocusedTenderId(tender.id);
+            setSelectedTenderId(tender.id);
+          }}
+          onLocateOnMap={handleLocateOnMap}
+          focusedTenderId={focusedTenderId}
           onToggleBookmark={handleToggleBookmark}
           bookmarkPendingId={bookmarkPendingId}
           exportUrlCsv={exportUrlCsv}

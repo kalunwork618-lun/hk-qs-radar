@@ -6,6 +6,7 @@ import {
   Download,
   FileJson,
   Filter,
+  MapPin,
   RotateCcw,
   Search,
 } from "lucide-react";
@@ -33,6 +34,8 @@ interface TenderRadarTableProps {
   onChangeFilters: (next: TenderFilterParams) => void;
   onResetFilters: () => void;
   onSelectTender: (tender: TenderItem) => void;
+  onLocateOnMap?: (tender: TenderItem) => void;
+  focusedTenderId?: string | null;
   onToggleBookmark: (tenderId: string) => void;
   bookmarkPendingId: string | null;
   exportUrlCsv: string;
@@ -76,6 +79,8 @@ export function TenderRadarTable({
   onChangeFilters,
   onResetFilters,
   onSelectTender,
+  onLocateOnMap,
+  focusedTenderId,
   onToggleBookmark,
   bookmarkPendingId,
   exportUrlCsv,
@@ -314,11 +319,15 @@ export function TenderRadarTable({
                 const countdown = getClosingCountdown(tender.closingDate);
                 const isPending = bookmarkPendingId === tender.id;
 
+                const isFocused = focusedTenderId === tender.id;
+
                 return (
                   <tr
                     key={tender.id}
                     onClick={() => onSelectTender(tender)}
-                    className="group cursor-pointer transition-colors hover:bg-slate-50/90"
+                    className={`group cursor-pointer transition-colors ${
+                      isFocused ? "bg-sky-50/70 hover:bg-sky-50" : "hover:bg-slate-50/90"
+                    }`}
                   >
                     <td
                       className="py-3.5 pl-5 pr-2 text-center"
@@ -354,10 +363,29 @@ export function TenderRadarTable({
                       <div className="font-medium leading-snug text-slate-900 group-hover:text-sky-900">
                         {tender.title}
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-500">
-                        <span>{tender.location}</span>
-                        <span className="text-slate-300">•</span>
-                        <span className="truncate">{tender.contractorGroup}</span>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500">
+                        {onLocateOnMap ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onLocateOnMap(tender);
+                            }}
+                            className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                              isFocused
+                                ? "border-sky-300 bg-sky-100 text-sky-900"
+                                : "border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800"
+                            }`}
+                          >
+                            <MapPin className="h-3 w-3 text-rose-600" />
+                            {tender.location} · 地圖定位
+                          </button>
+                        ) : (
+                          <span>{tender.location}</span>
+                        )}
+                        <span className="truncate text-[11px] text-slate-400">
+                          {tender.contractorGroup}
+                        </span>
                       </div>
                     </td>
 

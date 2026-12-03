@@ -27,6 +27,13 @@ export type TenderStatus = "Open" | "Closing Soon" | "Closed" | "Awarded";
 
 export type DataSourceMode = "live" | "fallback";
 
+export interface TenderCoordinates {
+  lat: number;
+  lng: number;
+  districtZh: string;
+  isTerritoryWide?: boolean;
+}
+
 export interface TenderItem {
   id: string;
   tenderRef: string;
@@ -42,6 +49,7 @@ export interface TenderItem {
   estimatedValueHKD: number; // HKD in millions
   contractorGroup: string;
   location: string;
+  coordinates?: TenderCoordinates;
   contactOfficer: string;
   sourceUrl: string;
   summary: string;

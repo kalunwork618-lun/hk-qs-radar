@@ -35,3 +35,13 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+.hk-qs-tender-pin {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
+}

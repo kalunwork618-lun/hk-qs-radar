@@ -1,3 +1,5 @@
+import { FetchLike } from "./types";
+
 export interface FetchTextResult {
   ok: boolean;
   status: number;
@@ -15,7 +17,7 @@ const DEFAULT_HEADERS: Record<string, string> = {
 export async function fetchWithTimeout(
   url: string,
   timeoutMs = 4500,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: FetchLike = fetch
 ): Promise<FetchTextResult> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

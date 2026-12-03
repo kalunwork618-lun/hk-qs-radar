@@ -6,10 +6,15 @@ import {
   TenderItem,
 } from "@/types/radar";
 
+export type FetchLike = (
+  input: string | URL | Request,
+  init?: RequestInit
+) => Promise<Response>;
+
 export interface AdapterExecutionOptions {
   mode: DataSourceMode;
   timeoutMs?: number;
-  fetchImpl?: typeof fetch;
+  fetchImpl?: FetchLike;
   referenceDate?: Date;
 }
 

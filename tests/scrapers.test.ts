@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { INDEX_SOURCE_ADAPTERS } from "@/lib/scrapers/index-adapters";
 import { runPartASync } from "@/lib/scrapers/sync-engine";
 import { TENDER_SOURCE_ADAPTERS } from "@/lib/scrapers/tender-adapters";
+import { FetchLike } from "@/lib/scrapers/types";
 
 describe("Part A scraper adapters & sync engine", () => {
   it("registers all 7 HK department tender adapters and 3 cost index adapters", () => {
@@ -37,7 +38,7 @@ describe("Part A scraper adapters & sync engine", () => {
   });
 
   it("parses live HTML tenders and C&SD JSON when remote endpoints respond", async () => {
-    const mockFetch: typeof fetch = async (input) => {
+    const mockFetch: FetchLike = async (input) => {
       const url = String(input);
       if (url.includes("censtatd.gov.hk")) {
         return new Response(

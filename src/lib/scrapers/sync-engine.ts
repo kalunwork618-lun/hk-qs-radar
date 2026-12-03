@@ -9,14 +9,14 @@ import {
 } from "@/types/radar";
 import { INDEX_SOURCE_ADAPTERS } from "./index-adapters";
 import { TENDER_SOURCE_ADAPTERS } from "./tender-adapters";
-import { IndexSourceAdapter, TenderSourceAdapter } from "./types";
+import { FetchLike, IndexSourceAdapter, TenderSourceAdapter } from "./types";
 
 export interface RunSyncOptions {
   mode?: DataSourceMode;
   targets?: SyncTarget[];
   triggeredBy?: SyncRunLog["triggeredBy"];
   timeoutMs?: number;
-  fetchImpl?: typeof fetch;
+  fetchImpl?: FetchLike;
   referenceDate?: Date;
   tenderAdapters?: TenderSourceAdapter[];
   indexAdapters?: IndexSourceAdapter[];

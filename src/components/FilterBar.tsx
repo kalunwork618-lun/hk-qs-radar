@@ -110,7 +110,7 @@ export function FilterBar({
         <div
           role="group"
           aria-label="來源類型切換"
-          className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-slate-100/70 p-0.5 md:col-span-3"
+          className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-slate-100/90 p-0.5 md:col-span-3"
         >
           {SOURCE_OPTIONS.map((opt) => {
             const active = (filters.source ?? "all") === opt.value;
@@ -120,9 +120,9 @@ export function FilterBar({
                 type="button"
                 onClick={() => pushFilters({ source: opt.value })}
                 className={cn(
-                  "flex-1 rounded-md px-2 py-1 text-xs font-medium transition-all",
+                  "flex-1 rounded-md px-2 py-1 text-xs font-semibold transition-all",
                   active
-                    ? "bg-white text-slate-900 shadow-sm"
+                    ? "bg-[#0B1120] text-[#FBBF24] shadow-sm"
                     : "text-slate-600 hover:text-slate-900"
                 )}
               >
@@ -138,7 +138,7 @@ export function FilterBar({
             aria-label="部門篩選"
             value={filters.dept ?? "ALL"}
             onChange={(e) => pushFilters({ dept: e.target.value })}
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-sm focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-sm focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
           >
             <option value="ALL">所有部門</option>
             {departments.map((d) => (
@@ -162,7 +162,7 @@ export function FilterBar({
             onChange={(e) =>
               pushFilters({ sort: e.target.value as SortOption })
             }
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 text-xs font-medium text-slate-700 shadow-sm focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 text-xs font-medium text-slate-700 shadow-sm focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
           >
             <option value="publish_desc">排序：最新發佈日期</option>
             <option value="effective_asc">排序：最近生效日期</option>
@@ -173,18 +173,18 @@ export function FilterBar({
       {/* Row 2: Trade Pill Filters + Result Summary */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
-            <SlidersHorizontal className="h-3 w-3" />
+          <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
+            <SlidersHorizontal className="h-3 w-3 text-[#D97706]" />
             工種：
           </span>
           <button
             type="button"
             onClick={() => pushFilters({ trade: "ALL" })}
             className={cn(
-              "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+              "rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors",
               !filters.trade || filters.trade === "ALL"
-                ? "border-slate-900 bg-slate-900 text-white"
-                : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                ? "border-[#0B1120] bg-[#0B1120] text-[#FBBF24]"
+                : "border-slate-200 bg-white text-slate-600 hover:border-[#0284C7]/40 hover:text-slate-900"
             )}
           >
             全部工種
@@ -201,8 +201,8 @@ export function FilterBar({
                 className={cn(
                   "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
                   active
-                    ? "border-slate-900 bg-slate-900 text-white"
-                    : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-white hover:text-slate-900"
+                    ? "border-[#0B1120] bg-[#0B1120] font-semibold text-[#FBBF24]"
+                    : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-[#0284C7]/50 hover:bg-sky-50/50 hover:text-[#0B1120]"
                 )}
               >
                 {trade}

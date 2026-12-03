@@ -26,14 +26,17 @@ export function KpiStrip({
   const bpiUp = indexSummary.archsdBpiYoyPct >= 0;
 
   return (
-    <section aria-label="關鍵績效指標總覽" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-        <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+    <section
+      aria-label="關鍵績效指標總覽"
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+    >
+      <div className="rounded-xl border border-slate-200/90 border-t-4 border-t-[#0B1120] bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+        <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
           <span>進行中公務招標</span>
-          <Briefcase className="h-4 w-4 text-slate-400" />
+          <Briefcase className="h-4 w-4 text-[#0284C7]" />
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-semibold tracking-tight text-slate-900">
+          <span className="tabular-nums text-2xl font-bold tracking-tight text-[#0B1120]">
             {tenderSummary.openCount}
           </span>
           <span className="text-xs text-slate-500">/ {tenderSummary.totalTenders} 份總計</span>
@@ -44,19 +47,19 @@ export function KpiStrip({
       <button
         type="button"
         onClick={onQuickFilterClosingSoon}
-        className="group rounded-xl border border-amber-200/90 bg-amber-50/50 p-4 text-left shadow-sm transition-all hover:border-amber-300 hover:bg-amber-50 hover:shadow-md"
+        className="group rounded-xl border border-amber-300/80 border-t-4 border-t-[#F59E0B] bg-amber-50/70 p-4 text-left shadow-sm transition-all hover:bg-amber-50 hover:shadow-md"
       >
-        <div className="flex items-center justify-between text-xs font-medium text-amber-800">
+        <div className="flex items-center justify-between text-xs font-semibold text-amber-900">
           <span>7 天內截標警示</span>
-          <AlertTriangle className="h-4 w-4 text-amber-600" />
+          <AlertTriangle className="h-4 w-4 text-[#D97706]" />
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-semibold tracking-tight text-amber-900">
+          <span className="tabular-nums text-2xl font-bold tracking-tight text-amber-950">
             {tenderSummary.closingSoonCount}
           </span>
-          <span className="text-xs font-medium text-amber-700">份緊急標書</span>
+          <span className="text-xs font-semibold text-[#D97706]">份緊急標書</span>
         </div>
-        <p className="mt-1.5 text-xs text-amber-700/90 group-hover:underline">
+        <p className="mt-1.5 text-xs font-medium text-amber-800 group-hover:underline">
           點擊篩選即將截標項目 →
         </p>
       </button>
@@ -64,55 +67,57 @@ export function KpiStrip({
       <button
         type="button"
         onClick={onQuickFilterBookmarked}
-        className="group rounded-xl border border-slate-200/90 bg-white p-4 text-left shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
+        className="group rounded-xl border border-sky-200/90 border-t-4 border-t-[#0284C7] bg-sky-50/50 p-4 text-left shadow-sm transition-all hover:bg-sky-50 hover:shadow-md"
       >
-        <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+        <div className="flex items-center justify-between text-xs font-semibold text-sky-900">
           <span>個人追蹤清單</span>
-          <Bookmark className="h-4 w-4 text-sky-600" />
+          <Bookmark className="h-4 w-4 text-[#0284C7]" />
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-semibold tracking-tight text-slate-900">
+          <span className="tabular-nums text-2xl font-bold tracking-tight text-[#0B1120]">
             {tenderSummary.bookmarkedCount}
           </span>
-          <span className="text-xs text-slate-500">份重點跟進</span>
+          <span className="text-xs text-sky-800">份重點跟進</span>
         </div>
-        <p className="mt-1.5 text-xs text-sky-700 group-hover:underline">
+        <p className="mt-1.5 text-xs font-medium text-[#0284C7] group-hover:underline">
           切換至追蹤清單檢視 →
         </p>
       </button>
 
-      <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-        <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+      <div className="rounded-xl border border-emerald-200/90 border-t-4 border-t-[#10B981] bg-emerald-50/40 p-4 shadow-sm transition-shadow hover:shadow-md">
+        <div className="flex items-center justify-between text-xs font-semibold text-emerald-900">
           <span>進行中標書估計總值</span>
-          <DollarSign className="h-4 w-4 text-emerald-600" />
+          <DollarSign className="h-4 w-4 text-[#10B981]" />
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-semibold tracking-tight text-slate-900">
+          <span className="tabular-nums text-2xl font-bold tracking-tight text-[#0B1120]">
             {formatHKDMillions(tenderSummary.totalEstimatedValueHKD)}
           </span>
         </div>
-        <p className="mt-1.5 text-xs text-slate-500">僅計算招標中及即將截標項目</p>
+        <p className="mt-1.5 text-xs text-emerald-800/80">僅計算招標中及即將截標項目</p>
       </div>
 
-      <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-        <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-          <span>ArchSD BPI 投標價格指數</span>
-          <TrendingUp className="h-4 w-4 text-slate-400" />
+      <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-4 text-white shadow-sm transition-shadow hover:shadow-md">
+        <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
+          <span>ArchSD BPI 投標指數</span>
+          <TrendingUp className="h-4 w-4 text-[#FBBF24]" />
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-semibold tracking-tight text-slate-900">
+          <span className="tabular-nums text-2xl font-bold tracking-tight text-[#FBBF24]">
             {indexSummary.archsdBpiLatest.toLocaleString("en-HK")}
           </span>
           <span
-            className={`tabular-nums rounded-md px-1.5 py-0.5 text-xs font-medium ${
-              bpiUp ? "bg-rose-50 text-rose-700" : "bg-emerald-50 text-emerald-700"
+            className={`tabular-nums rounded-md px-1.5 py-0.5 text-xs font-semibold ${
+              bpiUp
+                ? "bg-rose-500/20 text-rose-300"
+                : "bg-emerald-500/20 text-emerald-300"
             }`}
           >
             {bpiUp ? "+" : ""}
             {indexSummary.archsdBpiYoyPct}% YoY
           </span>
         </div>
-        <p className="mt-1.5 text-xs text-slate-500">
+        <p className="mt-1.5 text-xs text-slate-400">
           鋼筋 HK${indexSummary.rebarLatest.toLocaleString("en-HK")}/t
         </p>
       </div>

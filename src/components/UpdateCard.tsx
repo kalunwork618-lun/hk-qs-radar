@@ -21,12 +21,21 @@ function getDepartmentVariant(dept: string, sourceType: UpdateRecord["source_typ
   return "secondary" as const;
 }
 
+function getCardAccentClass(update: UpdateRecord): string {
+  if (update.needs_manual_review) return "border-l-4 border-l-[#F59E0B]";
+  if (update.source_type === "news") return "border-l-4 border-l-[#10B981]";
+  if (update.department.toUpperCase() === "DEVB") return "border-l-4 border-l-indigo-600";
+  return "border-l-4 border-l-[#0284C7]";
+}
+
 export function UpdateCard({ update }: UpdateCardProps) {
   const effectiveStatus = getEffectiveDateStatus(update.effective_date);
 
   return (
     <Link href={`/updates/${encodeURIComponent(update.id)}`} className="block group">
-      <Card className="transition-all duration-150 hover:border-slate-300 hover:shadow-md">
+      <Card
+        className={`transition-all duration-150 hover:border-slate-300 hover:bg-[#FCFDFE] hover:shadow-md ${getCardAccentClass(update)}`}
+      >
         <CardContent className="p-5">
           {/* Top Metadata Badges */}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -41,7 +50,7 @@ export function UpdateCard({ update }: UpdateCardProps) {
                   : update.department}
               </Badge>
 
-              <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800">
+              <span className="rounded-md border border-slate-200/80 bg-[#F1F5F9] px-2 py-0.5 font-mono text-xs font-bold text-[#0B1120]">
                 {update.ref_no}
               </span>
 
@@ -79,7 +88,7 @@ export function UpdateCard({ update }: UpdateCardProps) {
           </div>
 
           {/* Title */}
-          <h2 className="mt-3 text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-sky-900 sm:text-lg">
+          <h2 className="mt-3 text-base font-bold leading-snug text-[#0B1120] transition-colors group-hover:text-[#0284C7] sm:text-lg">
             {update.title}
           </h2>
 
@@ -94,14 +103,14 @@ export function UpdateCard({ update }: UpdateCardProps) {
               {update.trades.map((trade) => (
                 <span
                   key={trade}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600"
+                  className="rounded-full border border-sky-200/70 bg-sky-50/50 px-2.5 py-0.5 text-[11px] font-medium text-slate-700"
                 >
                   {trade}
                 </span>
               ))}
             </div>
 
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 transition-colors group-hover:text-slate-950">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0284C7] transition-colors group-hover:text-[#D97706]">
               查看 QS 實戰分析
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>

@@ -83,23 +83,27 @@ export default async function UpdateDetailPage({
       <Navbar activeSource="detail" />
 
       <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-        {/* Breadcrumb Navigation: 首頁 > 部門 > 編號 */}
+        {/* Breadcrumb Navigation: 首頁 > 情報雷達 > 部門 > 編號 */}
         <nav
           aria-label="麵包屑導覽"
           className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500"
         >
-          <Link href="/" className="font-medium hover:text-slate-900">
-            首頁
+          <Link href="/" className="font-medium hover:text-[#0B1120]">
+            主頁
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <Link href="/radar" className="font-medium hover:text-[#0B1120]">
+            情報雷達
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
           <Link
-            href={`/?dept=${encodeURIComponent(update.department)}`}
-            className="font-medium hover:text-slate-900"
+            href={`/radar?dept=${encodeURIComponent(update.department)}`}
+            className="font-medium hover:text-[#0B1120]"
           >
             {deptLabel}
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <span className="font-mono font-semibold text-slate-800">
+          <span className="font-mono font-semibold text-[#0B1120]">
             {update.ref_no}
           </span>
         </nav>
@@ -110,7 +114,7 @@ export default async function UpdateDetailPage({
             role="alert"
             className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3.5 text-amber-950 shadow-sm"
           >
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#D97706]" />
             <div className="space-y-1 text-sm">
               <p className="font-semibold">
                 此文件需要人工查閱官方原文（掃描版 PDF 或無法完整抽取文字）
@@ -125,7 +129,7 @@ export default async function UpdateDetailPage({
         )}
 
         {/* Document Header Card */}
-        <Card>
+        <Card className="overflow-hidden border-t-4 border-t-[#0B1120]">
           <CardContent className="p-6">
             <div className="flex flex-wrap items-center gap-2">
               <Badge
@@ -141,7 +145,7 @@ export default async function UpdateDetailPage({
               >
                 {deptLabel}
               </Badge>
-              <Badge variant="outline" className="font-mono font-semibold">
+              <Badge variant="outline" className="font-mono font-bold text-[#0B1120]">
                 {update.ref_no}
               </Badge>
               <Badge variant="secondary">{update.doc_type}</Badge>
@@ -150,7 +154,7 @@ export default async function UpdateDetailPage({
               </Badge>
             </div>
 
-            <h1 className="mt-3.5 text-xl font-bold leading-snug tracking-tight text-slate-950 sm:text-2xl">
+            <h1 className="mt-3.5 text-xl font-bold leading-snug tracking-tight text-[#0B1120] sm:text-2xl">
               {update.title}
             </h1>
 
@@ -182,8 +186,8 @@ export default async function UpdateDetailPage({
               {update.trades.map((trade) => (
                 <Link
                   key={trade}
-                  href={`/?trade=${encodeURIComponent(trade)}`}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100"
+                  href={`/radar?trade=${encodeURIComponent(trade)}`}
+                  className="rounded-full border border-sky-200/80 bg-sky-50/60 px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-[#0284C7] hover:bg-sky-100/70 hover:text-[#0B1120]"
                 >
                   # {trade}
                 </Link>
@@ -193,10 +197,10 @@ export default async function UpdateDetailPage({
             <Separator className="my-5" />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <Link href="/">
+              <Link href="/radar">
                 <Button type="button" variant="outline" size="sm">
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  返回更新列表
+                  返回情報列表
                 </Button>
               </Link>
 
@@ -204,7 +208,7 @@ export default async function UpdateDetailPage({
                 href={update.original_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-slate-800"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-4 text-sm font-bold text-[#0B1120] shadow-sm transition-colors hover:bg-[#FBBF24]"
               >
                 <span>查看官方原文 PDF／網頁</span>
                 <ExternalLink className="h-4 w-4" />
@@ -215,17 +219,17 @@ export default async function UpdateDetailPage({
 
         {/* 4-Card Practical QS Analysis Grid */}
         <section aria-label="香港 QS 實戰分析" className="space-y-4">
-          {/* Card 1: Always Free Plain Summary */}
-          <Card className="border-slate-300/90 bg-white">
-            <CardHeader className="pb-2.5">
-              <CardTitle className="flex items-center gap-2 text-base text-slate-950">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-900 text-white">
+          {/* Card 1: Always Free Plain Summary — Victoria Harbour Accent */}
+          <Card className="overflow-hidden border-[#1E293B]/20 bg-white">
+            <CardHeader className="bg-[#0B1120] py-3.5 text-white">
+              <CardTitle className="flex items-center gap-2 text-base text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#F59E0B] text-[#0B1120]">
                   <Sparkles className="h-4 w-4" />
                 </span>
                 白話重點懶人包
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-4">
               <p className="text-sm leading-relaxed text-slate-700">
                 {update.qs_analysis.plain_summary}
               </p>
@@ -236,10 +240,10 @@ export default async function UpdateDetailPage({
           <PaywallGuard enabled={IS_PAYWALL_ENABLED}>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {/* Card 2: Tender Pricing Impact */}
-              <Card className="flex flex-col">
+              <Card className="flex flex-col border-t-4 border-t-[#0284C7]">
                 <CardHeader className="pb-2.5">
-                  <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-50 text-sky-700">
+                  <CardTitle className="flex items-center gap-2 text-sm font-bold text-[#0B1120]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-50 text-[#0284C7]">
                       <Calculator className="h-4 w-4" />
                     </span>
                     標書報價影響
@@ -253,9 +257,9 @@ export default async function UpdateDetailPage({
               </Card>
 
               {/* Card 3: Existing Contract & VO Impact */}
-              <Card className="flex flex-col">
+              <Card className="flex flex-col border-t-4 border-t-indigo-600">
                 <CardHeader className="pb-2.5">
-                  <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                  <CardTitle className="flex items-center gap-2 text-sm font-bold text-[#0B1120]">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-indigo-50 text-indigo-700">
                       <Scale className="h-4 w-4" />
                     </span>
@@ -270,10 +274,10 @@ export default async function UpdateDetailPage({
               </Card>
 
               {/* Card 4: Site Preliminaries & Sub-contractor Risk */}
-              <Card className="flex flex-col">
+              <Card className="flex flex-col border-t-4 border-t-[#F59E0B]">
                 <CardHeader className="pb-2.5">
-                  <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-amber-50 text-amber-700">
+                  <CardTitle className="flex items-center gap-2 text-sm font-bold text-[#0B1120]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-amber-50 text-[#D97706]">
                       <HardHat className="h-4 w-4" />
                     </span>
                     地盤 Preliminaries 與分判風險
@@ -290,10 +294,10 @@ export default async function UpdateDetailPage({
         </section>
 
         {/* Citations & Official Reference Section */}
-        <Card className="bg-slate-50/70">
+        <Card className="bg-slate-50/80">
           <CardHeader className="pb-2.5">
             <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-              <BookOpenCheck className="h-4 w-4 text-slate-600" />
+              <BookOpenCheck className="h-4 w-4 text-[#0284C7]" />
               原文引用與條文依據 (Citations)
             </CardTitle>
           </CardHeader>
@@ -303,7 +307,7 @@ export default async function UpdateDetailPage({
                 <li key={idx}>{citation}</li>
               ))}
             </ul>
-            <div className="mt-3 text-[11px] font-mono text-slate-400">
+            <div className="mt-3 font-mono text-[11px] text-slate-400">
               Content Hash: {update.content_hash.slice(0, 16)}...
             </div>
           </CardContent>
@@ -311,7 +315,7 @@ export default async function UpdateDetailPage({
 
         {/* Fixed Disclaimer */}
         <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-500">
-          <FileWarning className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+          <FileWarning className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
           <p className="leading-relaxed">
             <strong className="font-semibold text-slate-700">免責聲明：</strong>
             以上 AI 分析僅供參考，不構成法律或合約意見。所有報價決策、合約條款解讀（GCC /
@@ -319,6 +323,15 @@ export default async function UpdateDetailPage({
           </p>
         </div>
       </main>
+
+      <footer className="mt-12 border-t border-[#1E293B] bg-[#0F172A] text-slate-300">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs sm:flex-row sm:px-6">
+          <span className="font-medium text-slate-200">
+            HKQS <span className="text-[#FBBF24]">Pulse</span>｜港測脈搏 — 香港工程法規與造價情報雷達
+          </span>
+          <span className="text-slate-400">以上 AI 分析僅供參考，不構成法律或合約意見</span>
+        </div>
+      </footer>
     </div>
   );
 }

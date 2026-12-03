@@ -6,37 +6,38 @@ import { cn } from "@/lib/utils";
 import { SourceType } from "@/types/update";
 
 interface NavbarProps {
-  activeSource?: "all" | SourceType | "tenders" | "detail";
+  activeSource?: "home" | "all" | SourceType | "tenders" | "detail";
 }
 
 const NAV_TABS: Array<{
-  key: "all" | SourceType | "tenders";
+  key: "home" | "all" | SourceType | "tenders";
   label: string;
   mobileLabel: string;
   href: string;
 }> = [
-  { key: "all", label: "今日更新", mobileLabel: "今日更新", href: "/" },
+  { key: "home", label: "主頁", mobileLabel: "主頁", href: "/" },
+  { key: "all", label: "今日情報", mobileLabel: "今日情報", href: "/radar" },
   {
     key: "government",
-    label: "政府部門 (BD / DEVB)",
+    label: "政府部門",
     mobileLabel: "政府部門",
-    href: "/?source=government",
+    href: "/radar?source=government",
   },
   {
     key: "news",
-    label: "每日工程新聞",
+    label: "工程新聞",
     mobileLabel: "工程新聞",
-    href: "/?source=news",
+    href: "/radar?source=news",
   },
   {
     key: "tenders",
-    label: "公務招標與地圖",
+    label: "招標 3D 地圖",
     mobileLabel: "招標地圖",
     href: "/tenders",
   },
 ];
 
-export function Navbar({ activeSource = "all" }: NavbarProps) {
+export function Navbar({ activeSource = "home" }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#1E293B] bg-[#0B1120]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -79,10 +80,10 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
                 key={tab.key}
                 href={tab.href}
                 className={cn(
-                  "whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all",
+                  "whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                   isActive
-                    ? "bg-[#1E293B] text-[#FBBF24] shadow-sm"
-                    : "text-slate-200 hover:bg-[#1E293B]/60 hover:text-white"
+                    ? "border border-[#F59E0B]/30 bg-[#1E293B] font-semibold text-[#FBBF24] shadow-sm"
+                    : "border border-transparent text-slate-200 hover:bg-[#1E293B]/60 hover:text-white"
                 )}
               >
                 {tab.label}
@@ -91,7 +92,6 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
           })}
         </nav>
 
-        {/* Reserved Phase 2 Auth / Pro Buttons (hidden when SHOW_AUTH_NAV_BUTTONS === false) */}
         {SHOW_AUTH_NAV_BUTTONS && (
           <div className="hidden items-center gap-2 lg:flex" />
         )}
@@ -100,7 +100,7 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
       {/* Mobile Navigation Row */}
       <nav
         aria-label="行動版主導覽頁籤"
-        className="grid grid-cols-4 gap-1 border-t border-[#1E293B] bg-[#0F172A] px-3 py-1.5 md:hidden"
+        className="grid grid-cols-5 gap-1 border-t border-[#1E293B] bg-[#0F172A] px-2 py-1.5 md:hidden"
       >
         {NAV_TABS.map((tab) => {
           const isActive = activeSource === tab.key;
@@ -111,7 +111,7 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
               className={cn(
                 "truncate rounded-md px-1 py-1.5 text-center text-[11px] font-medium transition-colors",
                 isActive
-                  ? "bg-[#1E293B] text-[#FBBF24]"
+                  ? "bg-[#1E293B] font-semibold text-[#FBBF24]"
                   : "text-slate-200 hover:text-white"
               )}
             >

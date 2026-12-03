@@ -1,0 +1,242 @@
+[
+  {
+    "ref_no": "DEVB TC(W) No. 06/2026",
+    "department": "DEVB",
+    "title": "Adoption of Digital Twin for Asset Management",
+    "publish_date": "2026-11-23",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1411/1/C-2026-06-1.pdf",
+    "content_hash": "c6cad0dfd483125e87430df74266b8362d41179d620e2556479f0df22e5177a9"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 04/2026",
+    "department": "DEVB",
+    "title": "Adoption of Advanced Construction Materials",
+    "publish_date": "2026-11-23",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1410/1/C-2026-04-1.pdf",
+    "content_hash": "56450f28c13ad1f3747c4cbfc4eeff7a2f0b4e76f956d8294d2c6673ec125eef"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 05/2026",
+    "department": "DEVB",
+    "title": "Multi-trade Integrated Mechanical, Electrical and Plumbing (MiMEP)",
+    "publish_date": "2026-06-04",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1409/1/C-2026-05-01.pdf",
+    "content_hash": "1eab60c4a5a65b983a1041c5b3c40194b63af588f80045ab4ac9fd1f0f2dd6fd"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 03/2026",
+    "department": "DEVB",
+    "title": "Adoption of Artificial Intelligence (AI) Technology",
+    "publish_date": "2026-03-04",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1408/1/C-2026-03-01.pdf",
+    "content_hash": "daa82713aedeb7a91b778e9be0ddbb8e4e496b3ab583fbb0f9ae38c4b023e9d7"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 02/2026",
+    "department": "DEVB",
+    "title": "Modular Integrated Construction (MiC)",
+    "publish_date": "2026-02-09",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1406/1/C-2026-2-1.pdf",
+    "content_hash": "0340ec7b70f3768a9120778aa9a87db129b824eb437faf47b79c9775659b8b6c"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 01/2026",
+    "department": "DEVB",
+    "title": "Co-supervision Platform for Smart Construction Management",
+    "publish_date": "2026-01-08",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1405/1/C-2026-01-01.pdf",
+    "content_hash": "2bca160afef25d8ff0af8b43ff75d6b4ab1c4bb81c34e204733acb65804e3a56"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 09/2025",
+    "department": "DEVB",
+    "title": "Adoption of Construction Robots",
+    "publish_date": "2025-12-12",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1403/1/C-2025-09-01.pdf",
+    "content_hash": "c2475ca2e7c68a3e3b7f14c4e46e02665287da78978bddce147cb1a0191dc1c4"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 08/2025",
+    "department": "DEVB",
+    "title": "Digital Works Supervision System",
+    "publish_date": "2025-12-12",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1404/1/C-2025-08-01.pdf",
+    "content_hash": "c16e6d5a70e8cdd2e3a16551d2517316a5ade2ee163f3d811bcb682c65c99a8d"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 02/2025",
+    "department": "DEVB",
+    "title": "Digital Project Delivery System",
+    "publish_date": "2025-01-22",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1400/1/C-2025-02-01.pdf",
+    "content_hash": "2e926d3bbe536666f698db7a7b7baea01609fb18f2d7cc6fa010fdbb30fa9642"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 01/2025",
+    "department": "DEVB",
+    "title": "Adoption of Building Information Modelling  for Capital Works Projects in Hong Kong",
+    "publish_date": "2025-01-21",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1401/1/C-2025-01-01.pdf",
+    "content_hash": "cbf099b151528fdf317ce50e60138aa99611e8d2cad288ed6f7cf50841c5eb4f"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 04/2024",
+    "department": "DEVB",
+    "title": "Modular Integrated Construction (MiC)",
+    "publish_date": "2024-09-06",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1399/1/C-2024-04-01.pdf",
+    "content_hash": "a34e3d373fe55a0378709b25fabf484d22d18212567f47e029d1a8351cd06340"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 02/2024",
+    "department": "DEVB",
+    "title": "Rock Cavern Development",
+    "publish_date": "2024-08-30",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1398/1/C-2024-02-01.pdf",
+    "content_hash": "841b9f2e3d497e8a5cae7afddb6a591020970db1b134d5ffe77c6fbc81d9927c"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 03/2024",
+    "department": "DEVB",
+    "title": "Allocation of Space for Quality Greening along Roads",
+    "publish_date": "2024-04-24",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1397/1/C-2024-03-01.pdf",
+    "content_hash": "e7db5487d90363063acfb021aa2150dd7d735549f5adfcc5dcccb342d03ec33b"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 01/2024",
+    "department": "DEVB",
+    "title": "Product Certification for Steel Reinforcing Bars of Reinforced Concrete in Capital Works Contracts",
+    "publish_date": "2024-03-11",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1396/1/C-2024-01-02.pdf",
+    "content_hash": "f8afd521d93a3f369bff034c103780ec3666136951c0314c83e8a8624bccde5a"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 05/2023",
+    "department": "DEVB",
+    "title": "Regulating Action against Contractors for Occurrence of a Serious Incident or Conviction for Site Safety or Environmental Offences",
+    "publish_date": "2023-07-28",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1395/1/C-2023-05-01.pdf",
+    "content_hash": "0cac61d4981865f67517e659b7cd8c43a0fb229ca20bee83b831f56ffbc395f1"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 03/2023",
+    "department": "DEVB",
+    "title": "Smart Site Safety System",
+    "publish_date": "2023-02-27",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1393/1/C-2023-03-01.pdf",
+    "content_hash": "7ac8e043aba00e38d645276299c3d1274ae5c8022e7dfdd7f3adf3618088fb19"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 01/2022",
+    "department": "DEVB",
+    "title": "Heritage Impact Assessment Mechanism for Capital Works Projects",
+    "publish_date": "2022-04-06",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/390/2/C-2022-01-02.pdf",
+    "content_hash": "eb6496c7045a050149a7c3f2a85f6ee9a716d6c6b83e415748b56ad59fd67ba0"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 08/2021",
+    "department": "DEVB",
+    "title": "Building Information Modelling Harmonisation Guidelines for Capital Works Projects in Hong Kong",
+    "publish_date": "2021-12-20",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/388/1/C-2021-08-01.pdf",
+    "content_hash": "c1a997e07576024d267750656e111341e3d24d1293c002b7e4b259d53ba2848e"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 02/2021",
+    "department": "DEVB",
+    "title": "Adoption of Building Information Modelling for Capital Works Projects in Hong Kong",
+    "publish_date": "2021-12-20",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/387/1/C-2021-02-02.pdf",
+    "content_hash": "98c9a187af3da8d02b82e8336cc5b771784ec1b7af4fb45b5462d2bac705b57a"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 06/2021",
+    "department": "DEVB",
+    "title": "Security of Payment Provisions in Public Works Contracts",
+    "publish_date": "2021-10-05",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/386/1/C-2021-06-02.pdf",
+    "content_hash": "2b3fdb209b39445977996e75d6c519f5100037dec828989f267f1a10f59806d0"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 05/2021",
+    "department": "DEVB",
+    "title": "Enhanced Cost Management Mechanism for Variations of Works Contracts",
+    "publish_date": "2021-09-30",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/385/1/C-2021-05-01.pdf",
+    "content_hash": "7e69fc2c5971f5fb888d9ccc1236e586edf7a0196745f53d4c4f3c52a2f02a65"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 04/2021",
+    "department": "DEVB",
+    "title": "Contract Price Fluctuation System for Civil Engineering and Building Contracts",
+    "publish_date": "2021-08-27",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/384/1/C-2021-04-02.pdf",
+    "content_hash": "7b387159578e5f590e426c78ea3a4157d404fee25c73597cc99ffe68bcd11d06"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 01/2020",
+    "department": "DEVB",
+    "title": "Score Card for Assessment of Site Safety Performance",
+    "publish_date": "2020-10-12",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/380/1/C-2020-01-03.pdf",
+    "content_hash": "33a2def63145fa5d27f522497821d040de45987c40631911fc720eeeaab7e113"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 11/2020",
+    "department": "DEVB",
+    "title": "Sustainable Site Accommodation",
+    "publish_date": "2020-09-22",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/379/1/C-2020-11-01.pdf",
+    "content_hash": "2e3a5ae9adfb69aadd773d5647d5d278c7f11368c963c89d8746b423695b60e4"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 13/2020",
+    "department": "DEVB",
+    "title": "Timely Application of Temporary Electricity and Water Supply for Public Works Contracts and Wider Use of Electric Vehicles in Public Works Contracts",
+    "publish_date": "2020-09-21",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/378/1/C-2020-13-01.pdf",
+    "content_hash": "88981310ecc1992b1bb7737aeb81a356dff6da6d7c66472974b4ce8fa2031e73"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 09/2020",
+    "department": "DEVB",
+    "title": "Blue-Green Drainage Infrastructure",
+    "publish_date": "2020-07-03",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/377/1/C-2020-09-01.pdf",
+    "content_hash": "613345819cbb0b8b21523cffba3c933b967de55fec5d1c7cb18fb8db0a043c87"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 06/2020",
+    "department": "DEVB",
+    "title": "Design Review and Implementation of Buildability Evaluation System for Public Engineering Works Projects",
+    "publish_date": "2020-04-27",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/376/1/C-2020-06-03.pdf",
+    "content_hash": "1e49a617524f8eba50a1506c8797308561a53d36b57c517adf97cf2471bdc086"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 05/2020",
+    "department": "DEVB",
+    "title": "Registration and Preservation of Old and Valuable Trees",
+    "publish_date": "2020-02-26",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/373/1/C-2020-05-02.pdf",
+    "content_hash": "e2d384d06d6be329e2c347d2b26cb4983ac32b49f74e8002b83e105f1dc9cd05"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 04/2020",
+    "department": "DEVB",
+    "title": "Tree Preservation",
+    "publish_date": "2020-02-26",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/372/1/C-2020-04-02.pdf",
+    "content_hash": "f447e3c21d97a9560d5db64e4663af1c4f335c089f8ba890b2e6830c9dfdcc3f"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 06/2019",
+    "department": "DEVB",
+    "title": "Implementation of Mandatory Construction Industry Collaborative Training Schemes in Public Works Contracts",
+    "publish_date": "2019-09-19",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/370/1/C-2019-06-01.pdf",
+    "content_hash": "5709c36ef1d2521c783ec8f83530ffcaa7b6a74e0d124ae90cfebb92b5ed86e5"
+  }
+]

@@ -27,6 +27,7 @@ DEVB_TCW_DATA_JS_URL = (
 # Common HK Government reference patterns (PNAP, PNRC, TC(W), Circular Letters)
 REF_NO_PATTERNS = [
     re.compile(r"\b(PNAP\s+[A-Z]{2,4}-\d+[A-Za-z]?)\b", re.IGNORECASE),
+    re.compile(r"\b((?:APP|ADM|ADV)-\d+[A-Za-z]?)\b", re.IGNORECASE),
     re.compile(r"\b(PNRC\s+\d+[A-Za-z]?)\b", re.IGNORECASE),
     re.compile(r"\b(PNBI\s+\d+[A-Za-z]?)\b", re.IGNORECASE),
     re.compile(r"\b((?:DEVB\s+)?TC\(W\)\s*No\.?\s*\d+\/\d{4})\b", re.IGNORECASE),
@@ -35,9 +36,9 @@ REF_NO_PATTERNS = [
 ]
 
 DATE_PATTERNS = [
-    re.compile(r"\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b"),
-    re.compile(r"\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b"),
-    re.compile(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"),
+    re.compile(r"\b((?:19|20)\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b"),
+    re.compile(r"\b(\d{1,2})[-/.](\d{1,2})[-/.]((?:19|20)\d{2})\b"),
+    re.compile(r"((?:19|20)\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"),
 ]
 
 

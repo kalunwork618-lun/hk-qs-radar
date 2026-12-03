@@ -1,0 +1,283 @@
+[
+  {
+    "id": "bd-app-78-20261203",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP",
+    "ref_no": "PNAP APP-78",
+    "title": "更新 APP-78 佔用新建築物－《建築物條例》第 21 條（入伙紙 OP 申請及驗收程序修訂）",
+    "publish_date": "2026-12-03",
+    "effective_date": "2027-01-01",
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "安全",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP078.pdf",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署更新作業備考 PNAP APP-78，釐清根據《建築物條例》第 21 條申請佔用許可證（Occupation Permit, OP）的文件清單、竣工檢驗程序及臨時佔用許可安排，協助項目團隊縮減竣工驗收的補交文件往返。",
+      "tender_impact": "投標階段編製大判 Preliminaries 內之「Testing & Commissioning / Statutory Submission」及竣工文件（As-built Drawings / O&M Manuals）預算時，需配合最新 OP 驗收時序預留充足 AP/RSE 協調與現場抽驗支援人工。",
+      "contract_vo_impact": "對進行中建築合約（HKIS SFBC / GCC），此屬行政程序指引更新而非強制設計改動，一般不直接構成 VO；惟若因新增提交文件要求而牽涉合約期內額外檢測項目，QS 應盡早與建築師核對責任歸屬，避免影響 Practical Completion 及扣減 LD（算定損害賠償）。",
+      "preliminaries_risk": "OP 審批進度直接決定發展商收樓及大判釋放第一期保固金（Retention Money）；若消防、機電或屋宇署聯合驗收出現延誤，將衍生大判地盤寫字樓、保安及保險（CAR / Third Party）延長開支。",
+      "citations": [
+        "屋宇署 PNAP APP-78（2026 年更新版）",
+        "《建築物條例》（第 123 章）第 21 條"
+      ]
+    },
+    "content_hash": "4162d3607bcd9d7ea40c777b202054b401b64eb42f45117a6d7233f2da4af941"
+  },
+  {
+    "id": "bd-cl-fspm-20261203",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "通告函件",
+    "ref_no": "BD CL FSPM/2026",
+    "title": "進行樓宇大維修須採取的消防安全預防措施（屋宇署通告函件）",
+    "publish_date": "2026-12-03",
+    "effective_date": "2026-12-15",
+    "change_type": "new",
+    "trades": [
+      "棚架",
+      "安全",
+      "機電",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/circular/2026/CL_FSPM2026c.pdf",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署發出最新通告函件，針對全港舊樓及工廈大維修工程收緊工地消防安全預防要求，包括外牆棚架阻燃保護網合規證明、易燃建築物料每日清場管制、臨時滅火設備配置及嚴禁阻礙走火通道。",
+      "tender_impact": "參與市建局「招標妥」、私樓大維修及屋苑翻新工程投標時，須在 Preliminaries 明確反映合規阻燃棚網差價（約 +15%–25%）、臨時消防喉轆／滅火筒配置及專職防火巡查員人工成本。",
+      "contract_vo_impact": "對已批出但仍在施工中的維修合約，承建商須檢查合約條款內關於「新增法定安全指令」的索償規定；屬基本工地管理及嚴禁雜物堆積者不可申索 VO，但若業主或屋宇署額外指令加裝特定臨時防火分隔則可按實報實銷商議 VO。",
+      "preliminaries_risk": "近期工廈棚架火災後執法明顯趨嚴，一旦被屋宇署或消防處發出停工令（Cease Works Order）或檢控，除面臨罰款及承建商名冊紀律處分外，停工造成的工期延誤將無法獲批 EOT。",
+      "citations": [
+        "屋宇署通告函件 CL_FSPM2026c.pdf（2026 年）"
+      ]
+    },
+    "content_hash": "eb3676fdd03e8d92e925581666f9403e1dde02d31a80a397656ad4625a04d973"
+  },
+  {
+    "id": "bd-cl-mwcs-20261203",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "通告函件",
+    "ref_no": "BD CL MWCS/2026",
+    "title": "更新小型工程監管制度下的指明表格（附最新指明表格範本）",
+    "publish_date": "2026-12-03",
+    "effective_date": "2027-01-15",
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "安全",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/circular/2026/CL_USFMWCSBHUO2026c.pdf",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】屋宇署更新小型工程監管制度（MWCS）下的多份指明申報表格。由於原文件附帶多頁表格格式及欄位修訂細節，系統已標記為需由 QS 及獲授權簽署人（AS）直接點擊官方 PDF 核對最新表格編號及過渡期安排。",
+      "tender_impact": "涉及第 I、II、III 級小型工程（如外牆維修、冷氣支架、改動排水渠及小型招牌工程）的定期維修合約（Term Contract）投標時，須確認行政申報成本及電子呈交系統配合度。",
+      "contract_vo_impact": "屬法定呈交表格版本更新，一般不構成合約 VO；但使用舊版表格提交可能遭屋宇署退回，拖慢竣工證書簽發及尾數結算（Final Account）進度。",
+      "preliminaries_risk": "建議大判及小型工程分判商即時更新內部行政範本，避免在過渡期完結後誤用舊表引致入則受阻或罰款。",
+      "citations": [
+        "屋宇署通告函件 CL_USFMWCSBHUO2026c.pdf（請查閱官方 PDF 原文表格）"
+      ]
+    },
+    "content_hash": "b40262caecc2bc21f8876db1481e5568f6444ff602d9b615910595654d884062"
+  },
+  {
+    "id": "devb-tcw-06-2026-20261123",
+    "source_type": "government",
+    "department": "DEVB",
+    "doc_type": "TC(W)",
+    "ref_no": "DEVB TC(W) No. 06/2026",
+    "title": "Adoption of Digital Twin for Asset Management（工務工程採用數碼孿生作資產管理技術通告）",
+    "publish_date": "2026-11-23",
+    "effective_date": "2027-01-01",
+    "change_type": "new",
+    "trades": [
+      "機電",
+      "Preliminaries",
+      "合約管理"
+    ],
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1411/1/C-2026-06-1.pdf",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "發展局於 2026 年 11 月 23 日發出 DEVB TC(W) No. 06/2026，訂明指定工務工程由設計、施工至移交階段（Handover）採用數碼孿生（Digital Twin）及 BIM-AM 資產數據標準的要求，打通施工數據與日後營運維修管理。",
+      "tender_impact": "投標工務建築及機電大型合約時，BQ 及 Preliminaries 內必須獨立量化 BIM/Digital Twin 建模、IoT 感應器對接、資產編碼（COBie / Asset Information Model）及數據驗收人員開支，切忌僅沿用舊式 3D BIM 估算比例。",
+      "contract_vo_impact": "通告主要規範新招標工務合約；現有 NEC4 ECC 合約如獲 Project Manager 指令追加 Digital Twin 數據交付範圍，承建商應即時按 Clause 60.1(1) 提出 Compensation Event（CE）並附上軟件授權及專才分判報價。",
+      "preliminaries_risk": "機電分判（E&M / BSI）常於項目尾段才整理設備銘牌與 O&M 數據，若未及早按 Digital Twin 欄位格式同步錄入，將導致竣工移交受阻及扣留相關 Pay Item 款項。",
+      "citations": [
+        "DEVB TC(W) No. 06/2026（發出日期：2026-11-23）"
+      ]
+    },
+    "content_hash": "c6cad0dfd483125e87430df74266b8362d41179d620e2556479f0df22e5177a9"
+  },
+  {
+    "id": "devb-tcw-04-2026-20261123",
+    "source_type": "government",
+    "department": "DEVB",
+    "doc_type": "TC(W)",
+    "ref_no": "DEVB TC(W) No. 04/2026",
+    "title": "Adoption of Advanced Construction Materials（工務工程應用先進建築材料技術通告）",
+    "publish_date": "2026-11-23",
+    "effective_date": "2027-01-01",
+    "change_type": "new",
+    "trades": [
+      "混凝土",
+      "地基",
+      "合約管理"
+    ],
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1410/1/C-2026-04-1.pdf",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "發展局發出 DEVB TC(W) No. 04/2026，推動工務工程廣泛採用高強度鋼材（如 S690）、低碳高性能混凝土及先進複合建築材料，並規範相關材料審批、試塊測試及設計優化流程，以縮減結構尺寸及減低隱含碳排放。",
+      "tender_impact": "採用高強鋼或低碳混凝土時，雖然單位材料價（HK$/tonne 或 HK$/m³）高於傳統物料，但整體鋼筋／混凝土工程量及吊運人工可望下降；投標部應結合 Value Engineering 報價，並核實本地供應商產能與 Minimum Order Quantity（MOQ）。",
+      "contract_vo_impact": "於 NEC4 Option C（目標合約）或 D&B 合約中，承建商主動提出以先進材料替代傳統規格若能縮短工期或減省造價，可透過 Pain/Gain Share 或 Value Engineering 條款分享節省效益；若屬業主後續指令更改規格則構成 VO / CE。",
+      "preliminaries_risk": "先進建築材料往往涉及較長海外／內地訂貨交期及額外實驗室認證測試（HOKLAS），若供應鏈延誤將直接衝擊主結構關鍵路徑（Critical Path），建議於分判合約鎖定交期與貨價波動風險。",
+      "citations": [
+        "DEVB TC(W) No. 04/2026（發出日期：2026-11-23）"
+      ]
+    },
+    "content_hash": "56450f28c13ad1f3747c4cbfc4eeff7a2f0b4e76f956d8294d2c6673ec125eef"
+  },
+  {
+    "id": "devb-tcw-05-2026-20260604",
+    "source_type": "government",
+    "department": "DEVB",
+    "doc_type": "TC(W)",
+    "ref_no": "DEVB TC(W) No. 05/2026",
+    "title": "Multi-trade Integrated Mechanical, Electrical and Plumbing (MiMEP)（機電裝備合成法技術通告）",
+    "publish_date": "2026-06-04",
+    "effective_date": "2026-09-01",
+    "change_type": "revised",
+    "trades": [
+      "機電",
+      "MiC",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1409/1/C-2026-05-01.pdf",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "發展局更新機電裝備合成法（MiMEP）技術通告，擴大工務工程強制採用 MiMEP 模組化機電走廊、泵房及天台機組的涵蓋範圍，以減少地盤高空機電工序、提升安裝質量並緩解本地機電技工短缺。",
+      "tender_impact": "大判與機電指定分判（NSC / Domestic E&M）報價時，成本結構將由「地盤人工為主」轉向「廠房預製＋跨境運輸＋重型吊裝」；需特別核對工地外預製付款（Payment for Off-site Materials / Vesting Certificate）條款及保險費。",
+      "contract_vo_impact": "MiMEP 講求前期凍結設計（Design Freeze）；若建築圖則或業主需求於模組進廠生產後才更改，衍生的廠房改圖及報廢成本遠高於傳統地盤改位，QS 須在合約內清楚界定凍結節點與後續 VO 計算基準。",
+      "preliminaries_risk": "須額外評估大灣區預製廠房駐廠驗收差旅費、大型模組跨境夜間運輸送貨許可，以及地盤塔吊起重量升級與吊裝平台加固等 Preliminaries 開支。",
+      "citations": [
+        "DEVB TC(W) No. 05/2026（發出日期：2026-06-04）"
+      ]
+    },
+    "content_hash": "1eab60c4a5a65b983a1041c5b3c40194b63af588f80045ab4ac9fd1f0f2dd6fd"
+  },
+  {
+    "id": "news-rthk-mtr-maintenance-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "RTHK",
+    "ref_no": "RTHK-20261203-01",
+    "title": "港鐵引入設備提升鐵路保養維修效率 協助更換逾 4 萬軌枕",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "機電",
+      "安全",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880180-20261203.htm",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "香港電台報道，港鐵引入新型自動化鐵路保養維修設備，加速更換全線逾 4 萬條軌枕，在有限的凌晨非行車黃金兩小時窗口內顯著提高施工產出及減低人手搬運風險。",
+      "tender_impact": "參與鐵路、道路或夜間維修定期合約（Term Maintenance Contract）投標時，機械化設備折舊／租賃與高效率夜間產出正成為技術標（Technical Score）及價標競爭力核心，單靠純人手報價已難具優勢。",
+      "contract_vo_impact": "夜間限時封鎖窗口（Track Possession）若因鐵路營運調度縮短，承建商須保留每日工時及機械閒置紀錄（Standing Time Records），以便按合約條款申索效率損失或延長工期。",
+      "preliminaries_risk": "特種工程機械的前期資本開支及保養維修費較高，建議 QS 在標書現金流測算中審視動員預付款（Mobilization Payment）安排與設備備用方案。",
+      "citations": [
+        "香港電台 RTHK 即時本地新聞（2026-12-03）"
+      ]
+    },
+    "content_hash": "eac38fa8227d119536761cf31a975e319fc91ffab7ee33f5cf8502c01e7a6bdb"
+  },
+  {
+    "id": "news-nm-land-resumption-20261202",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "觀點網",
+    "ref_no": "GNEWS-20261202-01",
+    "title": "北部都會區累計收回逾 520 公頃私人土地 發放特惠補償超 413 億港元",
+    "publish_date": "2026-12-02",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "地基",
+      "混凝土",
+      "合約管理"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1WOWlLcFBlMlQ3TGU1aGhybnozSklQcmZLZ3pEYjFxZ251aTF6dTdmZFNqTnJyZzhfYlB5ZEd5bHhUTWt3Y21wcUMwWC1LXzBhTGp5RFdZRFNHeDJDZ3VZZUYwang?oc=5",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "據港媒綜合報道，北部都會區多個新發展區至今累計已收回逾 520 公頃私人土地並發放逾 413 億港元補償，標誌着大規模地盤平整、主幹道、渠務及公營房屋上蓋工程將陸續進入密集招標與動工期。",
+      "tender_impact": "北都大規模土地平整與基建招標將持續推高新界北區的土方機械、打樁分判、預拌混凝土及熟手建築工人需求；投標部在報價未來 2–3 年北都工務合約時應審慎評估區域人力與泥頭傾倒通脹風險。",
+      "contract_vo_impact": "大型基建合約多採用 NEC4 ECC Option C 或設價格調整條款（Contract Price Fluctuations），收地移交分期（Sectional Access）若出現局部延遲，QS 須及時發出 Early Warning 並跟進 Access Date 相關之 Compensation Event。",
+      "preliminaries_risk": "北都地盤面積廣闊且多鄰近鄉郊及生態敏感區，臨時工地道路、排水沉澱池、環境監測（EM&A）及工人接駁車開支在 Preliminaries 佔比顯著高於市區地盤。",
+      "citations": [
+        "港媒綜合報道（2026-12-02）：北部都會區收地及補償進度"
+      ]
+    },
+    "content_hash": "2a01163060f821e8d063695aec266b65121ebb851579eaa7d10f16c51094933e"
+  },
+  {
+    "id": "news-devb-nec-qianhai-20261201",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港政府資訊中心",
+    "ref_no": "GNEWS-20261201-01",
+    "title": "發展局推動「新工程合約」（NEC）在前海試行 拓展本地公私營及大灣區應用",
+    "publish_date": "2026-12-01",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5FV0lscGlZVklqSl94bzYwLWJhdl9DS3RRd1A5TVRRZm5uRGx5VUNXbWdvdWdhVlcwaXlMX2h6WmFTTF9Kb19TSmg3NjNRLTZTV3RJWlhtN2JuVjJmN29lOFRWbkFVb1NsY09Sb25ZemdLZw?oc=5",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "發展局宣布推動香港廣泛採用的「新工程合約」（NEC）模式在深圳前海項目試行，同時持續鼓勵香港私人發展商及公營機構採用 NEC 協作合約管理，深化粵港兩地造價與合約標準對接。",
+      "tender_impact": "隨着 NEC4 進一步滲透至私人發展及大灣區跨境項目，承建商及顧問行在投標時對 Defined Cost 核算、Fee Percentage 定價及風險登記冊（Risk Register）量化能力的要求持續提升。",
+      "contract_vo_impact": "NEC 合約講求「實時處理變更」，嚴格執行 Compensation Event（CE）8 星期時限（Time Bar）與前瞻性報價（Prospective Assessment），與傳統 GCC／SFBC 竣工後算總賬的 VO 模式截然不同。",
+      "preliminaries_risk": "項目團隊必須配置具實戰經驗的 NEC Project Manager / Commercial Manager 及數碼協作平台（如 Cemar / DWSS），否則容易因漏發通知或成本紀錄不全而蒙受商業損失。",
+      "citations": [
+        "香港政府新聞公報（2026-12-01）：發展局推動新工程合約在前海試行"
+      ]
+    },
+    "content_hash": "cd87853eb4ef4772bc1ca754aebd7f59b9c869c5734d19c8fdfa28f709cecb06"
+  },
+  {
+    "id": "news-scmp-tuenmun-fire-20261130",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "SCMP",
+    "ref_no": "SCMP-20261130-01",
+    "title": "Hong Kong to prosecute contractors over fire at Tuen Mun industrial building（政府檢控屯門工廈火警涉事承建商）",
+    "publish_date": "2026-11-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "棚架",
+      "安全",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.scmp.com/news/hong-kong/society/article/3376340/hong-kong-prosecute-contractors-over-fire-tuen-mun-industrial-building",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "《南華早報》報道，特區政府決定就屯門工業大廈火警事故向涉事承建商提出檢控，顯示當局對工廈及維修地盤棚架防火與熱工序（Hot Work）監管的執法力度全面升級。",
+      "tender_impact": "工地安全及防火合規紀錄直接影響承建商於工務工程標書評審中的安全表現評分（Past Performance Score），以及工程全險（CAR Insurance）續保保費率；投標時須充分計入防火裝備與安全督導開支。",
+      "contract_vo_impact": "因承建商或其分判商違反安全法例引發火警、停工檢控或損毀現有樓宇結構，所有修復費用、第三方索償及工期延誤均須由承建商承擔，絕無 VO 或 EOT 索償理據。",
+      "preliminaries_risk": "高風險分判（如外牆棚架、燒焊、防水明火工序）必須嚴格執行熱工序許可證（Hot Work Permit）制度、配備阻燃防火毯及確保分判商購買足額勞保與第三者責任保險，避免大判承擔連帶賠償風險。",
+      "citations": [
+        "South China Morning Post (2026-11-30): Hong Kong to prosecute contractors over fire at Tuen Mun industrial building"
+      ]
+    },
+    "content_hash": "eb7578b32dfd71b6dfe31326c0604c75a1d9016a1c224858df3a002bdfed4215"
+  }
+]

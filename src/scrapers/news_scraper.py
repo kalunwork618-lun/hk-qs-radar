@@ -9,6 +9,7 @@ with keyword filtering, HTML tag cleanup, publisher extraction, and deduplicatio
 from __future__ import annotations
 
 import email.utils
+import hashlib
 import html as html_lib
 import re
 import xml.etree.ElementTree as ET
@@ -141,13 +142,16 @@ class NewsScraper(BaseScraper):
 
             pub_date = _parse_rss_date(entry["published"])
             source_prefix = re.sub(r"[^A-Z0-9]+", "", source_id.upper())[:6] or "NEWS"
+            stable_tag = hashlib.sha1(
+                f"{clean_title.lower()}|{link}".encode("utf-8")
+            ).hexdigest()[:6].upper()
             items.append(
                 RawItem(
                     source_id=source_id,
                     source_type="news",
                     department=department,
                     doc_type=publisher or default_doc_type,
-                    ref_no=f"{source_prefix}-{pub_date.replace('-', '')}-{idx:02d}",
+                    ref_no=f"{source_prefix}-{pub_date.replace('-', '')}-{stable_tag}",
                     title=clean_title,
                     publish_date=pub_date,
                     original_url=link,
@@ -171,15 +175,18 @@ class NewsScraper(BaseScraper):
         base_url = str(source_config["url"])
 
         filtered: List[RawItem] = []
-        for idx, item in enumerate(raw_items, start=1):
+        for item in raw_items:
             combined = f"{item.title} {item.summary_snippet}".lower()
             if keywords and not any(kw in combined for kw in keywords):
                 continue
             item.source_type = "news"
             item.department = str(source_config.get("department_code", "新聞"))
             item.doc_type = str(source_config.get("doc_type", "工程新聞"))
-            item.ref_no = f"NEWS-{item.publish_date.replace('-', '')}-{idx:02d}"
             item.original_url = urljoin(base_url, item.original_url)
+            stable_tag = hashlib.sha1(
+                f"{item.title.lower()}|{item.original_url}".encode("utf-8")
+            ).hexdigest()[:6].upper()
+            item.ref_no = f"NEWS-{item.publish_date.replace('-', '')}-{stable_tag}"
             filtered.append(item)
 
         return filtered

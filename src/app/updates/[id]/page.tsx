@@ -51,7 +51,7 @@ export async function generateMetadata({
     title: `${update.ref_no} ${update.title}`,
     description: update.qs_analysis.plain_summary,
     openGraph: {
-      title: `${update.ref_no} ${update.title} | HK QS Radar`,
+      title: `${update.ref_no} ${update.title} | HKQS Pulse｜港測脈搏`,
       description: update.qs_analysis.plain_summary,
       type: "article",
       publishedTime: update.publish_date,

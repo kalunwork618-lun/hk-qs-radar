@@ -8,8 +8,10 @@
  */
 export const IS_PAYWALL_ENABLED = false;
 
-export const SITE_NAME = "HK QS Radar";
-export const SITE_SUBTITLE = "香港工程法例與技術更新雷達";
+export const SITE_NAME = "HKQS Pulse";
+export const SITE_NAME_ZH = "港測脈搏";
+export const SITE_TAGLINE = "香港工程法規與造價情報雷達";
+export const SITE_FULL_TITLE = "HKQS Pulse｜港測脈搏 — 香港工程法規與造價情報雷達";
 
 export const STANDARD_TRADES = [
   "棚架",

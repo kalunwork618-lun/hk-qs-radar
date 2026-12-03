@@ -24,11 +24,15 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "HK QS Radar | 香港工程法例與技術更新雷達",
-    template: "%s | HK QS Radar",
+    default: "HKQS Pulse｜港測脈搏 — 香港工程法規與造價情報雷達",
+    template: "%s | HKQS Pulse｜港測脈搏",
   },
   description:
-    "每日自動追蹤香港屋宇署（BD PNAP / PNRC）、發展局（DEVB TC(W) 工務技術通告）及香港建造業新聞，提供香港工料測量師（QS）實戰造價、標書與 VO 合約風險分析。",
+    "每日自動追蹤香港屋宇署（BD PNAP / PNRC）、發展局（DEVB TC(W) 工務技術通告）、香港公務工程招標地圖及多媒體建造業新聞，提供香港工料測量師（QS）實戰造價、標書與 VO 合約風險分析。",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -41,7 +45,7 @@ export default function RootLayout({
       lang="zh-Hant-HK"
       className={`${inter.variable} ${notoSansTc.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-slate-50/70 font-sans text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+      <body className="min-h-screen bg-surface-50 font-sans text-slate-900 antialiased selection:bg-harbour-950 selection:text-gold-400">
         {children}
       </body>
     </html>

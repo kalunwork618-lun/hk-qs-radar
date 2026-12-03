@@ -36,14 +36,24 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <Navbar activeSource={filters.source ?? "all"} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-5 px-4 py-6 sm:px-6">
-        {/* Compact Page Intro */}
-        <div className="flex flex-col gap-1">
-          <h1 className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">
-            香港工程法例與技術更新雷達
-          </h1>
-          <p className="text-sm text-slate-600">
-            自動追蹤屋宇署（BD PNAP / PNRC）、發展局（DEVB TC(W)）及每日建造業新聞，提煉香港工料測量師（QS）實戰標書與合約影響分析。
-          </p>
+        {/* Compact Victoria Harbour Brand Intro Strip */}
+        <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] px-5 py-5 text-white shadow-sm sm:px-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-xl">
+                HKQS <span className="text-[#FBBF24]">Pulse</span>｜港測脈搏 — 香港工程法規與造價情報雷達
+              </h1>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                自動追蹤屋宇署（BD PNAP / PNRC）、發展局（DEVB TC(W)）及多媒體香港建造業新聞，為前線 QS 提煉標書單價、VO 追溯力及 Preliminaries 風險分析。
+              </p>
+            </div>
+            <Link
+              href="/tenders"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#0B1120] shadow-sm transition-colors hover:bg-[#FBBF24]"
+            >
+              前往公務招標 3D 地圖 →
+            </Link>
+          </div>
         </div>
 
         {/* Stats Bar */}
@@ -91,12 +101,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </section>
       </main>
 
-      <footer className="mt-12 border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6">
-          <span>
-            HK QS Radar · 監測屋宇署 (BD)、發展局 (DEVB) 及香港工程新聞
+      <footer className="mt-12 border-t border-[#1E293B] bg-[#0F172A] text-slate-300">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs sm:flex-row sm:px-6">
+          <span className="font-medium text-slate-200">
+            HKQS <span className="text-[#FBBF24]">Pulse</span>｜港測脈搏 · 監測屋宇署 (BD)、發展局 (DEVB) 及香港工程新聞
           </span>
-          <span>以上 AI 分析僅供參考，不構成法律或合約意見</span>
+          <span className="text-slate-400">以上 AI 分析僅供參考，不構成法律或合約意見</span>
         </div>
       </footer>
     </div>

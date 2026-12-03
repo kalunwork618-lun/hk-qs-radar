@@ -201,29 +201,31 @@ export function TendersDashboardClient({
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
         {/* Page Header + Sync Trigger */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">
-              公務工程招標與造價指數雷達
-            </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              追蹤香港七大工務部門（ArchSD / DevB / HA / DSD / CEDD / HyD / WSD）招標公告，以及 C&amp;SD E052 物料價、ArchSD BPI 及 CIC 工資 12 個月走勢。
-            </p>
-          </div>
+        <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] px-5 py-5 text-white shadow-sm sm:px-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-xl">
+                公務工程招標與造價指數雷達
+              </h1>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                追蹤香港七大工務部門（ArchSD / DevB / HA / DSD / CEDD / HyD / WSD）招標公告與地政總署 3D 互動工地地圖，以及 C&amp;SD E052、ArchSD BPI 及 CIC 工資走勢。
+              </p>
+            </div>
 
-          <div className="flex items-center gap-2.5 self-start sm:self-auto">
-            <span className="text-xs text-slate-500 tabular-nums">
-              更新：{formatDateTimeHK(lastSyncAt)}
-            </span>
-            <button
-              type="button"
-              disabled={isSyncing}
-              onClick={() => handleTriggerSync("live")}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:bg-slate-800 disabled:opacity-60"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-              {isSyncing ? "同步中..." : "即時同步招標與指數"}
-            </button>
+            <div className="flex items-center gap-3 self-start sm:self-auto">
+              <span className="text-xs text-slate-400 tabular-nums">
+                更新：{formatDateTimeHK(lastSyncAt)}
+              </span>
+              <button
+                type="button"
+                disabled={isSyncing}
+                onClick={() => handleTriggerSync("live")}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F59E0B] px-3.5 py-2 text-xs font-bold text-[#0B1120] shadow-sm transition-colors hover:bg-[#FBBF24] disabled:opacity-60"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+                {isSyncing ? "同步中..." : "即時同步招標與指數"}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -298,12 +300,12 @@ export function TendersDashboardClient({
         />
       </main>
 
-      <footer className="mt-12 border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6">
-          <span>
-            HK QS Radar · ArchSD / DevB / HA / DSD / CEDD / HyD / WSD 及 C&amp;SD E052 / BPI / CIC
+      <footer className="mt-12 border-t border-[#1E293B] bg-[#0F172A] text-slate-300">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs sm:flex-row sm:px-6">
+          <span className="font-medium text-slate-200">
+            HKQS <span className="text-[#FBBF24]">Pulse</span>｜港測脈搏 · ArchSD / DevB / HA / DSD / CEDD / HyD / WSD 及 C&amp;SD E052 / BPI / CIC
           </span>
-          <span>以上資料僅供參考，請以政府官方招標公告為準</span>
+          <span className="text-slate-400">以上資料僅供參考，請以政府官方招標公告為準</span>
         </div>
       </footer>
 

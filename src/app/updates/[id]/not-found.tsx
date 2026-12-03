@@ -20,7 +20,7 @@ export default function UpdateNotFound() {
         <Link href="/" className="mt-6">
           <Button type="button">
             <ArrowLeft className="h-4 w-4" />
-            返回 HK QS Radar 首頁
+            返回 HKQS Pulse｜港測脈搏首頁
           </Button>
         </Link>
       </main>

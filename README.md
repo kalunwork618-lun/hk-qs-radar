@@ -1,53 +1,70 @@
-# HK QS Radar（香港工料測量招標及造價雷達 · Phase 1）
+# 香港工程法例與技術更新雷達 (HK QS Radar) — 第一階段
 
-全端 **Next.js (App Router + TypeScript + Tailwind CSS)** 應用，專為香港工料測量師（Quantity Surveyors）設計，整合公務工程招標雷達（Part A 資料擷取與 REST API）及互動式儀表板（Part B Web Dashboard），並針對 **Vercel** 部署最佳化。
+專為香港工料測量師（Quantity Surveyors）而設的自動化工程法例、技術通告及建造業新聞雷達，包含：
+- **Part A（後端自動化數據管線）**：Python + GitHub Actions，每日 HKT 08:00 自動監測屋宇署（BD What's New / PNAP / PNRC）、發展局（DEVB 工務技術通告 TC(W)）及香港工程新聞，透過 Baseline Diff 防重複計費、抽 PDF 文字（含掃描檔偵測與暫存檔即時刪除）並呼叫 OpenAI / Anthropic 生成香港 QS 實戰分析 JSON。
+- **Part B（前端網站介面）**：Next.js (App Router + TypeScript) + Tailwind CSS + shadcn/ui + Lucide React，直接讀取 `data/output/` JSON（預留日後無痛切換 Supabase），提供 URL Query 同步多維篩選及 `/updates/[id]` 詳情頁（含 `IS_PAYWALL_ENABLED` 預留付費牆開關）。
 
-## 核心功能
+---
 
-### Part A — 資料擷取引擎與後端 REST API
-- **七大香港公務工程部門招標追蹤**：
-  - `ArchSD`（建築署）、`DevB`（發展局）、`HA`（房委會／房屋署）、`DSD`（渠務署）、`CEDD`（土木工程拓展署）、`HyD`（路政署）、`WSD`（水務署）
-  - 採用統一的 `TenderSourceAdapter` 介面，支援即時抓取政府招標網頁，並於離線、超時或版面變動時自動切換至結構化離線基準資料（Fallback）。
-- **建築物料價格與工資／造價指數**：
-  - 政府統計處 **C&SD Table E052**（高拉力鋼筋、普通波特蘭水泥、預拌混凝土、工業柴油）
-  - 建築署 **ArchSD BPI / BSTPI** 投標價格指數
-  - 建造業議會 **CIC 建築工人每日平均工資**（紮鐵工、模板工、電氣裝配工）
-- **REST API 端點**：
-  - `GET /api/health` — 系統健康狀態、資料統計與最近同步狀態
-  - `GET /api/tenders` — 支援 `q`、`department`、`category`、`status`、`contractType`、`bookmarked`、`sort` 查詢
-  - `POST / PATCH /api/tenders/[id]/bookmark` — 切換或設定標書追蹤狀態
-  - `GET /api/tenders/export` — 支援 `format=csv`（附 **UTF-8 BOM**，Excel 開啟繁體中文不亂碼）及 `format=json`
-  - `GET /api/indices` — 12 個月造價與物料指數序列，支援 `source=CSD_E052|ARCHSD_BPI|CIC_WAGE`
-  - `GET / POST /api/sync` — 查詢 Part A 同步日誌、手動觸發 Live / Fallback 同步，並支援 Vercel Cron 排程
+## 專案結構
 
-### Part B — Web 儀表板
-- **KPI 總覽**：進行中公務招標數、7 天內截標警示（可一鍵篩選）、追蹤清單數、估計工程總值（HK$）及最新 ArchSD BPI 指數。
-- **招標雷達列表**：關鍵字搜尋、部門／類別／狀態／合約形式（NEC4 ECC / NEC4 TSC / GCC / Design & Build）篩選、截標倒數警示、追蹤星標、標書詳情 Modal、UTF-8 BOM CSV 及 JSON 匯出。
-- **12 個月物料與造價指數走勢圖**：互動式 SVG 折線圖，支援分組切換、基期=100 正規化比較、圖例開關與即時滑鼠懸停數值檢視。
-- **Part A 同步日誌與手動觸發面板**：顯示各 Adapter 執行模式（`live` / `fallback`）、耗時、筆數與歷史同步紀錄。
-
-## 本地開發與測試
-
-```bash
-# 安裝相依套件
-npm install
-
-# 啟動開發伺服器
-npm run dev
-
-# 執行型別檢查
-npm run typecheck
-
-# 執行 Vitest 單元與 API 測試
-npm test
-
-# 執行生產環境建置驗證
-npm run build
-
-# 手動執行 Part A CLI 爬蟲同步
-npm run sync:run
+```text
+hk-qs-radar/
+├── .github/workflows/daily_pipeline.yml   # 每日 HKT 08:00 (00:00 UTC) 自動執行
+├── config/
+│   ├── departments.yaml                   # 政府部門監測設定（BD / DEVB）
+│   ├── news_sources.yaml                  # 工程新聞來源設定（RSS / 網頁）
+│   └── prompts.py                         # 香港 QS 專用 AI System / User Prompt
+├── src/
+│   ├── scrapers/                          # Python 爬蟲模組（base / html_table / news）
+│   ├── processors/                        # Python 處理模組（diff_engine / pdf_extractor / ai_analyzer）
+│   ├── storage/json_store.py              # 獨立 JSON 儲存層（預留日後轉 DB 接口）
+│   ├── notifier.py                        # 0 筆或異常抓取警報（Telegram / GitHub Issue）
+│   ├── app/                               # Next.js App Router 頁面（首頁 + /updates/[id]）
+│   ├── components/                        # 前端元件 + shadcn/ui 基礎元件
+│   ├── lib/                               # data.ts 讀檔篩選封裝 + config.ts (IS_PAYWALL_ENABLED)
+│   └── types/update.ts                    # 統一資料結構 TypeScript 型別
+├── data/
+│   ├── baseline/                          # 上次抓取基準快照（Diff 用）
+│   └── output/
+│       └── mock_updates.json              # 6 筆香港工程測試數據（含 1 筆掃描檔 manual review）
+├── tests/test_pipeline.py                 # Part A Python 單元測試
+├── main.py                                # Part A CLI 入口（--mode all/gov/news --dry-run）
+├── requirements.txt                       # Python 相依套件
+├── package.json                           # Next.js 前端相依套件
+└── vercel.json                            # Vercel 香港區域（hkg1）部署設定
 ```
 
-## Vercel 部署
+---
 
-專案已包含 [`vercel.json`](./vercel.json)，預設部署區域為香港（`hkg1`），並已設定工作日定時觸發 `/api/sync`（`0 1 * * 1-5` UTC，即香港時間上午 9:00）。直接將本儲存庫連接至 Vercel 即可一鍵部署。
+## Part A：本地測試與 GitHub Actions 設定
+
+```bash
+# 安裝 Python 相依套件
+pip install -r requirements.txt
+
+# 執行單元測試
+python3 -m unittest discover -s tests -v
+
+# 本地 Dry-Run（實測抓取 BD / DEVB / 新聞與 Diff，不消耗任何 AI API 額度）
+python3 main.py --mode all --dry-run
+
+# 正式執行（需設定 OPENAI_API_KEY 或 ANTHROPIC_API_KEY）
+python3 main.py --mode all
+```
+
+### GitHub Secrets 設定（用於每日自動化管線）
+在 GitHub Repo 的 **Settings → Secrets and variables → Actions** 加入：
+- `OPENAI_API_KEY` 或 `ANTHROPIC_API_KEY`（二選一即可）
+- `TELEGRAM_BOT_TOKEN` 與 `TELEGRAM_CHAT_ID`（選填，用於爬蟲異常警報；同時亦支援自動建立 GitHub Issue）
+
+---
+
+## Part B：前端本地開發與 Vercel 部署
+
+```bash
+npm install
+npm run dev
+```
+
+開啟 `http://localhost:3000` 即可預覽首頁與 `/updates/[id]` 詳情頁；直接將本儲存庫匯入 [Vercel](https://vercel.com/new/import?s=https://github.com/kalunwork618-lun/hk-qs-radar) 即可零成本上線。

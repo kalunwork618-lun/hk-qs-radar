@@ -1,0 +1,68 @@
+name: HK QS Radar Daily Pipeline
+
+on:
+  schedule:
+    # Daily at 08:00 HKT (00:00 UTC)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pipeline mode (all / gov / news)"
+        required: false
+        default: "all"
+      dry_run:
+        description: "Dry run without LLM calls or committing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run HK QS Radar pipeline
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'all' }}"
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python main.py --mode "$MODE" --dry-run
+          else
+            python main.py --mode "$MODE"
+          fi
+
+      - name: Commit updated baseline and output JSON
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/baseline/ data/output/
+          if git diff --staged --quiet; then
+            echo "No new data updates to commit."
+          else
+            git commit -m "chore(data): daily HK QS Radar update ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi

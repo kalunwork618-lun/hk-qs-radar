@@ -2,22 +2,22 @@
   "name": "hk-qs-radar",
   "version": "1.0.0",
   "private": true,
-  "description": "HK QS Radar — Hong Kong Public Works Tender & Construction Cost Index Intelligence Platform",
+  "description": "HK QS Radar — 香港工程法例與技術更新雷達 (BD / DEVB / 每日工程新聞)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "sync:run": "tsx src/lib/scrapers/cli-sync.ts"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "lucide-react": "^0.469.0",
     "next": "^15.2.4",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
@@ -26,8 +26,6 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
-    "tsx": "^4.19.3",
-    "typescript": "^5.8.2",
-    "vitest": "^3.0.9"
+    "typescript": "^5.8.2"
   }
 }

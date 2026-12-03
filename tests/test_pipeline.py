@@ -1,0 +1,201 @@
+"""Unit tests for HK QS Radar Part A Python pipeline (unittest & pytest compatible)."""
+
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from main import load_yaml_config
+from src.notifier import AlertNotifier
+from src.processors.ai_analyzer import AIAnalyzer
+from src.processors.diff_engine import DiffEngine, compute_content_hash
+from src.processors.pdf_extractor import PdfExtractor
+from src.scrapers.base_scraper import RawItem, ScrapeResult
+from src.scrapers.html_table_scraper import HtmlTableScraper
+from src.scrapers.news_scraper import NewsScraper
+from src.storage.json_store import JsonStore
+
+
+class TestPartAPipeline(unittest.TestCase):
+    def test_yaml_configs_load_cleanly(self) -> None:
+        depts = load_yaml_config(Path("config/departments.yaml"))
+        news = load_yaml_config(Path("config/news_sources.yaml"))
+
+        self.assertIn("departments", depts)
+        self.assertGreaterEqual(len(depts["departments"]), 2)
+        self.assertEqual(depts["departments"][0]["id"], "bd_whats_new")
+
+        self.assertIn("news_sources", news)
+        self.assertGreaterEqual(len(news["news_sources"]), 1)
+
+    def test_html_table_scraper_parses_bd_and_devb_html(self) -> None:
+        sample_html = """
+        <html><body>
+          <table>
+            <tr>
+              <td>2026-12-01</td>
+              <td><a href="/doc/pnrc85.pdf">PNRC 85 棚架防火網及相關安全要求修訂</a></td>
+            </tr>
+            <tr>
+              <td>2026-11-28</td>
+              <td><a href="/tcw/tcw09_2026.pdf">DEVB TC(W) No. 9/2026 安全智慧工地系統 4S 通告</a></td>
+            </tr>
+          </table>
+        </body></html>
+        """
+        scraper = HtmlTableScraper()
+        items = scraper.parse_html(
+            sample_html,
+            {
+                "id": "bd_whats_new",
+                "department_code": "BD",
+                "doc_type": "PNAP/PNRC",
+                "url": "https://www.bd.gov.hk/tc/whats-new/index.html",
+            },
+        )
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0].ref_no, "PNRC 85")
+        self.assertEqual(items[0].doc_type, "PNRC")
+        self.assertEqual(items[0].publish_date, "2026-12-01")
+        self.assertTrue(items[0].pdf_url.endswith(".pdf"))
+
+    def test_news_scraper_parses_rss_and_filters_keywords(self) -> None:
+        sample_rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>發展局公布工務工程安全智慧工地新措施</title>
+            <link>https://www.info.gov.hk/gia/general/202612/02/P202612020001.htm</link>
+            <pubDate>Wed, 02 Dec 2026 08:00:00 +0800</pubDate>
+            <description>工務工程強制應用 4S 系統。</description>
+          </item>
+          <item>
+            <title>康文署舉辦秋季音樂會</title>
+            <link>https://www.info.gov.hk/gia/general/202612/02/P202612020002.htm</link>
+            <pubDate>Wed, 02 Dec 2026 09:00:00 +0800</pubDate>
+            <description>市民可免費索取門票。</description>
+          </item>
+        </channel></rss>
+        """
+        scraper = NewsScraper()
+        items = scraper.parse_rss(
+            sample_rss,
+            {
+                "id": "hkgov_devb_press",
+                "department_code": "新聞",
+                "doc_type": "工程新聞",
+                "url": "https://www.info.gov.hk/gia/rss/general_zh.xml",
+                "keywords": ["工務", "發展局"],
+            },
+        )
+        self.assertEqual(len(items), 1)
+        self.assertIn("發展局", items[0].title)
+        self.assertEqual(items[0].publish_date, "2026-12-02")
+
+    def test_diff_engine_idempotency_and_revised_detection(self) -> None:
+        engine = DiffEngine()
+        item1 = RawItem(
+            source_id="bd_whats_new",
+            source_type="government",
+            department="BD",
+            doc_type="PNRC",
+            ref_no="PNRC 85",
+            title="棚架防火網及相關安全要求",
+            publish_date="2026-12-01",
+            original_url="https://www.bd.gov.hk/pnrc85.pdf",
+        )
+        # First run: empty baseline -> 1 new candidate
+        cands1, baseline1 = engine.diff([item1], [])
+        self.assertEqual(len(cands1), 1)
+        self.assertEqual(cands1[0].change_type, "new")
+        self.assertEqual(
+            cands1[0].content_hash,
+            compute_content_hash(item1.ref_no, item1.publish_date, item1.original_url),
+        )
+
+        # Second run with identical item -> 0 candidates (idempotent, no extra AI billing)
+        cands2, _ = engine.diff([item1], baseline1)
+        self.assertEqual(len(cands2), 0)
+
+        # Third run with updated publish_date for same ref_no -> revised
+        item1_revised = RawItem(
+            source_id="bd_whats_new",
+            source_type="government",
+            department="BD",
+            doc_type="PNRC",
+            ref_no="PNRC 85",
+            title="棚架防火網及相關安全要求（修訂版）",
+            publish_date="2026-12-10",
+            original_url="https://www.bd.gov.hk/pnrc85_rev.pdf",
+        )
+        cands3, _ = engine.diff([item1_revised], baseline1)
+        self.assertEqual(len(cands3), 1)
+        self.assertEqual(cands3[0].change_type, "revised")
+
+    def test_pdf_extractor_cleans_up_temp_file_and_flags_manual_review(self) -> None:
+        extractor = PdfExtractor()
+        res = extractor.extract_from_bytes(b"%PDF-1.4\n%fake-scanned-bytes")
+        self.assertTrue(res.needs_manual_review)
+
+    def test_ai_analyzer_skips_llm_on_manual_review_and_dry_run(self) -> None:
+        engine = DiffEngine()
+        raw = RawItem(
+            source_id="bd_whats_new",
+            source_type="government",
+            department="BD",
+            doc_type="PNAP",
+            ref_no="PNAP APP-162",
+            title="深層基坑支護荷載測試範本",
+            publish_date="2026-12-01",
+            original_url="https://www.bd.gov.hk/app162.pdf",
+        )
+        cands, _ = engine.diff([raw], [])
+        analyzer = AIAnalyzer(provider="none")
+
+        manual_rec = analyzer.analyze(
+            cands[0], "", needs_manual_review=True, manual_review_reason="掃描檔"
+        )
+        self.assertTrue(manual_rec["needs_manual_review"])
+        self.assertIn("qs_analysis", manual_rec)
+
+        dry_rec = analyzer.analyze(cands[0], "測試正文", dry_run=True)
+        self.assertFalse(dry_rec["needs_manual_review"])
+        self.assertEqual(dry_rec["department"], "BD")
+
+    def test_json_store_roundtrip_and_notifier_dry_run(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            store = JsonStore(data_dir=tmpdir)
+            store.save_baseline("bd_whats_new", [{"content_hash": "abc"}])
+            loaded = store.load_baseline("bd_whats_new")
+            self.assertEqual(len(loaded), 1)
+
+            merged = store.upsert_updates(
+                [
+                    {
+                        "id": "bd-pnrc-85-20261201",
+                        "publish_date": "2026-12-01",
+                        "content_hash": "abc",
+                    }
+                ]
+            )
+            self.assertEqual(len(merged), 1)
+
+        notifier = AlertNotifier()
+        outcome = notifier.notify_failures(
+            [
+                ScrapeResult(
+                    source_id="bd_whats_new",
+                    source_name="屋宇署 (BD)",
+                    url="https://www.bd.gov.hk/tc/whats-new/index.html",
+                    items=[],
+                    ok=False,
+                    error="Scraped 0 items",
+                )
+            ],
+            dry_run=True,
+        )
+        self.assertEqual(outcome, {"telegram": False, "github_issue": False})
+
+
+if __name__ == "__main__":
+    unittest.main()

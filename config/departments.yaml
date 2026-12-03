@@ -1,0 +1,27 @@
+departments:
+  - id: bd_whats_new
+    name: "屋宇署 (BD)"
+    department_code: "BD"
+    doc_type: "PNAP/PNRC/通告"
+    url: "https://www.bd.gov.hk/tc/whats-new/index.html"
+    scraper_type: "html_table"
+    schedule: "daily"
+    enabled: true
+
+  - id: bd_pnap_pnrc
+    name: "屋宇署 (BD) 作業備考"
+    department_code: "BD"
+    doc_type: "PNAP/PNRC"
+    url: "https://www.bd.gov.hk/tc/resources/codes-and-references/practice-notes-and-circular-letters/index_pnrc.html"
+    scraper_type: "html_table"
+    schedule: "daily"
+    enabled: true
+
+  - id: devb_tcw
+    name: "發展局 (DEVB)"
+    department_code: "DEVB"
+    doc_type: "TC(W) 工務技術通告"
+    url: "https://www.devb.gov.hk/tc/publications_and_press_releases/technical_circulars/index.html"
+    scraper_type: "html_table"
+    schedule: "weekly"
+    enabled: true

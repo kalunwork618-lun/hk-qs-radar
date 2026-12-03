@@ -1,0 +1,59 @@
+news_sources:
+  - id: hkgov_devb_press
+    name: "香港政府新聞公報（發展及基建）"
+    department_code: "新聞"
+    doc_type: "工程新聞"
+    url: "https://www.info.gov.hk/gia/rss/general_zh.xml"
+    scraper_type: "rss"
+    keywords:
+      - "工程"
+      - "建造"
+      - "建築"
+      - "屋宇署"
+      - "發展局"
+      - "工務"
+      - "棚架"
+      - "組裝合成"
+      - "MiC"
+      - "北部都會區"
+      - "標書"
+      - "地盤"
+    schedule: "daily"
+    enabled: true
+
+  - id: cic_news
+    name: "建造業議會 (CIC) 最新消息"
+    department_code: "新聞"
+    doc_type: "行業動態"
+    url: "https://www.cic.hk/chi/main/aboutcic/news_and_updates/index.html"
+    scraper_type: "html"
+    keywords:
+      - "安全"
+      - "工資"
+      - "MiC"
+      - "BIM"
+      - "棚架"
+      - "碳排放"
+      - "分判"
+      - "指引"
+    schedule: "daily"
+    enabled: true
+
+  - id: hkis_news
+    name: "香港測量師學會 (HKIS) 公告"
+    department_code: "新聞"
+    doc_type: "專業通告"
+    url: "https://www.hkis.org.hk/en/newsroom_news.html"
+    scraper_type: "html"
+    keywords:
+      - "QS"
+      - "Quantity Surveying"
+      - "HKSMM"
+      - "NEC"
+      - "Contract"
+      - "工料測量"
+      - "合約"
+      - "標準合約"
+    schedule: "daily"
+    # HKIS 官網偶發對自動化請求回傳 HTTP 500，預設暫停，可按需要手動啟用
+    enabled: false

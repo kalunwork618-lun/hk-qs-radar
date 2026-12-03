@@ -1,0 +1,134 @@
+[
+  {
+    "id": "bd-pnrc-85-20261201",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 85",
+    "title": "棚架防火網、阻燃保護幕及外牆搭建安全要求修訂",
+    "publish_date": "2026-12-01",
+    "effective_date": "2026-12-20",
+    "change_type": "revised",
+    "trades": ["棚架", "安全", "Preliminaries"],
+    "original_url": "https://www.bd.gov.hk/tc/resources/codes-and-references/practice-notes-and-circular-letters/index_pnrc.html",
+    "content_hash": "8a4e91f0c3b27e11f24a9d8832c45d9b6f0e1a442d1a0b7c54e9012f38ab1101",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署修訂 PNRC 85，規定所有高度超過 15 米的竹棚及金屬棚外圍保護網必須符合 BS 5867 Part 2 Type B 或同等阻燃標準，並需於地盤張貼每批次實驗室測試證書及每 14 天由合資格人士（CP）作數碼化巡檢記錄。",
+      "tender_impact": "新標書在 Pricing 外牆棚架分項（Scaffolding & Protective Screening）時，阻燃尼龍網物料單價預計較一般棚網上升約 18%–25%；同時需於 BQ 或 Preliminaries 內額外預留第三方阻燃抽樣測試費（每批約 HK$8,000–$12,000）。",
+      "contract_vo_impact": "對已簽署的標準私營合約（HKIS SFBC）及政府 GCC 合約，須檢視新例是否屬「Statutory Requirement Change」：若強制追溯適用於現有未拆棚項目，承建商可依據合約條款就物料差價及測試費申請 VO，但因未達標而被屋宇署停工則不可獲批 EOT。",
+      "preliminaries_risk": "高風險項目包括：阻燃棚網貨期較長可能影響開工進度、地盤安全主任及 CP 巡檢文書工時增加，以及分判商（棚仔分判）常見混用舊網帶來的合規罰款與返工風險，建議於分判合約加入嚴格 Back-to-back 驗收條款。",
+      "citations": ["PNRC 85 (2026 修訂版) 第 3.2 至 3.5 段", "附錄 B：阻燃網抽樣測試與證書存檔清單"]
+    }
+  },
+  {
+    "id": "devb-tcw-09-2026-20261128",
+    "source_type": "government",
+    "department": "DEVB",
+    "doc_type": "TC(W)",
+    "ref_no": "DEVB TC(W) No. 9/2026",
+    "title": "工務工程強制採用安全智慧工地系統（4S）擴大適用門檻及合約付款里程碑更新",
+    "publish_date": "2026-11-28",
+    "effective_date": "2027-01-01",
+    "change_type": "new",
+    "trades": ["安全", "機電", "Preliminaries", "合約管理"],
+    "original_url": "https://www.devb.gov.hk/tc/publications_and_press_releases/technical_circulars/index.html",
+    "content_hash": "2b7f44c8d19e03f45a6b8911c3d2e4f7019ab87c45de2100f982341a6b7c2202",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "發展局發出新技術通告，將強制採用「安全智慧工地系統」（4S）的工務工程合約門檻由 HK$3,000 萬下調至 HK$2,000 萬，並新增高空工作智能安全帶感應器及塔吊防碰撞監察為必備模組，且與中期付款（Interim Payment）掛鉤。",
+      "tender_impact": "HK$2,000 萬至 HK$3,000 萬組別（Group A / Group B 承建商）於投標時，須在 Preliminaries 內的 4S 專項 Pay Item 準確計入硬件租賃、雲端平台月費及保養開支（一般佔合約總值約 0.6%–1.1%），避免漏計造成毛利侵蝕。",
+      "contract_vo_impact": "本通告適用於 2027 年 1 月 1 日或之後招標的新工務合約，對現有進行中合約不具追溯力；惟若業主透過 Project Manager Instruction（NEC4 ECC）要求舊合約追加新增感應模組，則構成 Compensation Event（CE），可按 Defined Cost 加 Fee 申索。",
+      "preliminaries_risk": "系統未能於開工後 60 日內通過 4S 標籤評核將影響相關 Milestone Payment 發放，進而牽動現金流（Cash Flow）；另須預留專責 BIM / 4S 技術員人工及地盤 Wi-Fi／5G 網絡覆蓋費用。",
+      "citations": ["DEVB TC(W) No. 9/2026 第 4 段（適用門檻）", "附錄 A：4S 必備模組清單與付款認證準則"]
+    }
+  },
+  {
+    "id": "bd-pnap-adv-36-20261124",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP",
+    "ref_no": "PNAP ADV-36",
+    "title": "組裝合成建築法（MiC）預製模組防水接縫檢測及工廠質量監控指引（修訂）",
+    "publish_date": "2026-11-24",
+    "effective_date": "2026-12-15",
+    "change_type": "revised",
+    "trades": ["防水", "混凝土", "MiC"],
+    "original_url": "https://www.bd.gov.hk/tc/resources/codes-and-references/practice-notes-and-circular-letters/index_pnap.html",
+    "content_hash": "9c3d82a7f41e56b90c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f3303",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署更新 PNAP ADV-36，要求所有 MiC 項目於內地預製廠房出廠前進行 100% 模組窗框及廚廁防水接縫噴水測試，並於香港工地吊裝完成後額外抽取不少於 15% 的樓層接縫進行紅外線熱成像（Infrared Thermography）滲漏檢測。",
+      "tender_impact": "投標階段向 MiC 供應商詢價時，須要求報價明確包含大灣區廠房駐廠監工（QA/QC）及 100% 出廠試水成本；工地端則需額外預算專業紅外線檢測分判費用及防水膠（Sealant）雙重施工單價。",
+      "contract_vo_impact": "若設計及建造（D&B）或傳統合約正處於 MiC 廠房生產階段且圖則尚未獲 BD 最終批准，新增之 15% 現場紅外線檢測要求可能觸發合約內的法定修訂條款，QS 應立即發出 Early Warning Notice（NEC4）或通知工程師保留 VO 權利。",
+      "preliminaries_risk": "廠房出廠前全檢將延長單個模組製作週期約 2–3 日，容易形成吊裝關鍵路徑（Critical Path）瓶頸；若現場抽檢不合格需重新搭棚補漏，將衍生龐大外牆吊船（Gondola）租期及 Preliminaries 延長風險。",
+      "citations": ["PNAP ADV-36 第 6.1 段（廠房試水）", "附錄 C 第 4 頁（工地 15% 熱成像抽檢標準）"]
+    }
+  },
+  {
+    "id": "bd-pnap-app-162-20261120",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP",
+    "ref_no": "PNAP APP-162",
+    "title": "深層基坑支護及大口徑鑽孔樁荷載測試報告提交格式（掃描版附錄範本）",
+    "publish_date": "2026-11-20",
+    "effective_date": "2027-02-01",
+    "change_type": "new",
+    "trades": ["地基", "混凝土", "安全"],
+    "original_url": "https://www.bd.gov.hk/tc/resources/codes-and-references/practice-notes-and-circular-letters/index_pnap.html",
+    "content_hash": "4e1f90c2a8b7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c34404",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】系統偵測到屋宇署此份官方 PDF 附件屬於影像掃描檔（可抽取純文字少於 100 字元），為避免 AI 誤讀樁基測試參數或圖表數據，已自動跳過純文字推論，請 QS 直接點擊官方原文連結核對。",
+      "tender_impact": "尚未經 AI 自動解析；涉及深層基坑支護（ELS）及大口徑鑽孔樁（Large Diameter Bored Piles）之投標項目，請人工查閱官方原文附錄以確認荷載測試（Static / Osterberg Load Test）抽樣比例有否提高。",
+      "contract_vo_impact": "請直接核對原文生效日期（2027-02-01）及過渡期安排，確認正進行地基圖則入則（Foundation Submission）之項目是否需要補交測試報告。",
+      "preliminaries_risk": "地基測試儀器及樁基負載試驗直接影響大判入場前的關鍵工期，建議由地基分判及 RSE 同步覆核原文附錄表格。",
+      "citations": ["官方原文：PNAP APP-162 (2026-11-20) — 掃描版 PDF，需人工檢閱"]
+    }
+  },
+  {
+    "id": "news-sop-20261202",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "工程新聞",
+    "ref_no": "NEWS-20261202-01",
+    "title": "《建造業付款保障條例》全面實施在即：工務及私人合約「先付款、後爭議」審裁機制重點一覽",
+    "publish_date": "2026-12-02",
+    "effective_date": "2026-12-28",
+    "change_type": "new",
+    "trades": ["合約管理", "Preliminaries"],
+    "original_url": "https://www.devb.gov.hk/tc/construction_sector_matters/security_of_payment/index.html",
+    "content_hash": "7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c5505",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "《建造業付款保障條例》（SOP）將於本月底正式生效，全面禁止「先收款、後付款」（Pay when paid）條款，並強制規定付款方須於收到付款申索後 30 天內發出付款回應（Payment Response）及 60 天內付款，爭議可提交法定審裁（Adjudication）。",
+      "tender_impact": "大判及發展商在編製新標書及分判合約條款時，必須刪除有條件付款條文，並於投標財務模型中重算營運資金（Working Capital）及融資成本；對分判商而言則顯著降低壞賬風險，有助穩定分判報價水平。",
+      "contract_vo_impact": "法例將直接覆蓋新簽署的合資格主合約及分判合約。若 QS 團隊未能在法定 30 日限期內就分判商的 VO 或糧單發出正式 Payment Response，將面臨在法定審裁中被判全額支付申索金額的嚴重合約風險。",
+      "preliminaries_risk": "地盤及總部 QS 部門對糧單審核（Interim Valuation）與 VO 評估的時效壓力大增，建議立即建立數碼化 Payment Claim 追蹤日曆及 14 天內部預警機制，並預算潛在審裁（Adjudication）顧問及律師費。",
+      "citations": ["政府新聞公報 (2026-12-02)", "發展局《建造業付款保障條例》實施簡介"]
+    }
+  },
+  {
+    "id": "news-northern-metropolis-mic-20261130",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "行業動態",
+    "ref_no": "NEWS-20261130-02",
+    "title": "建造業議會公布最新建築工人每日平均工資：紮鐵及機電工種按年升幅顯著，北部都會區基建需求推高人力成本",
+    "publish_date": "2026-11-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": ["混凝土", "機電", "Preliminaries"],
+    "original_url": "https://www.cic.hk/chi/main/aboutcic/publications/construction_workers_wages/",
+    "content_hash": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f6606",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "建造業議會（CIC）最新統計顯示，受北部都會區基建及公營房屋上蓋密集動工帶動，公營項目紮鐵工每日平均工資已升至 HK$2,780（按年 +5.3%），電氣裝配工及消防技工亦錄得近 6% 增幅。",
+      "tender_impact": "編製未來 18–36 個月工期的固定總價合約（Lump Sum Fixed Price）投標單價時，應把鋼筋工程（Rebar Fixing）及屋宇裝備（E&M / BSI）人工通脹假設上調至每年 5%–6%，或積極採用預製鋼筋籠及 MiMEP 減低現場熟手工依賴。",
+      "contract_vo_impact": "對於含價格調整條款（Contract Price Fluctuations / NEC4 Option X1）的工務合約，QS 須密切核對政府統計處工資指數與實際分判加價幅度之間的剪刀差；無調價條款的私人固定總價合約則無法就純粹市場工資上漲申索 VO。",
+      "preliminaries_risk": "關鍵工種缺人容易導致分判商進度滯後，建議在分判標書評審時核實分判商自有班底人數，並評估申請輸入外勞配額所涉及的宿舍、交通及管理費（Preliminaries）成本。",
+      "citations": ["CIC 建造業議會公營建築工程工人平均每日工資報告 (2026 年 11 月)"]
+    }
+  }
+]

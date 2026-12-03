@@ -23,9 +23,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HK QS Radar | 香港工料測量公務招標與造價指數雷達",
+  title: {
+    default: "HK QS Radar | 香港工程法例與技術更新雷達",
+    template: "%s | HK QS Radar",
+  },
   description:
-    "追蹤香港七大工務部門（ArchSD、DevB、HA、DSD、CEDD、HyD、WSD）招標公告，以及政府統計處表 E052 建築材料價格、ArchSD BPI 投標價格指數及 CIC 工資走勢。",
+    "每日自動追蹤香港屋宇署（BD PNAP / PNRC）、發展局（DEVB TC(W) 工務技術通告）及香港建造業新聞，提供香港工料測量師（QS）實戰造價、標書與 VO 合約風險分析。",
 };
 
 export default function RootLayout({
@@ -38,7 +41,7 @@ export default function RootLayout({
       lang="zh-Hant-HK"
       className={`${inter.variable} ${notoSansTc.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+      <body className="min-h-screen bg-slate-50/70 font-sans text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
         {children}
       </body>
     </html>

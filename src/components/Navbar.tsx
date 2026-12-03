@@ -6,17 +6,18 @@ import { cn } from "@/lib/utils";
 import { SourceType } from "@/types/update";
 
 interface NavbarProps {
-  activeSource?: "all" | SourceType | "detail";
+  activeSource?: "all" | SourceType | "tenders" | "detail";
 }
 
 const NAV_TABS: Array<{
-  key: "all" | SourceType;
+  key: "all" | SourceType | "tenders";
   label: string;
   href: string;
 }> = [
   { key: "all", label: "全部更新", href: "/" },
   { key: "government", label: "政府備考與通告", href: "/?source=government" },
   { key: "news", label: "每日工程新聞", href: "/?source=news" },
+  { key: "tenders", label: "公務招標雷達", href: "/tenders" },
 ];
 
 export function Navbar({ activeSource = "all" }: NavbarProps) {
@@ -38,7 +39,7 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
           </div>
         </Link>
 
-        {/* Center: 3 Main Tabs */}
+        {/* Center: 4 Main Tabs */}
         <nav
           aria-label="主導覽頁籤"
           className="hidden items-center gap-1 rounded-lg bg-slate-100/80 p-1 md:flex"
@@ -50,7 +51,7 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
                 key={tab.key}
                 href={tab.href}
                 className={cn(
-                  "rounded-md px-3.5 py-1.5 text-xs font-medium transition-all",
+                  "rounded-md px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap",
                   isActive
                     ? "bg-white text-slate-900 shadow-sm"
                     : "text-slate-600 hover:text-slate-900"
@@ -73,7 +74,8 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
             className="cursor-not-allowed border-slate-200 bg-slate-50 text-slate-500 opacity-90"
           >
             <Lock className="h-3.5 w-3.5" />
-            <span>會員登入（即將推出）</span>
+            <span className="hidden sm:inline">會員登入（即將推出）</span>
+            <span className="sm:hidden">登入</span>
           </Button>
         </div>
       </div>
@@ -81,7 +83,7 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
       {/* Mobile Tabs Row */}
       <nav
         aria-label="行動版主導覽頁籤"
-        className="flex items-center gap-1 border-t border-slate-100 bg-slate-50/70 px-4 py-1.5 md:hidden"
+        className="grid grid-cols-4 gap-1 border-t border-slate-100 bg-slate-50/70 px-3 py-1.5 md:hidden"
       >
         {NAV_TABS.map((tab) => {
           const isActive = activeSource === tab.key;
@@ -90,7 +92,7 @@ export function Navbar({ activeSource = "all" }: NavbarProps) {
               key={`mobile-${tab.key}`}
               href={tab.href}
               className={cn(
-                "flex-1 rounded-md py-1.5 text-center text-xs font-medium transition-colors",
+                "rounded-md py-1.5 text-center text-[11px] font-medium transition-colors truncate px-1",
                 isActive
                   ? "bg-white text-slate-900 shadow-sm"
                   : "text-slate-600 hover:text-slate-900"

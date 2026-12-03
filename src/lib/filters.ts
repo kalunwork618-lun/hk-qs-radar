@@ -1,0 +1,155 @@
+import {
+  ContractType,
+  DepartmentCode,
+  TenderCategory,
+  TenderFilterParams,
+  TenderItem,
+  TenderStatus,
+  TenderSummaryKpi,
+} from "@/types/radar";
+
+export function parseTenderFilterSearchParams(
+  searchParams: URLSearchParams
+): TenderFilterParams {
+  const q = searchParams.get("q") ?? undefined;
+  const department =
+    (searchParams.get("department") as DepartmentCode | "ALL" | null) ?? "ALL";
+  const category =
+    (searchParams.get("category") as TenderCategory | "ALL" | null) ?? "ALL";
+  const status =
+    (searchParams.get("status") as TenderStatus | "ALL" | null) ?? "ALL";
+  const contractType =
+    (searchParams.get("contractType") as ContractType | "ALL" | null) ?? "ALL";
+  const bookmarkedParam = searchParams.get("bookmarked");
+  const bookmarked = bookmarkedParam === "true" || bookmarkedParam === "1";
+  const sortParam = searchParams.get("sort");
+  const sort: TenderFilterParams["sort"] =
+    sortParam === "latest" || sortParam === "valueDesc" || sortParam === "valueAsc"
+      ? sortParam
+      : "closingSoon";
+
+  return {
+    q,
+    department,
+    category,
+    status,
+    contractType,
+    bookmarked: bookmarked ? true : undefined,
+    sort,
+  };
+}
+
+export function filterAndSortTenders(
+  tenders: TenderItem[],
+  params: TenderFilterParams
+): TenderItem[] {
+  const query = (params.q ?? "").trim().toLowerCase();
+
+  const filtered = tenders.filter((item) => {
+    if (params.department && params.department !== "ALL" && item.department !== params.department) {
+      return false;
+    }
+    if (params.category && params.category !== "ALL" && item.category !== params.category) {
+      return false;
+    }
+    if (params.status && params.status !== "ALL" && item.status !== params.status) {
+      return false;
+    }
+    if (
+      params.contractType &&
+      params.contractType !== "ALL" &&
+      item.contractType !== params.contractType
+    ) {
+      return false;
+    }
+    if (params.bookmarked === true && !item.bookmarked) {
+      return false;
+    }
+    if (query) {
+      const haystack = [
+        item.tenderRef,
+        item.title,
+        item.titleEn,
+        item.department,
+        item.departmentNameZh,
+        item.location,
+        item.contractType,
+        item.contractorGroup,
+        item.summary,
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!haystack.includes(query)) return false;
+    }
+    return true;
+  });
+
+  const sortBy = params.sort ?? "closingSoon";
+
+  return [...filtered].sort((a, b) => {
+    if (sortBy === "valueDesc") {
+      return b.estimatedValueHKD - a.estimatedValueHKD;
+    }
+    if (sortBy === "valueAsc") {
+      return a.estimatedValueHKD - b.estimatedValueHKD;
+    }
+    if (sortBy === "latest") {
+      return Date.parse(b.publishDate) - Date.parse(a.publishDate);
+    }
+
+    // Default: closingSoon — active tenders sorted by nearest closing date first, then closed/awarded
+    const aActive = a.status === "Open" || a.status === "Closing Soon";
+    const bActive = b.status === "Open" || b.status === "Closing Soon";
+    if (aActive !== bActive) {
+      return aActive ? -1 : 1;
+    }
+    return Date.parse(a.closingDate) - Date.parse(b.closingDate);
+  });
+}
+
+export function computeTenderSummary(tenders: TenderItem[]): TenderSummaryKpi {
+  let openCount = 0;
+  let closingSoonCount = 0;
+  let bookmarkedCount = 0;
+  let totalEstimatedValueHKD = 0;
+  let liveSourceCount = 0;
+
+  for (const t of tenders) {
+    if (t.status === "Open" || t.status === "Closing Soon") {
+      openCount += 1;
+      totalEstimatedValueHKD += t.estimatedValueHKD;
+    }
+    if (t.status === "Closing Soon") {
+      closingSoonCount += 1;
+    }
+    if (t.bookmarked) {
+      bookmarkedCount += 1;
+    }
+    if (t.sourceMode === "live") {
+      liveSourceCount += 1;
+    }
+  }
+
+  return {
+    totalTenders: tenders.length,
+    openCount,
+    closingSoonCount,
+    bookmarkedCount,
+    totalEstimatedValueHKD,
+    liveSourceCount,
+  };
+}
+
+export function extractTenderFacets(tenders: TenderItem[]): {
+  departments: DepartmentCode[];
+  categories: TenderCategory[];
+  statuses: TenderStatus[];
+  contractTypes: ContractType[];
+} {
+  const departments = Array.from(new Set(tenders.map((t) => t.department)));
+  const categories = Array.from(new Set(tenders.map((t) => t.category)));
+  const statuses = Array.from(new Set(tenders.map((t) => t.status)));
+  const contractTypes = Array.from(new Set(tenders.map((t) => t.contractType)));
+
+  return { departments, categories, statuses, contractTypes };
+}

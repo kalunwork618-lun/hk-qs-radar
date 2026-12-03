@@ -1,0 +1,220 @@
+"use client";
+
+import { useEffect } from "react";
+import {
+  Bookmark,
+  Building2,
+  CalendarClock,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  MapPin,
+  UserCheck,
+  X,
+} from "lucide-react";
+import {
+  formatDateShort,
+  formatHKDMillions,
+  getClosingCountdown,
+} from "@/lib/format";
+import { CATEGORY_LABELS, STATUS_LABELS, TenderItem } from "@/types/radar";
+
+interface TenderDetailModalProps {
+  tender: TenderItem | null;
+  onClose: () => void;
+  onToggleBookmark: (tenderId: string) => void;
+  bookmarkPendingId: string | null;
+}
+
+export function TenderDetailModal({
+  tender,
+  onClose,
+  onToggleBookmark,
+  bookmarkPendingId,
+}: TenderDetailModalProps) {
+  useEffect(() => {
+    if (!tender) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [tender, onClose]);
+
+  if (!tender) return null;
+
+  const countdown = getClosingCountdown(tender.closingDate);
+  const isPending = bookmarkPendingId === tender.id;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tender-modal-title"
+      onClick={onClose}
+    >
+      <div
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wide text-slate-700">
+                {tender.tenderRef}
+              </span>
+              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                {tender.department} · {tender.departmentNameZh}
+              </span>
+              <span className="rounded-md bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-800">
+                {tender.contractType}
+              </span>
+              <span
+                className={`rounded-md px-2 py-0.5 text-xs font-medium ${
+                  countdown.urgency === "critical"
+                    ? "bg-rose-50 text-rose-700"
+                    : countdown.urgency === "warning"
+                    ? "bg-amber-50 text-amber-800"
+                    : countdown.urgency === "closed"
+                    ? "bg-slate-100 text-slate-600"
+                    : "bg-emerald-50 text-emerald-700"
+                }`}
+              >
+                {STATUS_LABELS[tender.status]} · {countdown.label}
+              </span>
+            </div>
+            <h2
+              id="tender-modal-title"
+              className="mt-2 text-lg font-semibold leading-snug text-slate-900"
+            >
+              {tender.title}
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">{tender.titleEn}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="關閉標書詳情"
+            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="space-y-6 px-6 py-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <FileText className="h-3.5 w-3.5" />
+                估計工程金額 / 工程類別
+              </div>
+              <div className="mt-1.5 flex items-baseline gap-2">
+                <span className="tabular-nums text-lg font-semibold text-slate-900">
+                  {formatHKDMillions(tender.estimatedValueHKD)}
+                </span>
+                <span className="text-xs text-slate-600">
+                  {CATEGORY_LABELS[tender.category]}
+                </span>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <CalendarClock className="h-3.5 w-3.5" />
+                招標及截標日期 (HKT)
+              </div>
+              <div className="mt-1.5 space-y-0.5 text-xs text-slate-700 tabular-nums">
+                <div>招標日期：{tender.publishDate}</div>
+                <div className="font-semibold text-slate-900">
+                  截標時間：{formatDateShort(tender.closingDate)} 12:00 HKT
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <Building2 className="h-3.5 w-3.5" />
+                承建商資格組別
+              </div>
+              <div className="mt-1.5 text-xs font-medium text-slate-800">
+                {tender.contractorGroup}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <MapPin className="h-3.5 w-3.5" />
+                工程地點
+              </div>
+              <div className="mt-1.5 text-xs font-medium text-slate-800">
+                {tender.location}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              項目摘要 (QS 評估重點)
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              {tender.summary}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              主要工程範圍 (Key Scope of Works)
+            </h3>
+            <ul className="mt-2.5 space-y-2">
+              {tender.keyScope.map((scopeItem, index) => (
+                <li
+                  key={index}
+                  className="flex items-start gap-2.5 text-sm text-slate-700"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>{scopeItem}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex items-center gap-2 rounded-lg bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
+            <UserCheck className="h-4 w-4 shrink-0 text-slate-400" />
+            <span>聯絡人員：{tender.contactOfficer}</span>
+          </div>
+        </div>
+
+        <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/95 px-6 py-4">
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={() => onToggleBookmark(tender.id)}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+              tender.bookmarked
+                ? "border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100"
+                : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+            }`}
+          >
+            <Bookmark
+              className={`h-4 w-4 ${tender.bookmarked ? "fill-sky-600 text-sky-600" : ""}`}
+            />
+            {tender.bookmarked ? "已加入追蹤清單" : "加入追蹤清單"}
+          </button>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={tender.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+            >
+              前往官方招標公告
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

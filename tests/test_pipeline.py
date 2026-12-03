@@ -92,6 +92,32 @@ class TestPartAPipeline(unittest.TestCase):
         self.assertIn("發展局", items[0].title)
         self.assertEqual(items[0].publish_date, "2026-12-02")
 
+        # Google News multi-media <source> tag extraction
+        gnews_rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>北部都會區基建招標加快 業界料帶動建造業需求 - 明報新聞網</title>
+            <link>https://news.google.com/rss/articles/sample123</link>
+            <pubDate>Wed, 02 Dec 2026 10:00:00 +0800</pubDate>
+            <description>&lt;a href="#"&gt;北部都會區&lt;/a&gt; 工程招標最新消息。</description>
+            <source url="https://news.mingpao.com">明報新聞網</source>
+          </item>
+        </channel></rss>
+        """
+        gitems = scraper.parse_rss(
+            gnews_rss,
+            {
+                "id": "google_news_hk_construction",
+                "department_code": "新聞",
+                "doc_type": "港媒綜合",
+                "url": "https://news.google.com/rss/search?q=test",
+                "keywords": [],
+            },
+        )
+        self.assertEqual(len(gitems), 1)
+        self.assertEqual(gitems[0].doc_type, "明報新聞網")
+        self.assertEqual(gitems[0].title, "北部都會區基建招標加快 業界料帶動建造業需求")
+
     def test_diff_engine_idempotency_and_revised_detection(self) -> None:
         engine = DiffEngine()
         item1 = RawItem(

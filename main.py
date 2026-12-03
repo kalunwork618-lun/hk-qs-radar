@@ -97,6 +97,8 @@ def _fallback_parse_simple_yaml(text: str) -> Dict[str, Any]:
 
 
 def _coerce_scalar(val: str) -> Any:
+    if val == "[]":
+        return []
     if (val.startswith('"') and val.endswith('"')) or (
         val.startswith("'") and val.endswith("'")
     ):

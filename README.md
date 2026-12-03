@@ -13,7 +13,7 @@ hk-qs-radar/
 ├── .github/workflows/daily_pipeline.yml   # 每日 HKT 08:00 (00:00 UTC) 自動執行
 ├── config/
 │   ├── departments.yaml                   # 政府部門監測設定（BD / DEVB）
-│   ├── news_sources.yaml                  # 工程新聞來源設定（RSS / 網頁）
+│   ├── news_sources.yaml                  # 多媒體工程新聞設定（RTHK / SCMP / Yahoo 香港 / Google News 港媒聚合 / 政府公報 / CIC）
 │   └── prompts.py                         # 香港 QS 專用 AI System / User Prompt
 ├── src/
 │   ├── scrapers/                          # Python 爬蟲模組（base / html_table / news）

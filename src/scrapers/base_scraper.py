@@ -72,11 +72,17 @@ class ScrapeResult:
     ok: bool = True
     error: Optional[str] = None
     duration_ms: int = 0
+    raw_count: int = 0
+    allow_empty_after_filter: bool = False
 
     @property
     def is_healthy(self) -> bool:
-        """Healthy only if fetch succeeded and at least 1 item was scraped."""
-        return self.ok and len(self.items) > 0
+        """Healthy if fetch succeeded and either items > 0 or general feed had raw entries."""
+        if not self.ok:
+            return False
+        if len(self.items) > 0:
+            return True
+        return self.allow_empty_after_filter and self.raw_count > 0
 
 
 class BaseScraper(ABC):
@@ -98,6 +104,7 @@ class BaseScraper(ABC):
             "Accept-Language": "zh-HK,zh-TW;q=0.9,en-HK;q=0.8,en;q=0.7",
         }
         self._session = self._build_session() if requests is not None else None
+        self._last_raw_count = 0
 
     def _build_session(self) -> Any:
         session = requests.Session()
@@ -155,12 +162,15 @@ class BaseScraper(ABC):
         source_id = str(source_config.get("id", "unknown"))
         source_name = str(source_config.get("name", source_id))
         url = str(source_config.get("url", ""))
+        allow_empty = bool(source_config.get("allow_empty_after_filter", False))
         started = time.monotonic()
+        self._last_raw_count = 0
 
         try:
             items = self.scrape(source_config)
             duration_ms = int((time.monotonic() - started) * 1000)
-            if len(items) == 0:
+            raw_count = max(self._last_raw_count, len(items))
+            if len(items) == 0 and not (allow_empty and raw_count > 0):
                 logger.warning("[%s] Health check failed: scraped 0 items from %s", source_id, url)
                 return ScrapeResult(
                     source_id=source_id,
@@ -170,6 +180,8 @@ class BaseScraper(ABC):
                     ok=False,
                     error="Scraped 0 items (possible website layout change or empty response)",
                     duration_ms=duration_ms,
+                    raw_count=raw_count,
+                    allow_empty_after_filter=allow_empty,
                 )
             return ScrapeResult(
                 source_id=source_id,
@@ -178,6 +190,8 @@ class BaseScraper(ABC):
                 items=items,
                 ok=True,
                 duration_ms=duration_ms,
+                raw_count=raw_count,
+                allow_empty_after_filter=allow_empty,
             )
         except Exception as exc:  # noqa: BLE001
             duration_ms = int((time.monotonic() - started) * 1000)
@@ -190,6 +204,8 @@ class BaseScraper(ABC):
                 ok=False,
                 error=str(exc),
                 duration_ms=duration_ms,
+                raw_count=self._last_raw_count,
+                allow_empty_after_filter=allow_empty,
             )
 
     @abstractmethod

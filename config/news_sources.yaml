@@ -2,9 +2,10 @@ news_sources:
   - id: hkgov_devb_press
     name: "香港政府新聞公報（發展及基建）"
     department_code: "新聞"
-    doc_type: "工程新聞"
+    doc_type: "政府公報"
     url: "https://www.info.gov.hk/gia/rss/general_zh.xml"
     scraper_type: "rss"
+    allow_empty_after_filter: true
     keywords:
       - "工程"
       - "建造"
@@ -21,10 +22,104 @@ news_sources:
     schedule: "daily"
     enabled: true
 
+  - id: rthk_local
+    name: "香港電台 RTHK 本地即時新聞"
+    department_code: "新聞"
+    doc_type: "RTHK"
+    url: "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml"
+    scraper_type: "rss"
+    allow_empty_after_filter: true
+    keywords:
+      - "工程"
+      - "建造"
+      - "建築"
+      - "地盤"
+      - "屋宇署"
+      - "發展局"
+      - "承建商"
+      - "棚架"
+      - "公屋"
+      - "基建"
+      - "鐵路"
+      - "招標"
+      - "北部都會區"
+      - "工業意外"
+      - "職安"
+    schedule: "daily"
+    enabled: true
+
+  - id: yahoo_hk_news
+    name: "Yahoo 香港新聞（本地主流媒體綜合）"
+    department_code: "新聞"
+    doc_type: "Yahoo 香港"
+    url: "https://hk.news.yahoo.com/rss/hong-kong"
+    scraper_type: "rss"
+    allow_empty_after_filter: true
+    keywords:
+      - "工程"
+      - "建造"
+      - "建築"
+      - "地盤"
+      - "屋宇署"
+      - "發展局"
+      - "承建商"
+      - "棚架"
+      - "公屋"
+      - "簡約公屋"
+      - "基建"
+      - "招標"
+      - "僭建"
+      - "樓宇安全"
+    schedule: "daily"
+    enabled: true
+
+  - id: scmp_hk
+    name: "南華早報 SCMP (Hong Kong)"
+    department_code: "新聞"
+    doc_type: "SCMP"
+    url: "https://www.scmp.com/rss/2/feed"
+    scraper_type: "rss"
+    allow_empty_after_filter: true
+    keywords:
+      - "construction"
+      - "contractor"
+      - "building"
+      - "buildings department"
+      - "development bureau"
+      - "infrastructure"
+      - "housing"
+      - "scaffold"
+      - "tender"
+      - "northern metropolis"
+      - "public works"
+      - "site safety"
+    schedule: "daily"
+    enabled: true
+
+  - id: google_news_hk_construction
+    name: "香港主流媒體聚合（建造業、招標與承建商）"
+    department_code: "新聞"
+    doc_type: "港媒綜合"
+    url: "https://news.google.com/rss/search?q=%E9%A6%99%E6%B8%AF+%28%E5%BB%BA%E9%80%A0%E6%A5%AD+OR+%E5%B7%A5%E5%8B%99%E5%B7%A5%E7%A8%8B+OR+%E6%89%BF%E5%BB%BA%E5%95%86+OR+%E5%B1%8B%E5%AE%87%E7%BD%B2+OR+%E7%99%BC%E5%B1%95%E5%B1%80+OR+%E6%A3%9A%E6%9E%B6+OR+%E5%BB%BA%E7%AF%89%E6%88%90%E6%9C%AC%29+when%3A7d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
+    scraper_type: "rss"
+    keywords: []
+    schedule: "daily"
+    enabled: true
+
+  - id: google_news_hk_policy_safety
+    name: "香港主流媒體聚合（地盤安全、法例與付款保障）"
+    department_code: "新聞"
+    doc_type: "港媒綜合"
+    url: "https://news.google.com/rss/search?q=%E9%A6%99%E6%B8%AF+%28%E5%9C%B0%E7%9B%A4%E5%AE%89%E5%85%A8+OR+%E5%BB%BA%E7%AF%89%E6%B3%95%E4%BE%8B+OR+%E7%B5%84%E8%A3%9D%E5%90%88%E6%88%90+OR+%E4%BB%98%E6%AC%BE%E4%BF%9D%E9%9A%9C+OR+%E5%8C%97%E9%83%A8%E9%83%BD%E6%9C%83%E5%8D%80%29+when%3A7d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
+    scraper_type: "rss"
+    keywords: []
+    schedule: "daily"
+    enabled: true
+
   - id: cic_news
     name: "建造業議會 (CIC) 最新消息"
     department_code: "新聞"
-    doc_type: "行業動態"
+    doc_type: "CIC 行業動態"
     url: "https://www.cic.hk/chi/main/aboutcic/news_and_updates/index.html"
     scraper_type: "html"
     keywords:
@@ -38,22 +133,3 @@ news_sources:
       - "指引"
     schedule: "daily"
     enabled: true
-
-  - id: hkis_news
-    name: "香港測量師學會 (HKIS) 公告"
-    department_code: "新聞"
-    doc_type: "專業通告"
-    url: "https://www.hkis.org.hk/en/newsroom_news.html"
-    scraper_type: "html"
-    keywords:
-      - "QS"
-      - "Quantity Surveying"
-      - "HKSMM"
-      - "NEC"
-      - "Contract"
-      - "工料測量"
-      - "合約"
-      - "標準合約"
-    schedule: "daily"
-    # HKIS 官網偶發對自動化請求回傳 HTTP 500，預設暫停，可按需要手動啟用
-    enabled: false

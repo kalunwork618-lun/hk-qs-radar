@@ -149,15 +149,26 @@ export function TenderDetailModal({
                   <MapPin className="h-3.5 w-3.5 text-rose-600" />
                   工程地點
                 </span>
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${resolveTenderCoordinates(tender).lat},${resolveTenderCoordinates(tender).lng}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[11px] font-medium text-sky-700 hover:underline"
-                >
-                  Google Maps
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`https://3d.map.gov.hk/?lng=${resolveTenderCoordinates(tender).lng}&lat=${resolveTenderCoordinates(tender).lat}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 text-[11px] font-medium text-sky-700 hover:underline"
+                  >
+                    3d.map.gov.hk
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${resolveTenderCoordinates(tender).lat},${resolveTenderCoordinates(tender).lng}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-600 hover:underline"
+                  >
+                    Google
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
               </div>
               <div className="mt-1.5 text-xs font-medium text-slate-800">
                 {tender.location}

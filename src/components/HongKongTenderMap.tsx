@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type * as LeafletNS from "leaflet";
-import "leaflet/dist/leaflet.css";
+import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 import {
+  Box,
   Crosshair,
   ExternalLink,
   Eye,
+  Layers,
   Map as MapIcon,
   MapPin,
+  Minus,
+  Plus,
   RotateCcw,
 } from "lucide-react";
 import {
@@ -21,7 +25,7 @@ import {
   HK_MAP_DEFAULT_ZOOM,
   resolveAllTenderPins,
 } from "@/lib/hk-geo";
-import { STATUS_LABELS, TenderItem } from "@/types/radar";
+import { STATUS_LABELS, TenderCoordinates, TenderItem } from "@/types/radar";
 
 interface HongKongTenderMapProps {
   tenders: TenderItem[];
@@ -29,6 +33,15 @@ interface HongKongTenderMapProps {
   onFocusTender: (tenderId: string | null) => void;
   onOpenDetail: (tender: TenderItem) => void;
 }
+
+type MapStyleMode = "basemap" | "imagery";
+
+const LANDSD_BASEMAP_TILE =
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/wgs84/{z}/{x}/{y}.png";
+const LANDSD_IMAGERY_TILE =
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{z}/{x}/{y}.png";
+const LANDSD_LABEL_TC_TILE =
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/wgs84/{z}/{x}/{y}.png";
 
 function escapeHtml(text: string): string {
   return text
@@ -53,6 +66,229 @@ function getPinColors(tender: TenderItem): { bg: string; border: string; dot: st
   return { bg: "#0F172A", border: "#BAE6FD", dot: "#38BDF8" };
 }
 
+function buildLandsdStyle(styleMode: MapStyleMode) {
+  return {
+    version: 8 as const,
+    sources: {
+      landsdBase: {
+        type: "raster" as const,
+        tiles: [styleMode === "imagery" ? LANDSD_IMAGERY_TILE : LANDSD_BASEMAP_TILE],
+        tileSize: 256,
+        attribution: "© 香港特別行政區政府地政總署 (LandsD GeoInfo Map)",
+      },
+      landsdLabels: {
+        type: "raster" as const,
+        tiles: [LANDSD_LABEL_TC_TILE],
+        tileSize: 256,
+      },
+    },
+    layers: [
+      {
+        id: "landsd-base-layer",
+        type: "raster" as const,
+        source: "landsdBase",
+        minzoom: 9,
+        maxzoom: 19,
+      },
+      {
+        id: "landsd-label-layer",
+        type: "raster" as const,
+        source: "landsdLabels",
+        minzoom: 9,
+        maxzoom: 19,
+      },
+    ],
+  };
+}
+
+/**
+ * Web Mercator projection helpers for the pure-HTML non-WebGL fallback map.
+ */
+function projectToWorldPx(lat: number, lng: number, zoom: number): { x: number; y: number } {
+  const scale = 256 * Math.pow(2, zoom);
+  const x = ((lng + 180) / 360) * scale;
+  const sinLat = Math.sin((lat * Math.PI) / 180);
+  const y = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * scale;
+  return { x, y };
+}
+
+interface FallbackMapProps {
+  pins: Array<{ tender: TenderItem; coords: TenderCoordinates; lat: number; lng: number }>;
+  focusedTenderId: string | null;
+  styleMode: MapStyleMode;
+  onFocusTender: (id: string) => void;
+}
+
+/**
+ * Zero-WebGL pure HTML/CSS slippy-tile renderer using official HK LandsD tiles.
+ * Automatically activates if a browser lacks WebGL or hardware acceleration.
+ */
+function LandsdHtmlFallbackMap({
+  pins,
+  focusedTenderId,
+  styleMode,
+  onFocusTender,
+}: FallbackMapProps) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [size, setSize] = useState<{ w: number; h: number }>({ w: 760, h: 430 });
+  const focusedPin = pins.find((p) => p.tender.id === focusedTenderId) ?? null;
+  const [zoom, setZoom] = useState<number>(focusedPin ? 13 : 11);
+  const centerLat = focusedPin ? focusedPin.lat : HK_MAP_DEFAULT_CENTER[0];
+  const centerLng = focusedPin ? focusedPin.lng : HK_MAP_DEFAULT_CENTER[1];
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const update = () => {
+      if (el.clientWidth > 0 && el.clientHeight > 0) {
+        setSize({ w: el.clientWidth, h: el.clientHeight });
+      }
+    };
+    update();
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(update);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  useEffect(() => {
+    if (focusedTenderId) {
+      setZoom(13);
+    } else {
+      setZoom(11);
+    }
+  }, [focusedTenderId]);
+
+  const viewportW = size.w;
+  const viewportH = size.h;
+  const centerPx = projectToWorldPx(centerLat, centerLng, zoom);
+  const topLeftX = centerPx.x - viewportW / 2;
+  const topLeftY = centerPx.y - viewportH / 2;
+
+  const minTileX = Math.floor(topLeftX / 256);
+  const maxTileX = Math.floor((topLeftX + viewportW) / 256);
+  const minTileY = Math.floor(topLeftY / 256);
+  const maxTileY = Math.floor((topLeftY + viewportH) / 256);
+
+  const tiles: Array<{ x: number; y: number; left: number; top: number }> = [];
+  for (let tx = minTileX; tx <= maxTileX; tx++) {
+    for (let ty = minTileY; ty <= maxTileY; ty++) {
+      tiles.push({
+        x: tx,
+        y: ty,
+        left: tx * 256 - topLeftX,
+        top: ty * 256 - topLeftY,
+      });
+    }
+  }
+
+  const baseTemplate = styleMode === "imagery" ? LANDSD_IMAGERY_TILE : LANDSD_BASEMAP_TILE;
+
+  return (
+    <div ref={wrapRef} className="relative h-full w-full overflow-hidden bg-slate-200 select-none">
+      {/* Official LandsD Tiles */}
+      {tiles.map((tile) => {
+        const baseUrl = baseTemplate
+          .replace("{z}", String(zoom))
+          .replace("{x}", String(tile.x))
+          .replace("{y}", String(tile.y));
+        const labelUrl = LANDSD_LABEL_TC_TILE.replace("{z}", String(zoom))
+          .replace("{x}", String(tile.x))
+          .replace("{y}", String(tile.y));
+        return (
+          <div
+            key={`${zoom}-${tile.x}-${tile.y}`}
+            style={{
+              position: "absolute",
+              left: `${tile.left}px`,
+              top: `${tile.top}px`,
+              width: "256px",
+              height: "256px",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={baseUrl}
+              alt=""
+              draggable={false}
+              className="h-full w-full max-w-none block"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={labelUrl}
+              alt=""
+              draggable={false}
+              className="pointer-events-none absolute inset-0 h-full w-full max-w-none block"
+            />
+          </div>
+        );
+      })}
+
+      {/* Tender Pins */}
+      {pins.map(({ tender, lat, lng }) => {
+        const pt = projectToWorldPx(lat, lng, zoom);
+        const left = pt.x - topLeftX;
+        const top = pt.y - topLeftY;
+        if (left < -40 || left > viewportW + 40 || top < -40 || top > viewportH + 40) {
+          return null;
+        }
+        const isFocused = tender.id === focusedTenderId;
+        const colors = getPinColors(tender);
+        return (
+          <button
+            key={`fb-pin-${tender.id}`}
+            type="button"
+            onClick={() => onFocusTender(tender.id)}
+            style={{
+              position: "absolute",
+              left: `${left}px`,
+              top: `${top}px`,
+              transform: `translate(-50%, -50%) ${isFocused ? "scale(1.12)" : "scale(1)"}`,
+              backgroundColor: colors.bg,
+              borderColor: isFocused ? "#FFFFFF" : colors.border,
+              zIndex: isFocused ? 20 : 10,
+            }}
+            className="inline-flex items-center gap-1 rounded-full border-2 px-2 py-0.5 font-mono text-[10px] font-bold text-white shadow-md transition-transform hover:scale-110"
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: colors.dot }}
+            />
+            {tender.department}
+          </button>
+        );
+      })}
+
+      {/* Simple Zoom Controls */}
+      <div className="absolute right-3 top-3 z-30 flex flex-col gap-1">
+        <button
+          type="button"
+          aria-label="放大地圖"
+          onClick={() => setZoom((z) => Math.min(16, z + 1))}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50"
+        >
+          <Plus className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="縮小地圖"
+          onClick={() => setZoom((z) => Math.max(10, z - 1))}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50"
+        >
+          <Minus className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="absolute bottom-2 right-2 z-20 rounded bg-white/85 px-2 py-0.5 text-[10px] text-slate-600 backdrop-blur-sm">
+        © 香港特別行政區政府地政總署 (LandsD) · 2D 相容模式
+      </div>
+    </div>
+  );
+}
+
 export function HongKongTenderMap({
   tenders,
   focusedTenderId,
@@ -60,11 +296,14 @@ export function HongKongTenderMap({
   onOpenDetail,
 }: HongKongTenderMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<LeafletNS.Map | null>(null);
-  const leafletRef = useRef<typeof LeafletNS | null>(null);
-  const markersLayerRef = useRef<LeafletNS.LayerGroup | null>(null);
-  const markersByIdRef = useRef<Map<string, LeafletNS.Marker>>(new Map());
-  const [mapReady, setMapReady] = useState(false);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const markersRef = useRef<Map<string, MapLibreMarker>>(new Map());
+  const maplibreglRef = useRef<typeof import("maplibre-gl") | null>(null);
+
+  const [styleMode, setStyleMode] = useState<MapStyleMode>("basemap");
+  const [is3D, setIs3D] = useState<boolean>(true);
+  const [mapReady, setMapReady] = useState<boolean>(false);
+  const [useHtmlFallback, setUseHtmlFallback] = useState<boolean>(false);
 
   const pins = useMemo(() => resolveAllTenderPins(tenders), [tenders]);
 
@@ -73,66 +312,103 @@ export function HongKongTenderMap({
     [pins, focusedTenderId]
   );
 
-  // Initialize Leaflet map once on client mount
+  // Initialize MapLibre GL JS (Open-Source 3D WebGL Map Engine) with official HK LandsD tiles
   useEffect(() => {
+    if (useHtmlFallback) return;
     let cancelled = false;
 
     async function initMap() {
       if (!containerRef.current || mapRef.current) return;
-      const leafletModule = (await import("leaflet")) as typeof LeafletNS & {
-        default?: typeof LeafletNS;
-      };
-      if (cancelled || !containerRef.current) return;
 
-      const L: typeof LeafletNS = leafletModule.default ?? leafletModule;
-      leafletRef.current = L;
+      try {
+        const mod = await import("maplibre-gl");
+        if (cancelled || !containerRef.current) return;
 
-      const map = L.map(containerRef.current, {
-        center: HK_MAP_DEFAULT_CENTER,
-        zoom: HK_MAP_DEFAULT_ZOOM,
-        minZoom: 10,
-        maxZoom: 17,
-        scrollWheelZoom: false,
-      });
+        const maplibregl = (mod.default ?? mod) as typeof import("maplibre-gl");
+        maplibreglRef.current = maplibregl;
 
-      L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-        {
-          attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-          subdomains: "abcd",
+        const map = new maplibregl.Map({
+          container: containerRef.current,
+          style: buildLandsdStyle(styleMode),
+          center: [HK_MAP_DEFAULT_CENTER[1], HK_MAP_DEFAULT_CENTER[0]],
+          zoom: HK_MAP_DEFAULT_ZOOM,
+          minZoom: 9.5,
           maxZoom: 18,
-        }
-      ).addTo(map);
+          pitch: is3D ? 42 : 0,
+          bearing: is3D ? -10 : 0,
+        });
 
-      const layerGroup = L.layerGroup().addTo(map);
-      mapRef.current = map;
-      markersLayerRef.current = layerGroup;
-      setMapReady(true);
+        map.addControl(
+          new maplibregl.NavigationControl({ visualizePitch: true }),
+          "top-right"
+        );
+
+        map.on("error", () => {
+          // Non-fatal tile warnings are ignored; WebGL context failure handled below
+        });
+
+        map.on("load", () => {
+          if (!cancelled) {
+            setMapReady(true);
+          }
+        });
+
+        // Mark ready quickly in case load already fired
+        mapRef.current = map;
+        setMapReady(true);
+      } catch {
+        if (!cancelled) {
+          setUseHtmlFallback(true);
+        }
+      }
     }
 
     initMap();
 
     return () => {
       cancelled = true;
+      for (const m of markersRef.current.values()) {
+        m.remove();
+      }
+      markersRef.current.clear();
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
       }
-      markersLayerRef.current = null;
-      markersByIdRef.current.clear();
       setMapReady(false);
     };
-  }, []);
+    // Only recreate map instance if toggling between WebGL and HTML fallback
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useHtmlFallback]);
 
-  // Re-render markers whenever filtered tenders or focused pin changes
+  // Switch between LandsD Basemap (Street) and LandsD Aerial Imagery cleanly
   useEffect(() => {
-    const L = leafletRef.current;
-    const layer = markersLayerRef.current;
-    if (!mapReady || !L || !layer) return;
+    const map = mapRef.current;
+    if (!mapReady || !map || useHtmlFallback) return;
+    map.setStyle(buildLandsdStyle(styleMode));
+  }, [styleMode, mapReady, useHtmlFallback]);
 
-    layer.clearLayers();
-    markersByIdRef.current.clear();
+  // Toggle 3D tilted pitch / 2D top-down perspective smoothly
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map || useHtmlFallback) return;
+    map.easeTo({
+      pitch: is3D ? 45 : 0,
+      bearing: is3D ? -12 : 0,
+      duration: 500,
+    });
+  }, [is3D, mapReady, useHtmlFallback]);
+
+  // Sync interactive tender markers on MapLibre GL
+  useEffect(() => {
+    const map = mapRef.current;
+    const maplibregl = maplibreglRef.current;
+    if (!mapReady || !map || !maplibregl || useHtmlFallback) return;
+
+    for (const m of markersRef.current.values()) {
+      m.remove();
+    }
+    markersRef.current.clear();
 
     for (const pin of pins) {
       const { tender, coords, lat, lng } = pin;
@@ -140,42 +416,26 @@ export function HongKongTenderMap({
       const colors = getPinColors(tender);
       const countdown = getClosingCountdown(tender.closingDate);
 
-      const iconHtml = `
-        <div style="
-          display:inline-flex;
-          align-items:center;
-          gap:4px;
-          padding:${isFocused ? "4px 9px" : "3px 7px"};
-          border-radius:9999px;
-          background:${colors.bg};
-          color:#FFFFFF;
-          font-size:${isFocused ? "11px" : "10px"};
-          font-weight:700;
-          font-family:ui-monospace,SFMono-Regular,monospace;
-          letter-spacing:0.01em;
-          border:2px solid ${isFocused ? "#FFFFFF" : colors.border};
-          box-shadow:${isFocused ? "0 0 0 4px rgba(14,165,233,0.45), 0 8px 18px rgba(15,23,42,0.35)" : "0 3px 10px rgba(15,23,42,0.28)"};
-          transform:${isFocused ? "scale(1.12)" : "scale(1)"};
-          white-space:nowrap;
-          transition:transform 150ms ease;
-        ">
-          <span style="width:6px;height:6px;border-radius:9999px;background:${colors.dot};display:inline-block;"></span>
-          <span>${escapeHtml(tender.department)}</span>
-        </div>
+      const el = document.createElement("button");
+      el.type = "button";
+      el.style.cssText = `
+        display:inline-flex;
+        align-items:center;
+        gap:4px;
+        padding:${isFocused ? "4px 9px" : "3px 7px"};
+        border-radius:9999px;
+        background:${colors.bg};
+        color:#FFFFFF;
+        font-size:${isFocused ? "11px" : "10px"};
+        font-weight:700;
+        font-family:ui-monospace,SFMono-Regular,monospace;
+        border:2px solid ${isFocused ? "#FFFFFF" : colors.border};
+        box-shadow:${isFocused ? "0 0 0 4px rgba(14,165,233,0.45), 0 8px 18px rgba(15,23,42,0.35)" : "0 3px 10px rgba(15,23,42,0.28)"};
+        cursor:pointer;
+        white-space:nowrap;
+        z-index:${isFocused ? "20" : "5"};
       `;
-
-      const icon = L.divIcon({
-        className: "hk-qs-tender-pin",
-        html: iconHtml,
-        iconSize: [74, 28],
-        iconAnchor: [37, 14],
-        popupAnchor: [0, -16],
-      });
-
-      const marker = L.marker([lat, lng], {
-        icon,
-        zIndexOffset: isFocused ? 500 : 0,
-      });
+      el.innerHTML = `<span style="width:6px;height:6px;border-radius:9999px;background:${colors.dot};display:inline-block;"></span><span>${escapeHtml(tender.department)}</span>`;
 
       const popupHtml = `
         <div style="min-width:210px;max-width:260px;font-family:system-ui,-apple-system,sans-serif;">
@@ -194,85 +454,143 @@ export function HongKongTenderMap({
         </div>
       `;
 
-      marker.bindPopup(popupHtml, { closeButton: true, autoPan: true });
-      marker.on("click", () => {
+      const popup = new maplibregl.Popup({ offset: 18, closeButton: true }).setHTML(popupHtml);
+
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
         onFocusTender(tender.id);
       });
 
-      marker.addTo(layer);
-      markersByIdRef.current.set(tender.id, marker);
-    }
-  }, [mapReady, pins, focusedTenderId, onFocusTender]);
+      const marker = new maplibregl.Marker({ element: el, anchor: "center" })
+        .setLngLat([lng, lat])
+        .setPopup(popup)
+        .addTo(map);
 
-  // Smoothly fly to focused tender pin whenever user clicks a tender in the table or sidebar
+      markersRef.current.set(tender.id, marker);
+    }
+  }, [mapReady, pins, focusedTenderId, onFocusTender, useHtmlFallback]);
+
+  // Smoothly fly to focused tender site when selected
   useEffect(() => {
     const map = mapRef.current;
-    if (!mapReady || !map || !focusedTenderId) return;
+    if (!mapReady || !map || !focusedTenderId || useHtmlFallback) return;
 
     const targetPin = pins.find((p) => p.tender.id === focusedTenderId);
     if (!targetPin) return;
 
-    map.flyTo([targetPin.lat, targetPin.lng], 14, {
-      duration: 0.65,
+    map.flyTo({
+      center: [targetPin.lng, targetPin.lat],
+      zoom: 14,
+      pitch: is3D ? 48 : 0,
+      bearing: is3D ? -12 : 0,
+      duration: 750,
     });
 
-    const marker = markersByIdRef.current.get(focusedTenderId);
-    if (marker) {
-      marker.openPopup();
+    // Open target popup cleanly
+    for (const [id, marker] of markersRef.current.entries()) {
+      const popup = marker.getPopup();
+      if (!popup) continue;
+      if (id === focusedTenderId) {
+        if (!popup.isOpen()) marker.togglePopup();
+      } else if (popup.isOpen()) {
+        marker.togglePopup();
+      }
     }
-  }, [mapReady, focusedTenderId, pins]);
+  }, [mapReady, focusedTenderId, pins, is3D, useHtmlFallback]);
 
   const handleResetView = () => {
     onFocusTender(null);
     const map = mapRef.current;
-    if (!map) return;
-    map.closePopup();
-    map.flyTo(HK_MAP_DEFAULT_CENTER, HK_MAP_DEFAULT_ZOOM, { duration: 0.55 });
+    if (!map || useHtmlFallback) return;
+    for (const marker of markersRef.current.values()) {
+      const popup = marker.getPopup();
+      if (popup && popup.isOpen()) marker.togglePopup();
+    }
+    map.flyTo({
+      center: [HK_MAP_DEFAULT_CENTER[1], HK_MAP_DEFAULT_CENTER[0]],
+      zoom: HK_MAP_DEFAULT_ZOOM,
+      pitch: is3D ? 42 : 0,
+      bearing: is3D ? -10 : 0,
+      duration: 600,
+    });
   };
 
   return (
     <section
       id="tender-map"
       aria-label="香港公務招標分佈地圖"
-      className="rounded-2xl border border-slate-200/90 bg-white shadow-sm overflow-hidden"
+      className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm"
     >
-      {/* Map Header Bar */}
-      <div className="flex flex-col gap-3 border-b border-slate-200/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      {/* Map Header & Controls */}
+      <div className="flex flex-col gap-3 border-b border-slate-200/80 px-5 py-4 lg:flex-row lg:items-center lg:justify-between sm:px-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <MapIcon className="h-4 w-4 text-slate-700" />
             <h2 className="text-base font-semibold text-slate-900">
-              香港公務招標地點分佈圖 (HK Public Works Site Map)
+              香港公務招標地點分佈圖 (地政總署官方地圖 · MapLibre 3D)
             </h2>
             <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 tabular-nums">
               已自動定位 {pins.length} 份標書
             </span>
           </div>
           <p className="mt-0.5 text-xs text-slate-500">
-            點擊地圖標記或下方列表的「地圖定位」，地圖會自動飛往該工程工地並顯示詳細資料
+            採用香港政府地政總署開放圖磚（LandsD）＋開源 MapLibre GL 3D 引擎，右鍵拖曳可旋轉 3D 角度，點擊下方「地圖定位」自動飛往工地
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Legend */}
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-600">
-            <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-700" />
-              緊急 (≤3日)
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-600" />
-              即將截標
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-900" />
-              招標中
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-500" />
-              已截標／批出
-            </span>
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Basemap vs Aerial Imagery Toggle */}
+          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setStyleMode("basemap")}
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-all ${
+                styleMode === "basemap"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <Layers className="h-3 w-3" />
+              地政街道圖
+            </button>
+            <button
+              type="button"
+              onClick={() => setStyleMode("imagery")}
+              className={`rounded-md px-2.5 py-1 font-medium transition-all ${
+                styleMode === "imagery"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              航空衛星圖
+            </button>
           </div>
+
+          {/* 3D Tilt Toggle */}
+          {!useHtmlFallback && (
+            <button
+              type="button"
+              onClick={() => setIs3D((prev) => !prev)}
+              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                is3D
+                  ? "border-slate-900 bg-slate-900 text-white"
+                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              <Box className="h-3.5 w-3.5" />
+              {is3D ? "3D 傾斜視角" : "2D 平面視角"}
+            </button>
+          )}
+
+          {/* Fallback Mode Toggle (for non-WebGL / restricted browsers) */}
+          <button
+            type="button"
+            onClick={() => setUseHtmlFallback((prev) => !prev)}
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50"
+            title="如瀏覽器不支援 WebGL，可切換為 2D 純圖磚相容模式"
+          >
+            {useHtmlFallback ? "切換回 3D WebGL" : "2D 相容模式"}
+          </button>
 
           <button
             type="button"
@@ -285,16 +603,47 @@ export function HongKongTenderMap({
         </div>
       </div>
 
-      {/* Main Split: Interactive Map + Focused Site Inspector */}
+      {/* Main Split: Map + Focused Site Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Interactive Leaflet Hong Kong Map (isolated z-0 stacking context) */}
-        <div className="relative z-0 isolate h-[380px] w-full bg-slate-100 sm:h-[430px] lg:col-span-8">
-          <div ref={containerRef} className="h-full w-full" />
-          {!mapReady && (
-            <div className="absolute inset-0 flex items-center justify-center bg-slate-100/90 text-xs font-medium text-slate-500">
-              正在載入香港工程地圖...
-            </div>
+        {/* Left: MapLibre 3D or Zero-WebGL HTML LandsD Map */}
+        <div className="relative z-0 isolate h-[380px] w-full bg-slate-200 sm:h-[430px] lg:col-span-8">
+          {useHtmlFallback ? (
+            <LandsdHtmlFallbackMap
+              pins={pins}
+              focusedTenderId={focusedTenderId}
+              styleMode={styleMode}
+              onFocusTender={onFocusTender}
+            />
+          ) : (
+            <>
+              <div ref={containerRef} className="h-full w-full" />
+              {!mapReady && (
+                <div className="absolute inset-0 flex items-center justify-center bg-slate-100/90 text-xs font-medium text-slate-500">
+                  正在載入香港地政總署 3D 地圖...
+                </div>
+              )}
+            </>
           )}
+
+          {/* Bottom-Left Compact Legend */}
+          <div className="pointer-events-none absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200/80 bg-white/90 px-2.5 py-1 text-[10px] font-medium text-slate-700 shadow-sm backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-rose-700" />
+              緊急 ≤3日
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-amber-600" />
+              即將截標
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-slate-900" />
+              招標中
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-slate-500" />
+              已截標／批出
+            </span>
+          </div>
         </div>
 
         {/* Right: Focused Site Details + Quick Jump List */}
@@ -345,22 +694,31 @@ export function HongKongTenderMap({
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => onOpenDetail(focusedPin.tender)}
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-slate-800"
                 >
                   <Eye className="h-3.5 w-3.5" />
-                  檢視標書詳情
+                  標書詳情
                 </button>
+                <a
+                  href={`https://3d.map.gov.hk/?lng=${focusedPin.coords.lng}&lat=${focusedPin.coords.lat}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 text-xs font-medium text-sky-800 hover:bg-sky-100"
+                >
+                  3d.map.gov.hk
+                  <ExternalLink className="h-3 w-3" />
+                </a>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${focusedPin.coords.lat},${focusedPin.coords.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  Google Maps
+                  Google
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
@@ -372,7 +730,7 @@ export function HongKongTenderMap({
           )}
 
           {/* Quick Jump Pin List */}
-          <div className="flex-1 overflow-y-auto p-3 max-h-[210px] lg:max-h-[225px]">
+          <div className="max-h-[210px] flex-1 overflow-y-auto p-3 lg:max-h-[225px]">
             <div className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               快速跳轉各工地位置 ({pins.length})
             </div>

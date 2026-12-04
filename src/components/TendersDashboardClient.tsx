@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Briefcase, CalendarClock, RefreshCw } from "lucide-react";
 import { HongKongTenderMap } from "@/components/HongKongTenderMap";
-import { Navbar } from "@/components/Navbar";
 import { IndexTrendChart } from "@/components/IndexTrendChart";
 import { KpiStrip } from "@/components/KpiStrip";
+import { Navbar } from "@/components/Navbar";
 import { SyncLogPanel } from "@/components/SyncLogPanel";
 import { TenderDetailModal } from "@/components/TenderDetailModal";
 import { TenderRadarTable } from "@/components/TenderRadarTable";
@@ -19,6 +19,7 @@ import {
   SyncRunLog,
   TenderFilterParams,
   TenderItem,
+  TenderNoticeType,
   TendersApiResponse,
 } from "@/types/radar";
 
@@ -33,6 +34,8 @@ interface TendersDashboardClientProps {
 
 const DEFAULT_FILTERS: TenderFilterParams = {
   q: "",
+  noticeType: "current",
+  forecastQuarter: "ALL",
   department: "ALL",
   category: "ALL",
   status: "ALL",
@@ -41,9 +44,23 @@ const DEFAULT_FILTERS: TenderFilterParams = {
   sort: "closingSoon",
 };
 
-function buildExportUrl(format: "csv" | "json", filters: TenderFilterParams): string {
+function isImminentForecast(item: TenderItem): boolean {
+  const q = item.forecastQuarter ?? "";
+  return (
+    q.startsWith("2026 Q4") ||
+    q.startsWith("2027 Q1") ||
+    q.startsWith("2026/")
+  );
+}
+
+function buildExportUrl(
+  format: "csv" | "json",
+  filters: TenderFilterParams,
+  activeTab: TenderNoticeType
+): string {
   const params = new URLSearchParams();
   params.set("format", format);
+  params.set("noticeType", activeTab);
   if (filters.q?.trim()) params.set("q", filters.q.trim());
   if (filters.department && filters.department !== "ALL") {
     params.set("department", filters.department);
@@ -51,8 +68,15 @@ function buildExportUrl(format: "csv" | "json", filters: TenderFilterParams): st
   if (filters.category && filters.category !== "ALL") {
     params.set("category", filters.category);
   }
-  if (filters.status && filters.status !== "ALL") {
+  if (activeTab === "current" && filters.status && filters.status !== "ALL") {
     params.set("status", filters.status);
+  }
+  if (
+    activeTab === "forecast" &&
+    filters.forecastQuarter &&
+    filters.forecastQuarter !== "ALL"
+  ) {
+    params.set("forecastQuarter", filters.forecastQuarter);
   }
   if (filters.contractType && filters.contractType !== "ALL") {
     params.set("contractType", filters.contractType);
@@ -82,14 +106,19 @@ export function TendersDashboardClient({
   const [syncLogs, setSyncLogs] = useState<SyncRunLog[]>(initialSyncLogs);
   const [lastSyncAt, setLastSyncAt] = useState<string>(initialLastSyncAt);
 
+  const [activeTab, setActiveTab] = useState<TenderNoticeType>("current");
   const [filters, setFilters] = useState<TenderFilterParams>(DEFAULT_FILTERS);
+  const [activeForecastImminent, setActiveForecastImminent] = useState<boolean>(false);
   const [selectedTenderId, setSelectedTenderId] = useState<string | null>(null);
   const [focusedTenderId, setFocusedTenderId] = useState<string | null>(
-    initialTenders[0]?.id ?? null
+    initialTenders.find((t) => t.noticeType === "current")?.id ??
+      initialTenders[0]?.id ??
+      null
   );
   const [bookmarkPendingId, setBookmarkPendingId] = useState<string | null>(null);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const didAutoSyncRef = useRef(false);
 
   const handleLocateOnMap = (tender: TenderItem) => {
     setFocusedTenderId(tender.id);
@@ -99,10 +128,41 @@ export function TendersDashboardClient({
     }
   };
 
-  const filteredTenders = useMemo(
-    () => filterAndSortTenders(tenders, filters),
-    [tenders, filters]
+  const tabTotalCount = useMemo(
+    () => tenders.filter((t) => t.noticeType === activeTab).length,
+    [tenders, activeTab]
   );
+
+  const availableQuarters = useMemo(() => {
+    const earliestByQuarter = new Map<string, number>();
+    for (const t of tenders) {
+      if (t.noticeType !== "forecast" || !t.forecastQuarter) continue;
+      const ms = Date.parse(t.closingDate) || 0;
+      const prev = earliestByQuarter.get(t.forecastQuarter);
+      if (prev === undefined || ms < prev) {
+        earliestByQuarter.set(t.forecastQuarter, ms);
+      }
+    }
+    return Array.from(earliestByQuarter.entries())
+      .sort((a, b) => a[1] - b[1])
+      .map(([q]) => q);
+  }, [tenders]);
+
+  const forecastImminentCount = useMemo(
+    () => tenders.filter((t) => t.noticeType === "forecast" && isImminentForecast(t)).length,
+    [tenders]
+  );
+
+  const filteredTenders = useMemo(() => {
+    const base = filterAndSortTenders(tenders, {
+      ...filters,
+      noticeType: activeTab,
+    });
+    if (activeTab === "forecast" && activeForecastImminent) {
+      return base.filter(isImminentForecast);
+    }
+    return base;
+  }, [tenders, filters, activeTab, activeForecastImminent]);
 
   const tenderSummary = useMemo(() => computeTenderSummary(tenders), [tenders]);
 
@@ -111,8 +171,22 @@ export function TendersDashboardClient({
     [tenders, selectedTenderId]
   );
 
-  const exportUrlCsv = useMemo(() => buildExportUrl("csv", filters), [filters]);
-  const exportUrlJson = useMemo(() => buildExportUrl("json", filters), [filters]);
+  const exportUrlCsv = useMemo(
+    () => buildExportUrl("csv", filters, activeTab),
+    [filters, activeTab]
+  );
+  const exportUrlJson = useMemo(
+    () => buildExportUrl("json", filters, activeTab),
+    [filters, activeTab]
+  );
+
+  const handleSwitchTab = (nextTab: TenderNoticeType) => {
+    setActiveTab(nextTab);
+    setActiveForecastImminent(false);
+    setFilters({ ...DEFAULT_FILTERS, noticeType: nextTab });
+    const firstInTab = tenders.find((t) => t.noticeType === nextTab);
+    setFocusedTenderId(firstInTab?.id ?? null);
+  };
 
   const handleToggleBookmark = async (tenderId: string) => {
     setBookmarkPendingId(tenderId);
@@ -145,7 +219,7 @@ export function TendersDashboardClient({
     }
   };
 
-  const handleTriggerSync = async (mode: DataSourceMode) => {
+  const handleTriggerSync = useCallback(async (mode: DataSourceMode) => {
     setIsSyncing(true);
     setNotice(null);
 
@@ -153,7 +227,10 @@ export function TendersDashboardClient({
       const syncRes = await fetch("/api/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode, targets: ["tenders", "indices"] }),
+        body: JSON.stringify({
+          mode,
+          targets: ["tenders", "forecasts", "indices"],
+        }),
       });
 
       if (!syncRes.ok) {
@@ -185,7 +262,11 @@ export function TendersDashboardClient({
       const latest = syncPayload.latestRun;
       if (latest) {
         setNotice(
-          `同步完成 (${latest.runId})：更新 ${latest.tendersSynced} 份標書及 ${latest.indicesSynced} 組造價指數（Live ${latest.liveSuccessCount} / Fallback ${latest.fallbackCount}，耗時 ${latest.durationMs}ms）。`
+          `同步完成 (${latest.runId})：更新 ${latest.tendersSynced} 份現正招標、${
+            latest.forecastsSynced ?? 0
+          } 項招標預報及 ${latest.indicesSynced} 組造價指數（Live ${
+            latest.liveSuccessCount
+          } / Fallback ${latest.fallbackCount}，耗時 ${latest.durationMs}ms）。`
         );
       }
     } catch {
@@ -193,7 +274,24 @@ export function TendersDashboardClient({
     } finally {
       setIsSyncing(false);
     }
-  };
+  }, []);
+
+  // Support deep link ?tab=forecast & auto-sync live data once on cold bootstrap
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get("tab") ?? params.get("noticeType");
+    if (tabParam === "forecast") {
+      setActiveTab("forecast");
+      setFilters((prev) => ({ ...prev, noticeType: "forecast" }));
+      const firstForecast = initialTenders.find((t) => t.noticeType === "forecast");
+      if (firstForecast) setFocusedTenderId(firstForecast.id);
+    }
+
+    if (!didAutoSyncRef.current && initialSyncLogs[0]?.triggeredBy === "bootstrap") {
+      didAutoSyncRef.current = true;
+      void handleTriggerSync("live");
+    }
+  }, [handleTriggerSync, initialSyncLogs, initialTenders]);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -205,10 +303,10 @@ export function TendersDashboardClient({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-xl">
-                公務工程招標與造價指數雷達
+                公務工程招標、預報與造價指數雷達
               </h1>
               <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                追蹤香港七大工務部門（ArchSD / DevB / HA / DSD / CEDD / HyD / WSD）招標公告與地政總署 3D 互動工地地圖，以及 C&amp;SD E052、ArchSD BPI 及 CIC 工資走勢。
+                同步追蹤香港七大工務部門（ArchSD / DevB / HA / DSD / CEDD / HyD / WSD）現正招標公告及未來 4 季招標預報，結合地政總署 3D 地圖與 C&amp;SD E052 / BPI / CIC 指數。
               </p>
             </div>
 
@@ -223,9 +321,74 @@ export function TendersDashboardClient({
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F59E0B] px-3.5 py-2 text-xs font-bold text-[#0B1120] shadow-sm transition-colors hover:bg-[#FBBF24] disabled:opacity-60"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-                {isSyncing ? "同步中..." : "即時同步招標與指數"}
+                {isSyncing ? "同步中..." : "即時同步招標、預報與指數"}
               </button>
             </div>
+          </div>
+
+          {/* Victoria Harbour Navy + Gold Notice-Type Segmented Tab Switcher */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#1E293B] pt-4">
+            <div
+              role="tablist"
+              aria-label="切換招標公告類型"
+              className="inline-flex flex-wrap rounded-xl border border-[#1E293B] bg-[#0F172A] p-1"
+            >
+              <button
+                id="tab-current-tenders"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "current"}
+                onClick={() => handleSwitchTab("current")}
+                className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold transition-all ${
+                  activeTab === "current"
+                    ? "bg-[#F59E0B] text-[#0B1120] shadow-sm"
+                    : "text-slate-300 hover:bg-[#1E293B]/80 hover:text-white"
+                }`}
+              >
+                <Briefcase className="h-3.5 w-3.5" />
+                <span>現正招標公告</span>
+                <span
+                  className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
+                    activeTab === "current"
+                      ? "bg-[#0B1120]/15 text-[#0B1120]"
+                      : "bg-[#1E293B] text-slate-300"
+                  }`}
+                >
+                  {tenderSummary.currentCount}
+                </span>
+              </button>
+
+              <button
+                id="tab-forecast-tenders"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "forecast"}
+                onClick={() => handleSwitchTab("forecast")}
+                className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold transition-all ${
+                  activeTab === "forecast"
+                    ? "bg-[#F59E0B] text-[#0B1120] shadow-sm"
+                    : "text-slate-300 hover:bg-[#1E293B]/80 hover:text-white"
+                }`}
+              >
+                <CalendarClock className="h-3.5 w-3.5" />
+                <span>招標預報（未來 4 季）</span>
+                <span
+                  className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
+                    activeTab === "forecast"
+                      ? "bg-[#0B1120]/15 text-[#0B1120]"
+                      : "bg-[#1E293B] text-slate-300"
+                  }`}
+                >
+                  {tenderSummary.forecastCount}
+                </span>
+              </button>
+            </div>
+
+            <span className="text-[11px] text-slate-400">
+              {activeTab === "forecast"
+                ? "來源：發展局每季工程招標預報 (2026 Q4–2027 Q3) 及房委會半年招標預報"
+                : "來源：ArchSD / CEDD / DSD / HyD / WSD / HA / DevB 官方現正及近期招標數據"}
+            </span>
           </div>
         </div>
 
@@ -248,13 +411,20 @@ export function TendersDashboardClient({
         <KpiStrip
           tenderSummary={tenderSummary}
           indexSummary={indexSummary}
+          activeTab={activeTab}
+          forecastImminentCount={forecastImminentCount}
           activeClosingSoon={filters.status === "Closing Soon"}
+          activeForecastImminent={activeForecastImminent}
           activeBookmarked={Boolean(filters.bookmarked)}
           onQuickFilterClosingSoon={() =>
             setFilters((prev) => ({
               ...DEFAULT_FILTERS,
+              noticeType: "current",
               status: prev.status === "Closing Soon" ? "ALL" : "Closing Soon",
             }))
+          }
+          onQuickFilterForecastImminent={() =>
+            setActiveForecastImminent((prev) => !prev)
           }
           onQuickFilterBookmarked={() =>
             setFilters((prev) => ({
@@ -276,10 +446,18 @@ export function TendersDashboardClient({
 
         <TenderRadarTable
           items={filteredTenders}
-          totalCount={tenders.length}
+          totalCount={tabTotalCount}
+          activeTab={activeTab}
+          availableQuarters={availableQuarters}
           filters={filters}
-          onChangeFilters={setFilters}
-          onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+          onChangeFilters={(next) => {
+            setActiveForecastImminent(false);
+            setFilters(next);
+          }}
+          onResetFilters={() => {
+            setActiveForecastImminent(false);
+            setFilters({ ...DEFAULT_FILTERS, noticeType: activeTab });
+          }}
           onSelectTender={(tender) => {
             setFocusedTenderId(tender.id);
             setSelectedTenderId(tender.id);
@@ -307,7 +485,7 @@ export function TendersDashboardClient({
           <span className="font-medium text-slate-200">
             HKQS <span className="text-[#FBBF24]">Pulse</span>｜港測脈搏 · ArchSD / DevB / HA / DSD / CEDD / HyD / WSD 及 C&amp;SD E052 / BPI / CIC
           </span>
-          <span className="text-slate-400">以上資料僅供參考，請以政府官方招標公告為準</span>
+          <span className="text-slate-400">以上資料僅供參考，請以政府官方招標公告及招標預報為準</span>
         </div>
       </footer>
 

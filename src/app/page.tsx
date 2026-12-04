@@ -36,9 +36,6 @@ export default async function LandingPage() {
   const latestUpdates = allUpdates.slice(0, 3);
 
   const tenders = getTenders();
-  const openTenders = tenders.filter(
-    (t) => t.status === "Open" || t.status === "Closing Soon"
-  );
   const tenderSummary = computeTenderSummary(tenders);
   const indices = getIndices();
   const bpi = indices.find((s) => s.id === "archsd-bpi");
@@ -424,7 +421,7 @@ export default async function LandingPage() {
                 <div className="mt-5 flex items-center justify-between pt-2">
                   <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
                     <Newspaper className="h-4 w-4 text-[#0284C7]" />
-                    目前收錄 {openTenders.length} 份進行中公務招標
+                    目前收錄 {tenderSummary.openCount} 份進行中招標 ＋ {tenderSummary.forecastCount} 項未來 4 季預報
                   </span>
                   <Link
                     href="/tenders"

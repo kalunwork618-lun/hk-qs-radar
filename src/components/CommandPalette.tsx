@@ -14,7 +14,12 @@ import {
   X,
 } from "lucide-react";
 import { getTenderValueInfo } from "@/lib/format";
-import { TenderStatus, TenderValueBasis } from "@/types/radar";
+import {
+  DevbCostRangeCode,
+  TenderNoticeType,
+  TenderStatus,
+  TenderValueBasis,
+} from "@/types/radar";
 
 interface SearchUpdateItem {
   id: string;
@@ -36,7 +41,10 @@ interface SearchTenderItem {
   location: string;
   contractType: string;
   contractorGroup: string;
+  noticeType?: TenderNoticeType;
   status: TenderStatus;
+  forecastQuarter?: string;
+  costRangeCode?: DevbCostRangeCode;
   estimatedValueHKD: number | null;
   valueBasis: TenderValueBasis;
 }
@@ -83,6 +91,14 @@ const QUICK_NAV_ITEMS: PaletteEntry[] = [
     subtitle: "七大工務部門標書、LandsD 3D 地圖、E052 / BPI / CIC",
     badge: "導覽",
     href: "/tenders",
+  },
+  {
+    key: "nav-forecasts",
+    group: "quick",
+    title: "發展局工程招標預報（未來 4 季）",
+    subtitle: "ArchSD / CEDD / DSD / HyD / WSD / HA 未來 4 季預報及 M1–M5 規模",
+    badge: "預報",
+    href: "/tenders?tab=forecast",
   },
 ];
 
@@ -190,6 +206,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           t.title,
           t.location,
           t.contractType,
+          t.forecastQuarter ?? "",
+          t.costRangeCode ?? "",
         ])
       )
       .slice(0, 5)
@@ -197,10 +215,16 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         key: `t-${t.id}`,
         group: "tender",
         title: t.title,
-        subtitle: `${t.location} · ${t.contractType}`,
-        badge: `${t.department} · ${t.tenderRef}`,
+        subtitle:
+          t.noticeType === "forecast" && t.forecastQuarter
+            ? `暫定 ${t.forecastQuarter} · ${t.location} · ${t.contractType}`
+            : `${t.location} · ${t.contractType}`,
+        badge:
+          t.noticeType === "forecast"
+            ? `預報 · ${t.department} · ${t.tenderRef}`
+            : `${t.department} · ${t.tenderRef}`,
         meta: getTenderValueInfo(t).compactDisplay,
-        href: `/tenders`,
+        href: t.noticeType === "forecast" ? `/tenders?tab=forecast` : `/tenders`,
       }));
 
     const matchedNav = QUICK_NAV_ITEMS.filter((item) =>

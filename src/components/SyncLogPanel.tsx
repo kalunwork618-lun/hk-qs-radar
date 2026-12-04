@@ -72,21 +72,38 @@ export function SyncLogPanel({
               最新同步批次：<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-800">{latestRun.runId}</code>
             </span>
             <span className="tabular-nums">
-              耗時 {latestRun.durationMs}ms · 標書 {latestRun.tendersSynced} 份 · 指數 {latestRun.indicesSynced} 組 ·
+              耗時 {latestRun.durationMs}ms · 現正標書 {latestRun.tendersSynced} 份 · 預報 {latestRun.forecastsSynced ?? 0} 項 · 指數 {latestRun.indicesSynced} 組 ·
               Live {latestRun.liveSuccessCount} / Fallback {latestRun.fallbackCount}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {latestRun.results.map((res) => (
               <div
                 key={`${latestRun.runId}-${res.adapterId}`}
                 className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-slate-800">
-                    {res.sourceCode}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-mono text-xs font-semibold text-slate-800">
+                      {res.sourceCode}
+                    </span>
+                    <span
+                      className={`rounded px-1 py-0.5 text-[10px] font-medium ${
+                        res.target === "forecasts"
+                          ? "bg-violet-100 text-violet-800"
+                          : res.target === "indices"
+                          ? "bg-amber-100 text-amber-800"
+                          : "bg-sky-100 text-sky-800"
+                      }`}
+                    >
+                      {res.target === "forecasts"
+                        ? "預報"
+                        : res.target === "indices"
+                        ? "指數"
+                        : "招標"}
+                    </span>
+                  </div>
                   <span
                     className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
                       res.mode === "live"
@@ -126,7 +143,7 @@ export function SyncLogPanel({
               <th className="py-2.5 px-3.5">批次編號</th>
               <th className="py-2.5 px-3.5">觸發方式</th>
               <th className="py-2.5 px-3.5">狀態</th>
-              <th className="py-2.5 px-3.5 text-right">標書 / 指數</th>
+              <th className="py-2.5 px-3.5 text-right">招標 / 預報 / 指數</th>
               <th className="py-2.5 px-3.5 text-right">Live / Fallback</th>
               <th className="py-2.5 px-3.5 text-right">耗時</th>
               <th className="py-2.5 px-3.5 text-right">完成時間 (HKT)</th>
@@ -163,7 +180,7 @@ export function SyncLogPanel({
                   </span>
                 </td>
                 <td className="py-2.5 px-3.5 text-right tabular-nums text-slate-700">
-                  {log.tendersSynced} / {log.indicesSynced}
+                  {log.tendersSynced} / {log.forecastsSynced ?? 0} / {log.indicesSynced}
                 </td>
                 <td className="py-2.5 px-3.5 text-right tabular-nums text-slate-600">
                   {log.liveSuccessCount} / {log.fallbackCount}

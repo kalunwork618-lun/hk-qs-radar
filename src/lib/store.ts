@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { buildBaselineForecasts } from "@/data/baseline-forecasts";
 import { buildBaselineIndices } from "@/data/baseline-indices";
 import { buildBaselineTenders } from "@/data/baseline-tenders";
 import {
@@ -10,9 +11,10 @@ import {
 } from "@/types/radar";
 import { RunSyncOptions, runPartASync } from "./scrapers/sync-engine";
 
-const STORE_SCHEMA_VERSION = 2;
+const STORE_SCHEMA_VERSION = 3;
 const VALID_VALUE_BASES = new Set<string>([
   "official",
+  "devb_cost_range",
   "devb_group_band",
   "undisclosed",
 ]);
@@ -31,14 +33,16 @@ const MAX_SYNC_LOGS = 20;
 function getStoreFilePath(): string {
   return (
     process.env.HK_QS_RADAR_STORE_PATH ??
-    path.join(os.tmpdir(), "hk-qs-radar-store-v2.json")
+    path.join(os.tmpdir(), "hk-qs-radar-store-v3.json")
   );
 }
 
 function createInitialState(): RadarStoreState {
   const now = new Date();
   const nowIso = now.toISOString();
-  const tenders = buildBaselineTenders(now);
+  const currentTenders = buildBaselineTenders(now);
+  const forecastTenders = buildBaselineForecasts(now);
+  const tenders = [...currentTenders, ...forecastTenders];
   const indices = buildBaselineIndices(now);
 
   const bootstrapLog: SyncRunLog = {
@@ -49,21 +53,22 @@ function createInitialState(): RadarStoreState {
     completedAt: nowIso,
     durationMs: 12,
     status: "fallback",
-    tendersSynced: tenders.length,
+    tendersSynced: currentTenders.length,
+    forecastsSynced: forecastTenders.length,
     indicesSynced: indices.length,
     liveSuccessCount: 0,
-    fallbackCount: 10,
+    fallbackCount: 16,
     results: [
       {
         adapterId: "bootstrap-seed",
-        adapterName: "離線基準資料初始化 (7 工務部門 + 3 造價指數群組)",
+        adapterName: "離線基準資料初始化 (7 工務部門招標 + 未來 4 季預報 + 3 指數群組)",
         target: "tenders",
         sourceCode: "ALL",
         mode: "fallback",
         ok: true,
         recordCount: tenders.length + indices.length,
         durationMs: 12,
-        message: "系統冷啟動完成，已載入結構化離線基準招標與 12 個月造價指數",
+        message: "系統冷啟動完成，將自動觸發即時政府網站數據同步",
         endpoint: "local://baseline",
         fetchedAt: nowIso,
       },
@@ -98,13 +103,15 @@ function tryLoadFromDisk(): RadarStoreState | null {
     ) {
       return null;
     }
-    const hasValidTenders = parsed.tenders.every(
-      (item) =>
-        item !== null &&
-        typeof item === "object" &&
-        typeof (item as Partial<TenderItem>).valueBasis === "string" &&
-        VALID_VALUE_BASES.has((item as Partial<TenderItem>).valueBasis as string)
-    );
+    const hasValidTenders = parsed.tenders.every((item) => {
+      if (item === null || typeof item !== "object") return false;
+      const t = item as Partial<TenderItem>;
+      return (
+        typeof t.valueBasis === "string" &&
+        VALID_VALUE_BASES.has(t.valueBasis) &&
+        (t.noticeType === "current" || t.noticeType === "forecast")
+      );
+    });
     if (!hasValidTenders) {
       return null;
     }
@@ -198,12 +205,26 @@ export async function executeAndPersistSync(
 
   const output = await runPartASync(options);
 
-  if (output.tenders && output.tenders.length > 0) {
-    state.tenders = output.tenders.map((item) => ({
-      ...item,
-      bookmarked: existingBookmarks.has(item.id) || item.bookmarked,
-    }));
-  }
+  const existingCurrent = state.tenders.filter((t) => t.noticeType !== "forecast");
+  const existingForecasts = state.tenders.filter((t) => t.noticeType === "forecast");
+
+  const nextCurrent =
+    output.tenders && output.tenders.length > 0
+      ? output.tenders.map((item) => ({
+          ...item,
+          bookmarked: existingBookmarks.has(item.id) || item.bookmarked,
+        }))
+      : existingCurrent;
+
+  const nextForecasts =
+    output.forecasts && output.forecasts.length > 0
+      ? output.forecasts.map((item) => ({
+          ...item,
+          bookmarked: existingBookmarks.has(item.id) || item.bookmarked,
+        }))
+      : existingForecasts;
+
+  state.tenders = [...nextCurrent, ...nextForecasts];
 
   if (output.indices && output.indices.length > 0) {
     state.indices = output.indices;

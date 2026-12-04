@@ -23,11 +23,24 @@ export type ContractType =
   | "GCC Remeasurement"
   | "Design & Build";
 
-export type TenderStatus = "Open" | "Closing Soon" | "Closed" | "Awarded";
+export type TenderNoticeType = "current" | "forecast";
+
+export type DevbCostRangeCode = "M1" | "M2" | "M3" | "M4" | "M5";
+
+export type TenderStatus =
+  | "Open"
+  | "Closing Soon"
+  | "Closed"
+  | "Awarded"
+  | "Forecast";
 
 export type DataSourceMode = "live" | "fallback";
 
-export type TenderValueBasis = "official" | "devb_group_band" | "undisclosed";
+export type TenderValueBasis =
+  | "official"
+  | "devb_cost_range"
+  | "devb_group_band"
+  | "undisclosed";
 
 export interface TenderCoordinates {
   lat: number;
@@ -45,9 +58,13 @@ export interface TenderItem {
   departmentNameZh: string;
   category: TenderCategory;
   contractType: ContractType;
+  noticeType: TenderNoticeType;
   status: TenderStatus;
   publishDate: string; // ISO date string YYYY-MM-DD
-  closingDate: string; // ISO datetime string YYYY-MM-DDTHH:mm:ss+08:00
+  closingDate: string; // ISO datetime string YYYY-MM-DDTHH:mm:ss+08:00 (or end-of-quarter for forecasts)
+  forecastQuarter?: string; // e.g. "2026 Q4", "2027 Q1", "2026/12 – 2027/05"
+  pwpItemNo?: string; // e.g. "4429DS"
+  costRangeCode?: DevbCostRangeCode;
   estimatedValueHKD: number | null; // Officially published value in HK$ millions, or null when undisclosed
   valueBasis: TenderValueBasis;
   contractorGroup: string;
@@ -89,7 +106,7 @@ export interface CostIndexSeries {
   updatedAt: string;
 }
 
-export type SyncTarget = "tenders" | "indices";
+export type SyncTarget = "tenders" | "forecasts" | "indices";
 
 export interface AdapterSyncResult {
   adapterId: string;
@@ -114,6 +131,7 @@ export interface SyncRunLog {
   durationMs: number;
   status: "success" | "partial" | "fallback";
   tendersSynced: number;
+  forecastsSynced?: number;
   indicesSynced: number;
   liveSuccessCount: number;
   fallbackCount: number;
@@ -122,6 +140,8 @@ export interface SyncRunLog {
 
 export interface TenderFilterParams {
   q?: string;
+  noticeType?: TenderNoticeType | "ALL";
+  forecastQuarter?: string | "ALL";
   department?: DepartmentCode | "ALL";
   category?: TenderCategory | "ALL";
   status?: TenderStatus | "ALL";
@@ -132,6 +152,9 @@ export interface TenderFilterParams {
 
 export interface TenderSummaryKpi {
   totalTenders: number;
+  currentCount: number;
+  forecastCount: number;
+  forecastM5Count: number;
   openCount: number;
   closingSoonCount: number;
   bookmarkedCount: number;
@@ -216,4 +239,36 @@ export const STATUS_LABELS: Record<TenderStatus, string> = {
   "Closing Soon": "即將截標",
   Closed: "已截標",
   Awarded: "已批出",
+  Forecast: "招標預報",
+};
+
+export const DEVB_COST_RANGE_LABELS: Record<
+  DevbCostRangeCode,
+  { range: string; descZh: string; sortValue: number }
+> = {
+  M1: {
+    range: "≤ HK$100M",
+    descZh: "DEVB M1 級（估計造價 1 億元或以下）",
+    sortValue: 100,
+  },
+  M2: {
+    range: "HK$100M – $200M",
+    descZh: "DEVB M2 級（估計造價 1 億至 2 億元）",
+    sortValue: 200,
+  },
+  M3: {
+    range: "HK$200M – $300M",
+    descZh: "DEVB M3 級（估計造價 2 億至 3 億元）",
+    sortValue: 300,
+  },
+  M4: {
+    range: "HK$300M – $400M",
+    descZh: "DEVB M4 級（估計造價 3 億至 4 億元）",
+    sortValue: 400,
+  },
+  M5: {
+    range: "> HK$400M",
+    descZh: "DEVB M5 級（估計造價 4 億元以上）",
+    sortValue: 450,
+  },
 };

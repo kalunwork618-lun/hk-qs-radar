@@ -58,7 +58,7 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractorGroup: "Group C (Confirmed) — Buildings",
     location: "九龍啟德第 1F 區",
     contactOfficer: "高級工料測量師 陳志豪先生 (ArchSD QS Branch)",
-    sourceUrl: "https://www.archsd.gov.hk/tc/tenders/tender-notices.html",
+    sourceUrl: "https://www.archsd.gov.hk/tc/tenders-notices/works.html",
     summary:
       "採用組裝合成建築法 (MiC) 及建築信息模擬 (BIM) 興建 12 層高聯用大樓，設有地區康健中心、長者日間護理中心及公眾停車場。",
     keyScope: [
@@ -82,7 +82,7 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractorGroup: "Group C — Buildings",
     location: "香港島及離島區",
     contactOfficer: "項目工料測量師 李詠詩女士 (ArchSD Property Services)",
-    sourceUrl: "https://www.archsd.gov.hk/tc/tenders/tender-notices.html",
+    sourceUrl: "https://www.archsd.gov.hk/tc/tenders-notices/works.html",
     summary:
       "為期 36 個月的 NEC4 定期服務合約 (Option A)，涵蓋政府辦公大樓、市政大廈及文康設施的建築結構維修及翻新。",
     keyScope: [
@@ -283,7 +283,7 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractorGroup: "Group C (Confirmed) — Waterworks",
     location: "將軍澳第 137 區及調景嶺",
     contactOfficer: "高級工程師 吳國榮先生 (WSD Consultants Management Division)",
-    sourceUrl: "https://www.wsd.gov.hk/tc/tenders-contracts-and-consultancies/tenders/index.html",
+    sourceUrl: "https://www.wsd.gov.hk/tc/tenders-contracts-and-consultancies/contracts/tender/index.html",
     summary:
       "敷設直徑 1,400 毫米球墨鑄鐵食水主幹管約 6.8 公里，並擴建將軍澳高地食水配水庫以配合海水化淡廠二期投產。",
     keyScope: [
@@ -305,7 +305,7 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractorGroup: "DevB Approved Consultants & Systems Integrators",
     location: "香港特別行政區政府工務部門（跨部門）",
     contactOfficer: "總助理秘書長（工務） 劉子健先生 (DevB Works Branch)",
-    sourceUrl: "https://www.devb.gov.hk/tc/construction_sector_matters/tender_notices/index.html",
+    sourceUrl: "https://www.devb.gov.hk/tc/tender_notices/index.html",
     summary:
       "配合《香港標準工程量計算規則 (HKSMM4 Revised)》及 BIM 5D 造價掛鉤標準，升級跨工務部門電子標書與工程量清單審核平台。",
     keyScope: [
@@ -328,7 +328,7 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractorGroup: "Group B — Waterworks",
     location: "上水、粉嶺及打鼓嶺",
     contactOfficer: "工程師 梁耀輝先生 (WSD New Territories East Region)",
-    sourceUrl: "https://www.wsd.gov.hk/tc/tenders-contracts-and-consultancies/tenders/index.html",
+    sourceUrl: "https://www.wsd.gov.hk/tc/tenders-contracts-and-consultancies/contracts/tender/index.html",
     summary: "更換老化鍍鋅水管並設立 18 個智管網分區計量區，降低爆喉風險及滲漏率。",
     keyScope: [
       "約 11 公里食水喉管更換工程",
@@ -349,7 +349,7 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractorGroup: "Group C — Buildings",
     location: "大嶼山東涌東第 89 區",
     contactOfficer: "高級工料測量師 潘慧敏女士 (ArchSD)",
-    sourceUrl: "https://www.archsd.gov.hk/tc/tenders/tender-notices.html",
+    sourceUrl: "https://www.archsd.gov.hk/tc/tenders-notices/works.html",
     summary: "已批出合約：興建 7 層高標準 30 班小學校舍，連同禮堂、空中花園及太陽能光伏系統。",
     keyScope: [
       "校舍上蓋及樁基工程（總樓面面積 11,200 平方米）",
@@ -380,6 +380,7 @@ export function buildBaselineTenders(referenceDate = new Date()): TenderItem[] {
       departmentNameZh: DEPARTMENT_LABELS[seed.department].zh,
       category: seed.category,
       contractType: seed.contractType,
+      noticeType: "current",
       status,
       publishDate,
       closingDate,

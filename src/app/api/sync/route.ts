@@ -7,6 +7,7 @@ import {
 import { DataSourceMode, SyncApiResponse, SyncTarget } from "@/types/radar";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 export async function GET(request: NextRequest) {
   // Support Vercel Cron invocation via GET when x-vercel-cron header is present
@@ -36,7 +37,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   let mode: DataSourceMode = "live";
-  let targets: SyncTarget[] = ["tenders", "indices"];
+  let targets: SyncTarget[] = ["tenders", "forecasts", "indices"];
 
   try {
     const contentType = request.headers.get("content-type") ?? "";
@@ -52,7 +53,8 @@ export async function POST(request: NextRequest) {
 
       if (Array.isArray(body.targets)) {
         const validTargets = body.targets.filter(
-          (t): t is SyncTarget => t === "tenders" || t === "indices"
+          (t): t is SyncTarget =>
+            t === "tenders" || t === "forecasts" || t === "indices"
         );
         if (validTargets.length > 0) {
           targets = validTargets;

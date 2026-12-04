@@ -1,4 +1,9 @@
-import { CATEGORY_LABELS, STATUS_LABELS, TenderItem } from "@/types/radar";
+import {
+  CATEGORY_LABELS,
+  DEVB_COST_RANGE_LABELS,
+  STATUS_LABELS,
+  TenderItem,
+} from "@/types/radar";
 
 export interface CountdownInfo {
   daysRemaining: number;
@@ -84,7 +89,7 @@ export interface TenderValueDisplayInfo {
 export function getTenderValueInfo(
   tender: Pick<
     TenderItem,
-    "estimatedValueHKD" | "contractorGroup" | "status" | "valueBasis"
+    "estimatedValueHKD" | "contractorGroup" | "status" | "valueBasis" | "costRangeCode"
   >
 ): TenderValueDisplayInfo {
   const devbGroup = detectDevbContractorGroup(tender.contractorGroup);
@@ -107,6 +112,19 @@ export function getTenderValueInfo(
       isDisclosed: true,
       devbGroup,
       sortValue: tender.estimatedValueHKD,
+    };
+  }
+
+  if (tender.costRangeCode && DEVB_COST_RANGE_LABELS[tender.costRangeCode]) {
+    const meta = DEVB_COST_RANGE_LABELS[tender.costRangeCode];
+    return {
+      display: meta.range,
+      compactDisplay: `${tender.costRangeCode} ${meta.range}`,
+      basisLabel: meta.descZh,
+      basisShort: `DEVB 預報 ${tender.costRangeCode}`,
+      isDisclosed: false,
+      devbGroup,
+      sortValue: meta.sortValue,
     };
   }
 
@@ -202,6 +220,7 @@ function escapeCsvCell(value: string | number | boolean): string {
 export function serializeTendersToUtf8BomCsv(tenders: TenderItem[]): string {
   const headers = [
     "標書編號 (Tender Ref)",
+    "公告類型",
     "部門 (Dept)",
     "工程名稱 (中文)",
     "Project Title (EN)",
@@ -210,8 +229,8 @@ export function serializeTendersToUtf8BomCsv(tenders: TenderItem[]): string {
     "狀態",
     "工程規模 / 金額參考",
     "金額依據",
-    "招標日期",
-    "截標日期",
+    "發佈 / 預報日期",
+    "截標日期 / 暫定季度",
     "地點",
     "承建商組別",
     "已追蹤",
@@ -223,6 +242,7 @@ export function serializeTendersToUtf8BomCsv(tenders: TenderItem[]): string {
     const valueInfo = getTenderValueInfo(t);
     return [
       t.tenderRef,
+      t.noticeType === "forecast" ? "招標預報" : "現正招標",
       `${t.department} (${t.departmentNameZh})`,
       t.title,
       t.titleEn,
@@ -232,7 +252,9 @@ export function serializeTendersToUtf8BomCsv(tenders: TenderItem[]): string {
       valueInfo.display,
       valueInfo.basisLabel,
       t.publishDate,
-      formatDateShort(t.closingDate),
+      t.noticeType === "forecast" && t.forecastQuarter
+        ? t.forecastQuarter
+        : formatDateShort(t.closingDate),
       t.location,
       t.contractorGroup,
       t.bookmarked ? "是" : "否",

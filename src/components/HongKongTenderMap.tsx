@@ -53,6 +53,9 @@ function escapeHtml(text: string): string {
 }
 
 function getPinColors(tender: TenderItem): { bg: string; border: string; dot: string } {
+  if (tender.noticeType === "forecast" || tender.status === "Forecast") {
+    return { bg: "#6D28D9", border: "#DDD6FE", dot: "#A78BFA" };
+  }
   const countdown = getClosingCountdown(tender.closingDate);
   if (tender.status === "Awarded" || countdown.urgency === "closed") {
     return { bg: "#475569", border: "#CBD5E1", dot: "#94A3B8" };
@@ -450,7 +453,11 @@ export function HongKongTenderMap({
           <div style="font-size:11px;color:#475569;line-height:1.6;">
             <div style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(coords.districtZh)}</span></div>
             <div style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>工程規模：<strong style="color:#0F172A;">${escapeHtml(valueInfo.display)}</strong><span style="color:#64748B;">（${escapeHtml(valueInfo.basisShort)}）</span></span></div>
-            <div style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>截標：${escapeHtml(formatDateShort(tender.closingDate))}（${escapeHtml(tender.status === "Awarded" ? "已批出" : countdown.label)}）</span></div>
+            <div style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${
+              tender.noticeType === "forecast"
+                ? `暫定招標：${escapeHtml(tender.forecastQuarter ?? "未來 4 季")}（招標預報）`
+                : `截標：${escapeHtml(formatDateShort(tender.closingDate))}（${escapeHtml(tender.status === "Awarded" ? "已批出" : countdown.label)}）`
+            }</span></div>
           </div>
         </div>
       `;
@@ -641,6 +648,10 @@ export function HongKongTenderMap({
               招標中
             </span>
             <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-violet-700" />
+              招標預報
+            </span>
+            <span className="inline-flex items-center gap-1">
               <span className="h-2 w-2 rounded-full bg-slate-500" />
               已截標／批出
             </span>
@@ -668,7 +679,13 @@ export function HongKongTenderMap({
                 <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700">
                   {focusedPin.tender.department} · {focusedPin.tender.departmentNameZh}
                 </span>
-                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">
+                <span
+                  className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                    focusedPin.tender.noticeType === "forecast"
+                      ? "bg-violet-50 text-violet-700"
+                      : "bg-slate-100 text-slate-600"
+                  }`}
+                >
                   {STATUS_LABELS[focusedPin.tender.status]}
                 </span>
               </div>
@@ -700,7 +717,9 @@ export function HongKongTenderMap({
                         </span>
                       </span>
                       <span className="shrink-0">
-                        截標：{formatDateShort(focusedPin.tender.closingDate)}
+                        {focusedPin.tender.noticeType === "forecast"
+                          ? `暫定：${focusedPin.tender.forecastQuarter ?? "未來 4 季"}`
+                          : `截標：${formatDateShort(focusedPin.tender.closingDate)}`}
                       </span>
                     </div>
                   );

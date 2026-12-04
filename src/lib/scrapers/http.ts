@@ -7,16 +7,23 @@ export interface FetchTextResult {
   error?: string;
 }
 
+export interface FetchBufferResult {
+  ok: boolean;
+  status: number;
+  buffer: Uint8Array;
+  error?: string;
+}
+
 const DEFAULT_HEADERS: Record<string, string> = {
   "User-Agent":
-    "HK-QS-Radar/1.0 (+https://github.com/kalunwork618-lun/hk-qs-radar; Hong Kong Public Works Intelligence)",
-  Accept: "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.8",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 HK-QS-Radar/1.0",
+  Accept: "text/html,application/xhtml+xml,application/xml,application/json,application/pdf;q=0.9,*/*;q=0.8",
   "Accept-Language": "zh-HK,zh-TW;q=0.9,en-HK;q=0.8,en;q=0.7",
 };
 
 export async function fetchWithTimeout(
   url: string,
-  timeoutMs = 4500,
+  timeoutMs = 5500,
   fetchImpl: FetchLike = fetch
 ): Promise<FetchTextResult> {
   const controller = new AbortController();
@@ -56,6 +63,55 @@ export async function fetchWithTimeout(
       ok: false,
       status: 0,
       text: "",
+      error: message,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function fetchBufferWithTimeout(
+  url: string,
+  timeoutMs = 8000,
+  fetchImpl: FetchLike = fetch
+): Promise<FetchBufferResult> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetchImpl(url, {
+      method: "GET",
+      headers: DEFAULT_HEADERS,
+      signal: controller.signal,
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      return {
+        ok: false,
+        status: response.status,
+        buffer: new Uint8Array(),
+        error: `HTTP ${response.status} ${response.statusText}`,
+      };
+    }
+
+    const arrayBuf = await response.arrayBuffer();
+    return {
+      ok: true,
+      status: response.status,
+      buffer: new Uint8Array(arrayBuf),
+    };
+  } catch (err) {
+    const message =
+      err instanceof Error
+        ? err.name === "AbortError"
+          ? `Timeout after ${timeoutMs}ms`
+          : err.message
+        : "Unknown network error";
+    return {
+      ok: false,
+      status: 0,
+      buffer: new Uint8Array(),
       error: message,
     };
   } finally {

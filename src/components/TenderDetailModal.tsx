@@ -55,17 +55,24 @@ export function TenderDetailModal({
   const countdown = getClosingCountdown(tender.closingDate);
   const valueInfo = getTenderValueInfo(tender);
   const isPending = bookmarkPendingId === tender.id;
+  const isForecast = tender.noticeType === "forecast" || tender.status === "Forecast";
 
   const handleCopySummary = async () => {
     const text = [
-      `【HKQS Pulse 公務招標摘要】`,
-      `[${tender.department} · ${tender.departmentNameZh}] ${tender.tenderRef}`,
+      isForecast
+        ? `【HKQS Pulse 公務工程招標預報摘要】`
+        : `【HKQS Pulse 公務招標摘要】`,
+      `[${tender.department} · ${tender.departmentNameZh}] ${tender.tenderRef}${
+        tender.pwpItemNo ? ` (PWP ${tender.pwpItemNo})` : ""
+      }`,
       `工程名稱：${tender.title}`,
       `工程規模：${valueInfo.display}（${valueInfo.basisShort}） ｜ 合約：${tender.contractType}`,
-      `截標時間：${formatDateShort(tender.closingDate)} 12:00 HKT（${countdown.label}）`,
+      isForecast
+        ? `暫定招標季度：${tender.forecastQuarter ?? "未來 4 季"}（尚未刊憲）`
+        : `截標時間：${formatDateShort(tender.closingDate)} 12:00 HKT（${countdown.label}）`,
       `地點：${tender.location}`,
       `資格：${tender.contractorGroup}`,
-      `官方公告：${tender.sourceUrl}`,
+      `官方文件：${tender.sourceUrl}`,
     ].join("\n");
     try {
       await navigator.clipboard.writeText(text);
@@ -99,6 +106,11 @@ export function TenderDetailModal({
               <span className="font-mono text-xs font-semibold uppercase tracking-wide text-slate-700">
                 {tender.tenderRef}
               </span>
+              {tender.pwpItemNo && (
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                  PWP {tender.pwpItemNo}
+                </span>
+              )}
               <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
                 {tender.department} · {tender.departmentNameZh}
               </span>
@@ -107,7 +119,9 @@ export function TenderDetailModal({
               </span>
               <span
                 className={`rounded-md px-2 py-0.5 text-xs font-medium ${
-                  countdown.urgency === "critical"
+                  isForecast
+                    ? "bg-violet-50 text-violet-700"
+                    : countdown.urgency === "critical"
                     ? "bg-rose-50 text-rose-700"
                     : countdown.urgency === "warning"
                     ? "bg-amber-50 text-amber-800"
@@ -116,7 +130,11 @@ export function TenderDetailModal({
                     : "bg-emerald-50 text-emerald-700"
                 }`}
               >
-                {STATUS_LABELS[tender.status]} · {countdown.label}
+                {isForecast
+                  ? `招標預報 · 暫定 ${tender.forecastQuarter ?? "未來 4 季"}`
+                  : `${STATUS_LABELS[tender.status]} · ${
+                      tender.status === "Awarded" ? "已批出" : countdown.label
+                    }`}
               </span>
             </div>
             <h2
@@ -125,7 +143,9 @@ export function TenderDetailModal({
             >
               {tender.title}
             </h2>
-            <p className="mt-1 text-xs text-slate-500">{tender.titleEn}</p>
+            {tender.titleEn && tender.titleEn !== tender.title && (
+              <p className="mt-1 text-xs text-slate-500">{tender.titleEn}</p>
+            )}
           </div>
           <button
             type="button"
@@ -147,7 +167,7 @@ export function TenderDetailModal({
               <div className="mt-1.5 flex items-baseline gap-2">
                 <span
                   className={`tabular-nums text-lg font-semibold ${
-                    !valueInfo.isDisclosed && !valueInfo.devbGroup
+                    !valueInfo.isDisclosed && !valueInfo.devbGroup && !tender.costRangeCode
                       ? "text-slate-600"
                       : "text-slate-900"
                   }`}
@@ -166,14 +186,25 @@ export function TenderDetailModal({
             <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
               <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
                 <CalendarClock className="h-3.5 w-3.5" />
-                招標及截標日期 (HKT)
+                {isForecast ? "預計招標時間 (DEVB 預報)" : "招標及截標日期 (HKT)"}
               </div>
-              <div className="mt-1.5 space-y-0.5 text-xs text-slate-700 tabular-nums">
-                <div>招標日期：{tender.publishDate}</div>
-                <div className="font-semibold text-slate-900">
-                  截標時間：{formatDateShort(tender.closingDate)} 12:00 HKT
+              {isForecast ? (
+                <div className="mt-1.5 space-y-0.5 text-xs text-slate-700 tabular-nums">
+                  <div className="font-semibold text-violet-900">
+                    暫定招標季度：{tender.forecastQuarter ?? "未來 4 季"}
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    未刊憲預報，實際招標日及要求以官方公告為準
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="mt-1.5 space-y-0.5 text-xs text-slate-700 tabular-nums">
+                  <div>發佈日期：{tender.publishDate}</div>
+                  <div className="font-semibold text-slate-900">
+                    截標時間：{formatDateShort(tender.closingDate)} 12:00 HKT
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
@@ -306,7 +337,7 @@ export function TenderDetailModal({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1120] px-4 py-2 text-xs font-bold text-[#FBBF24] transition-all hover:bg-[#1E293B] active:scale-[0.98]"
             >
-              前往官方招標公告
+              {isForecast ? "開啟官方招標預報文件" : "前往官方招標公告"}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>

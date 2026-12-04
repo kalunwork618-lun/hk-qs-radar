@@ -25,12 +25,15 @@ import {
   TenderCategory,
   TenderFilterParams,
   TenderItem,
+  TenderNoticeType,
   TenderStatus,
 } from "@/types/radar";
 
 interface TenderRadarTableProps {
   items: TenderItem[];
   totalCount: number;
+  activeTab?: TenderNoticeType;
+  availableQuarters?: string[];
   filters: TenderFilterParams;
   onChangeFilters: (next: TenderFilterParams) => void;
   onResetFilters: () => void;
@@ -76,6 +79,8 @@ const CONTRACT_TYPES: ContractType[] = [
 export function TenderRadarTable({
   items,
   totalCount,
+  activeTab = "current",
+  availableQuarters = [],
   filters,
   onChangeFilters,
   onResetFilters,
@@ -87,11 +92,13 @@ export function TenderRadarTable({
   exportUrlCsv,
   exportUrlJson,
 }: TenderRadarTableProps) {
+  const isForecast = activeTab === "forecast";
   const hasActiveFilter = Boolean(
     filters.q ||
       (filters.department && filters.department !== "ALL") ||
       (filters.category && filters.category !== "ALL") ||
       (filters.status && filters.status !== "ALL") ||
+      (filters.forecastQuarter && filters.forecastQuarter !== "ALL") ||
       (filters.contractType && filters.contractType !== "ALL") ||
       filters.bookmarked
   );
@@ -99,19 +106,38 @@ export function TenderRadarTable({
   return (
     <section
       id="tender-radar"
-      aria-label="公務工程招標雷達列表"
+      aria-label={isForecast ? "公務工程招標預報雷達列表" : "公務工程招標雷達列表"}
       className="rounded-2xl border border-slate-200/90 bg-white shadow-sm"
     >
       <div className="border-b border-slate-200/80 px-5 py-4 sm:px-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
-              公務工程招標雷達 (Public Works Tender Radar)
+              {isForecast
+                ? "公務工程招標預報雷達 (DEVB Tender Forecasts · 未來 4 季)"
+                : "公務工程招標雷達 (Public Works Tender Radar)"}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
               顯示 <span className="tabular-nums font-semibold text-slate-700">{items.length}</span>{" "}
-              / {totalCount} 份標書，點擊任意項目可檢視完整工程範圍與 QS 評估資訊
+              / {totalCount} {isForecast ? "項預報工程" : "份標書"}，點擊任意項目可檢視完整工程範圍與 QS 評估資訊
             </p>
+            {isForecast && (
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+                <span className="rounded bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-800">
+                  DEVB 官方估計造價級別
+                </span>
+                <span>M1 ≤HK$100M</span>
+                <span>·</span>
+                <span>M2 HK$100M–$200M</span>
+                <span>·</span>
+                <span>M3 HK$200M–$300M</span>
+                <span>·</span>
+                <span>M4 HK$300M–$400M</span>
+                <span>·</span>
+                <span>M5 &gt;HK$400M</span>
+                <span className="text-slate-400">（暫定日期僅供參考）</span>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -144,7 +170,11 @@ export function TenderRadarTable({
               onChange={(e) =>
                 onChangeFilters({ ...filters, q: e.target.value })
               }
-              placeholder="搜尋標書編號、工程名稱、地點或合約..."
+              placeholder={
+                isForecast
+                  ? "搜尋合約編號、PWP、工程名稱、地點或季度..."
+                  : "搜尋標書編號、工程名稱、地點或合約..."
+              }
               className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-8 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
             />
             {filters.q && (
@@ -197,24 +227,45 @@ export function TenderRadarTable({
             ))}
           </select>
 
-          <select
-            aria-label="篩選狀態"
-            value={filters.status ?? "ALL"}
-            onChange={(e) =>
-              onChangeFilters({
-                ...filters,
-                status: e.target.value as TenderStatus | "ALL",
-              })
-            }
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] lg:col-span-2"
-          >
-            <option value="ALL">所有狀態</option>
-            {STATUSES.map((st) => (
-              <option key={st} value={st}>
-                {STATUS_LABELS[st]}
-              </option>
-            ))}
-          </select>
+          {isForecast ? (
+            <select
+              aria-label="篩選暫定招標季度"
+              value={filters.forecastQuarter ?? "ALL"}
+              onChange={(e) =>
+                onChangeFilters({
+                  ...filters,
+                  forecastQuarter: e.target.value,
+                })
+              }
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] lg:col-span-2"
+            >
+              <option value="ALL">所有預計季度</option>
+              {availableQuarters.map((q) => (
+                <option key={q} value={q}>
+                  {q}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <select
+              aria-label="篩選狀態"
+              value={filters.status ?? "ALL"}
+              onChange={(e) =>
+                onChangeFilters({
+                  ...filters,
+                  status: e.target.value as TenderStatus | "ALL",
+                })
+              }
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] lg:col-span-2"
+            >
+              <option value="ALL">所有狀態</option>
+              {STATUSES.map((st) => (
+                <option key={st} value={st}>
+                  {STATUS_LABELS[st]}
+                </option>
+              ))}
+            </select>
+          )}
 
           <select
             aria-label="篩選合約形式"
@@ -285,7 +336,9 @@ export function TenderRadarTable({
               }
               className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 focus:border-slate-900 focus:outline-none"
             >
-              <option value="closingSoon">即將截標優先</option>
+              <option value="closingSoon">
+                {isForecast ? "按預計季度優先" : "即將截標優先"}
+              </option>
               <option value="valueDesc">工程規模 / 金額（高至低）</option>
               <option value="valueAsc">工程規模 / 金額（低至高）</option>
               <option value="latest">最新發佈日期</option>
@@ -339,7 +392,9 @@ export function TenderRadarTable({
                       </span>
                       <span
                         className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
-                          countdown.urgency === "critical"
+                          tender.noticeType === "forecast"
+                            ? "bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-200"
+                            : countdown.urgency === "critical"
                             ? "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200"
                             : countdown.urgency === "warning"
                             ? "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200"
@@ -348,7 +403,9 @@ export function TenderRadarTable({
                             : "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200"
                         }`}
                       >
-                        {tender.status === "Awarded"
+                        {tender.noticeType === "forecast"
+                          ? tender.forecastQuarter ?? "招標預報"
+                          : tender.status === "Awarded"
                           ? "已批出"
                           : countdown.label}
                       </span>
@@ -382,7 +439,9 @@ export function TenderRadarTable({
                     <div className="flex flex-wrap items-baseline gap-1.5">
                       <span
                         className={`font-mono font-bold tabular-nums ${
-                          !valueInfo.isDisclosed && !valueInfo.devbGroup
+                          !valueInfo.isDisclosed &&
+                          !valueInfo.devbGroup &&
+                          !tender.costRangeCode
                             ? "text-slate-500"
                             : "text-[#0B1120]"
                         }`}
@@ -397,7 +456,11 @@ export function TenderRadarTable({
                       {tender.contractType}
                     </span>
                     <span className="text-[11px] text-slate-500 tabular-nums">
-                      截標 {formatDateShort(tender.closingDate)}
+                      {tender.noticeType === "forecast"
+                        ? tender.pwpItemNo
+                          ? `PWP ${tender.pwpItemNo}`
+                          : "暫定未刊憲"
+                        : `截標 ${formatDateShort(tender.closingDate)}`}
                     </span>
                   </div>
 
@@ -440,7 +503,9 @@ export function TenderRadarTable({
                 <th className="py-3 px-3">工程名稱與地點</th>
                 <th className="py-3 px-3">類別 / 合約</th>
                 <th className="py-3 px-3 text-right">工程規模 / 金額</th>
-                <th className="py-3 px-3">截標日期 / 倒數</th>
+                <th className="py-3 px-3">
+                  {isForecast ? "暫定招標季度" : "截標日期 / 倒數"}
+                </th>
                 <th className="w-10 py-3 pl-2 pr-5"></th>
               </tr>
             </thead>
@@ -532,7 +597,9 @@ export function TenderRadarTable({
                     <td className="py-3.5 px-3 text-right align-top">
                       <div
                         className={`tabular-nums font-semibold ${
-                          !valueInfo.isDisclosed && !valueInfo.devbGroup
+                          !valueInfo.isDisclosed &&
+                          !valueInfo.devbGroup &&
+                          !tender.costRangeCode
                             ? "text-slate-500"
                             : "text-slate-900"
                         }`}
@@ -546,24 +613,43 @@ export function TenderRadarTable({
                     </td>
 
                     <td className="py-3.5 px-3 align-top">
-                      <div className="tabular-nums text-xs font-medium text-slate-700">
-                        {formatDateShort(tender.closingDate)}
-                      </div>
-                      <div className="mt-1 flex items-center gap-1.5">
-                        <span
-                          className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
-                            countdown.urgency === "critical"
-                              ? "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200"
-                              : countdown.urgency === "warning"
-                              ? "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200"
-                              : countdown.urgency === "closed"
-                              ? "bg-slate-100 text-slate-500"
-                              : "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200"
-                          }`}
-                        >
-                          {tender.status === "Awarded" ? "已批出" : countdown.label}
-                        </span>
-                      </div>
+                      {tender.noticeType === "forecast" ? (
+                        <>
+                          <div className="flex items-center gap-1.5">
+                            <span className="inline-flex items-center rounded-md bg-violet-50 px-2 py-0.5 text-[11px] font-semibold text-violet-800 ring-1 ring-inset ring-violet-200 tabular-nums">
+                              {tender.forecastQuarter ?? "未來 4 季"}
+                            </span>
+                          </div>
+                          <div className="mt-1 text-[11px] text-slate-400 tabular-nums">
+                            {tender.pwpItemNo
+                              ? `PWP ${tender.pwpItemNo}`
+                              : "暫定日期（未刊憲）"}
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="tabular-nums text-xs font-medium text-slate-700">
+                            {formatDateShort(tender.closingDate)}
+                          </div>
+                          <div className="mt-1 flex items-center gap-1.5">
+                            <span
+                              className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
+                                countdown.urgency === "critical"
+                                  ? "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200"
+                                  : countdown.urgency === "warning"
+                                  ? "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200"
+                                  : countdown.urgency === "closed"
+                                  ? "bg-slate-100 text-slate-500"
+                                  : "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200"
+                              }`}
+                            >
+                              {tender.status === "Awarded"
+                                ? "已批出"
+                                : countdown.label}
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </td>
 
                     <td className="py-3.5 pl-2 pr-5 text-right align-middle">

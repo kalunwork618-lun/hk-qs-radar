@@ -21,6 +21,10 @@ export function parseTenderFilterSearchParams(
     (searchParams.get("status") as TenderStatus | "ALL" | null) ?? "ALL";
   const contractType =
     (searchParams.get("contractType") as ContractType | "ALL" | null) ?? "ALL";
+  const noticeParam = searchParams.get("noticeType");
+  const noticeType: TenderFilterParams["noticeType"] =
+    noticeParam === "current" || noticeParam === "forecast" ? noticeParam : "ALL";
+  const forecastQuarter = searchParams.get("forecastQuarter") ?? "ALL";
   const bookmarkedParam = searchParams.get("bookmarked");
   const bookmarked = bookmarkedParam === "true" || bookmarkedParam === "1";
   const sortParam = searchParams.get("sort");
@@ -31,6 +35,8 @@ export function parseTenderFilterSearchParams(
 
   return {
     q,
+    noticeType,
+    forecastQuarter,
     department,
     category,
     status,
@@ -47,6 +53,16 @@ export function filterAndSortTenders(
   const query = (params.q ?? "").trim().toLowerCase();
 
   const filtered = tenders.filter((item) => {
+    if (params.noticeType && params.noticeType !== "ALL" && item.noticeType !== params.noticeType) {
+      return false;
+    }
+    if (
+      params.forecastQuarter &&
+      params.forecastQuarter !== "ALL" &&
+      item.forecastQuarter !== params.forecastQuarter
+    ) {
+      return false;
+    }
     if (params.department && params.department !== "ALL" && item.department !== params.department) {
       return false;
     }
@@ -69,6 +85,9 @@ export function filterAndSortTenders(
     if (query) {
       const haystack = [
         item.tenderRef,
+        item.pwpItemNo ?? "",
+        item.forecastQuarter ?? "",
+        item.costRangeCode ?? "",
         item.title,
         item.titleEn,
         item.department,
@@ -100,17 +119,22 @@ export function filterAndSortTenders(
       return Date.parse(b.publishDate) - Date.parse(a.publishDate);
     }
 
-    // Default: closingSoon — active tenders sorted by nearest closing date first, then closed/awarded
+    // Default: closingSoon — active current tenders first; forecasts sort chronologically by target quarter date
     const aActive = a.status === "Open" || a.status === "Closing Soon";
     const bActive = b.status === "Open" || b.status === "Closing Soon";
     if (aActive !== bActive) {
       return aActive ? -1 : 1;
     }
-    return Date.parse(a.closingDate) - Date.parse(b.closingDate);
+    const diff = Date.parse(a.closingDate) - Date.parse(b.closingDate);
+    if (diff !== 0) return diff;
+    return `${a.department}:${a.tenderRef}`.localeCompare(`${b.department}:${b.tenderRef}`);
   });
 }
 
 export function computeTenderSummary(tenders: TenderItem[]): TenderSummaryKpi {
+  let currentCount = 0;
+  let forecastCount = 0;
+  let forecastM5Count = 0;
   let openCount = 0;
   let closingSoonCount = 0;
   let bookmarkedCount = 0;
@@ -120,23 +144,36 @@ export function computeTenderSummary(tenders: TenderItem[]): TenderSummaryKpi {
   let liveSourceCount = 0;
 
   for (const t of tenders) {
-    if (t.status === "Open" || t.status === "Closing Soon") {
-      openCount += 1;
+    if (t.noticeType === "forecast") {
+      forecastCount += 1;
       if (
-        t.valueBasis === "official" &&
-        t.estimatedValueHKD !== null &&
-        t.estimatedValueHKD > 0
+        t.costRangeCode
+          ? t.costRangeCode === "M5"
+          : detectDevbContractorGroup(t.contractorGroup) === "C"
       ) {
-        totalEstimatedValueHKD += t.estimatedValueHKD;
-        disclosedValueCount += 1;
+        forecastM5Count += 1;
       }
-      if (detectDevbContractorGroup(t.contractorGroup) === "C") {
-        groupCOpenCount += 1;
+    } else {
+      currentCount += 1;
+      if (t.status === "Open" || t.status === "Closing Soon") {
+        openCount += 1;
+        if (
+          t.valueBasis === "official" &&
+          t.estimatedValueHKD !== null &&
+          t.estimatedValueHKD > 0
+        ) {
+          totalEstimatedValueHKD += t.estimatedValueHKD;
+          disclosedValueCount += 1;
+        }
+        if (detectDevbContractorGroup(t.contractorGroup) === "C") {
+          groupCOpenCount += 1;
+        }
+      }
+      if (t.status === "Closing Soon") {
+        closingSoonCount += 1;
       }
     }
-    if (t.status === "Closing Soon") {
-      closingSoonCount += 1;
-    }
+
     if (t.bookmarked) {
       bookmarkedCount += 1;
     }
@@ -147,6 +184,9 @@ export function computeTenderSummary(tenders: TenderItem[]): TenderSummaryKpi {
 
   return {
     totalTenders: tenders.length,
+    currentCount,
+    forecastCount,
+    forecastM5Count,
     openCount,
     closingSoonCount,
     bookmarkedCount,

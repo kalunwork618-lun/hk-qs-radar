@@ -7,6 +7,7 @@ import {
   SyncTarget,
   TenderItem,
 } from "@/types/radar";
+import { FORECAST_SOURCE_ADAPTERS } from "./forecast-adapters";
 import { INDEX_SOURCE_ADAPTERS } from "./index-adapters";
 import { TENDER_SOURCE_ADAPTERS } from "./tender-adapters";
 import { FetchLike, IndexSourceAdapter, TenderSourceAdapter } from "./types";
@@ -19,11 +20,13 @@ export interface RunSyncOptions {
   fetchImpl?: FetchLike;
   referenceDate?: Date;
   tenderAdapters?: TenderSourceAdapter[];
+  forecastAdapters?: TenderSourceAdapter[];
   indexAdapters?: IndexSourceAdapter[];
 }
 
 export interface RunSyncOutput {
   tenders: TenderItem[] | null;
+  forecasts: TenderItem[] | null;
   indices: CostIndexSeries[] | null;
   log: SyncRunLog;
 }
@@ -34,76 +37,104 @@ export async function runPartASync(options: RunSyncOptions = {}): Promise<RunSyn
   const startedAt = refDate.toISOString();
   const requestedMode: DataSourceMode = options.mode ?? "live";
   const targets: SyncTarget[] =
-    options.targets && options.targets.length > 0 ? options.targets : ["tenders", "indices"];
+    options.targets && options.targets.length > 0
+      ? options.targets
+      : ["tenders", "forecasts", "indices"];
 
   const tenderAdapters = options.tenderAdapters ?? TENDER_SOURCE_ADAPTERS;
+  const forecastAdapters = options.forecastAdapters ?? FORECAST_SOURCE_ADAPTERS;
   const indexAdapters = options.indexAdapters ?? INDEX_SOURCE_ADAPTERS;
 
   const adapterResults: AdapterSyncResult[] = [];
-  let syncedTenders: TenderItem[] | null = null;
-  let syncedIndices: CostIndexSeries[] | null = null;
 
-  if (targets.includes("tenders")) {
-    const outcomes = await Promise.all(
-      tenderAdapters.map(async (adapter) => {
-        const outcome = await adapter.fetchTenders({
-          mode: requestedMode,
-          timeoutMs: options.timeoutMs,
-          fetchImpl: options.fetchImpl,
-          referenceDate: refDate,
-        });
+  const [syncedTenders, syncedForecasts, syncedIndices] = await Promise.all([
+    targets.includes("tenders")
+      ? Promise.all(
+          tenderAdapters.map(async (adapter) => {
+            const outcome = await adapter.fetchTenders({
+              mode: requestedMode,
+              timeoutMs: options.timeoutMs,
+              fetchImpl: options.fetchImpl,
+              referenceDate: refDate,
+            });
 
-        adapterResults.push({
-          adapterId: adapter.id,
-          adapterName: adapter.name,
-          target: "tenders",
-          sourceCode: adapter.department,
-          mode: outcome.mode,
-          ok: outcome.ok,
-          recordCount: outcome.items.length,
-          durationMs: outcome.durationMs,
-          message: outcome.message,
-          endpoint: outcome.endpoint,
-          fetchedAt: new Date().toISOString(),
-        });
+            adapterResults.push({
+              adapterId: adapter.id,
+              adapterName: adapter.name,
+              target: "tenders",
+              sourceCode: adapter.department,
+              mode: outcome.mode,
+              ok: outcome.ok,
+              recordCount: outcome.items.length,
+              durationMs: outcome.durationMs,
+              message: outcome.message,
+              endpoint: outcome.endpoint,
+              fetchedAt: new Date().toISOString(),
+            });
 
-        return outcome.items;
-      })
-    );
+            return outcome.items;
+          })
+        ).then((chunks) => chunks.flat())
+      : Promise.resolve(null),
 
-    syncedTenders = outcomes.flat();
-  }
+    targets.includes("forecasts")
+      ? Promise.all(
+          forecastAdapters.map(async (adapter) => {
+            const outcome = await adapter.fetchTenders({
+              mode: requestedMode,
+              timeoutMs: options.timeoutMs,
+              fetchImpl: options.fetchImpl,
+              referenceDate: refDate,
+            });
 
-  if (targets.includes("indices")) {
-    const outcomes = await Promise.all(
-      indexAdapters.map(async (adapter) => {
-        const outcome = await adapter.fetchIndices({
-          mode: requestedMode,
-          timeoutMs: options.timeoutMs,
-          fetchImpl: options.fetchImpl,
-          referenceDate: refDate,
-        });
+            adapterResults.push({
+              adapterId: adapter.id,
+              adapterName: adapter.name,
+              target: "forecasts",
+              sourceCode: adapter.department,
+              mode: outcome.mode,
+              ok: outcome.ok,
+              recordCount: outcome.items.length,
+              durationMs: outcome.durationMs,
+              message: outcome.message,
+              endpoint: outcome.endpoint,
+              fetchedAt: new Date().toISOString(),
+            });
 
-        adapterResults.push({
-          adapterId: adapter.id,
-          adapterName: adapter.name,
-          target: "indices",
-          sourceCode: adapter.sourceGroup,
-          mode: outcome.mode,
-          ok: outcome.ok,
-          recordCount: outcome.items.length,
-          durationMs: outcome.durationMs,
-          message: outcome.message,
-          endpoint: outcome.endpoint,
-          fetchedAt: new Date().toISOString(),
-        });
+            return outcome.items;
+          })
+        ).then((chunks) => chunks.flat())
+      : Promise.resolve(null),
 
-        return outcome.items;
-      })
-    );
+    targets.includes("indices")
+      ? Promise.all(
+          indexAdapters.map(async (adapter) => {
+            const outcome = await adapter.fetchIndices({
+              mode: requestedMode,
+              timeoutMs: options.timeoutMs,
+              fetchImpl: options.fetchImpl,
+              referenceDate: refDate,
+            });
 
-    syncedIndices = outcomes.flat();
-  }
+            adapterResults.push({
+              adapterId: adapter.id,
+              adapterName: adapter.name,
+              target: "indices",
+              sourceCode: adapter.sourceGroup,
+              mode: outcome.mode,
+              ok: outcome.ok,
+              recordCount: outcome.items.length,
+              durationMs: outcome.durationMs,
+              message: outcome.message,
+              endpoint: outcome.endpoint,
+              fetchedAt: new Date().toISOString(),
+            });
+
+            return outcome.items;
+          })
+        ).then((chunks) => chunks.flat())
+      : Promise.resolve(null),
+  ]);
 
   const completedAt = new Date().toISOString();
   const durationMs = Math.max(1, Date.now() - startedMs);
@@ -126,6 +157,7 @@ export async function runPartASync(options: RunSyncOptions = {}): Promise<RunSyn
     durationMs,
     status,
     tendersSynced: syncedTenders?.length ?? 0,
+    forecastsSynced: syncedForecasts?.length ?? 0,
     indicesSynced: syncedIndices?.length ?? 0,
     liveSuccessCount,
     fallbackCount,
@@ -134,6 +166,7 @@ export async function runPartASync(options: RunSyncOptions = {}): Promise<RunSyn
 
   return {
     tenders: syncedTenders,
+    forecasts: syncedForecasts,
     indices: syncedIndices,
     log,
   };

@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 import {
   formatDateShort,
-  formatHKDMillions,
   getClosingCountdown,
+  getTenderValueInfo,
 } from "@/lib/format";
 import { resolveTenderCoordinates } from "@/lib/hk-geo";
 import { CATEGORY_LABELS, STATUS_LABELS, TenderItem } from "@/types/radar";
@@ -53,6 +53,7 @@ export function TenderDetailModal({
   if (!tender) return null;
 
   const countdown = getClosingCountdown(tender.closingDate);
+  const valueInfo = getTenderValueInfo(tender);
   const isPending = bookmarkPendingId === tender.id;
 
   const handleCopySummary = async () => {
@@ -60,7 +61,7 @@ export function TenderDetailModal({
       `【HKQS Pulse 公務招標摘要】`,
       `[${tender.department} · ${tender.departmentNameZh}] ${tender.tenderRef}`,
       `工程名稱：${tender.title}`,
-      `估計金額：${formatHKDMillions(tender.estimatedValueHKD)} ｜ 合約：${tender.contractType}`,
+      `工程規模：${valueInfo.display}（${valueInfo.basisShort}） ｜ 合約：${tender.contractType}`,
       `截標時間：${formatDateShort(tender.closingDate)} 12:00 HKT（${countdown.label}）`,
       `地點：${tender.location}`,
       `資格：${tender.contractorGroup}`,
@@ -141,15 +142,24 @@ export function TenderDetailModal({
             <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
               <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
                 <FileText className="h-3.5 w-3.5" />
-                估計工程金額 / 工程類別
+                工程規模參考 / 工程類別
               </div>
               <div className="mt-1.5 flex items-baseline gap-2">
-                <span className="tabular-nums text-lg font-semibold text-slate-900">
-                  {formatHKDMillions(tender.estimatedValueHKD)}
+                <span
+                  className={`tabular-nums text-lg font-semibold ${
+                    !valueInfo.isDisclosed && !valueInfo.devbGroup
+                      ? "text-slate-600"
+                      : "text-slate-900"
+                  }`}
+                >
+                  {valueInfo.display}
                 </span>
                 <span className="text-xs text-slate-600">
                   {CATEGORY_LABELS[tender.category]}
                 </span>
+              </div>
+              <div className="mt-0.5 text-[11px] text-slate-500">
+                {valueInfo.basisLabel}
               </div>
             </div>
 

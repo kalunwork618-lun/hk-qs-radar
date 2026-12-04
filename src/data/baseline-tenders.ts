@@ -1,3 +1,4 @@
+import { detectDevbContractorGroup } from "@/lib/format";
 import { resolveTenderCoordinates } from "@/lib/hk-geo";
 import { DEPARTMENT_LABELS, DepartmentCode, TenderItem, TenderStatus } from "@/types/radar";
 
@@ -33,7 +34,7 @@ interface BaselineTenderSeed {
   publishDaysOffset: number;
   closingDaysOffset: number;
   explicitStatus?: TenderStatus;
-  estimatedValueHKD: number;
+  estimatedValueHKD?: number | null;
   contractorGroup: string;
   location: string;
   contactOfficer: string;
@@ -54,7 +55,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "Design & Build",
     publishDaysOffset: -18,
     closingDaysOffset: 4,
-    estimatedValueHKD: 1280,
     contractorGroup: "Group C (Confirmed) — Buildings",
     location: "九龍啟德第 1F 區",
     contactOfficer: "高級工料測量師 陳志豪先生 (ArchSD QS Branch)",
@@ -79,7 +79,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "NEC4 TSC",
     publishDaysOffset: -12,
     closingDaysOffset: 11,
-    estimatedValueHKD: 640,
     contractorGroup: "Group C — Buildings",
     location: "香港島及離島區",
     contactOfficer: "項目工料測量師 李詠詩女士 (ArchSD Property Services)",
@@ -102,7 +101,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "NEC4 ECC",
     publishDaysOffset: -21,
     closingDaysOffset: 6,
-    estimatedValueHKD: 2450,
     contractorGroup: "Group C (Confirmed) — Site Formation / Roads & Drainage",
     location: "北部都會區古洞北",
     contactOfficer: "總工程師 黃家樂先生 (CEDD North Development Office)",
@@ -127,7 +125,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "NEC4 ECC",
     publishDaysOffset: -9,
     closingDaysOffset: 16,
-    estimatedValueHKD: 315,
     contractorGroup: "Specialist — Landslip Preventive / Remedial Works",
     location: "新界東及西貢區（共 22 幅斜坡）",
     contactOfficer: "高級土力工程師 鄧偉明先生 (GEO / CEDD)",
@@ -150,7 +147,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "NEC4 ECC",
     publishDaysOffset: -25,
     closingDaysOffset: 3,
-    estimatedValueHKD: 1960,
     contractorGroup: "Group C (Confirmed) — Civil & E&M Joint Venture",
     location: "沙田女婆山岩洞工地",
     contactOfficer: "高級工程師 張俊傑先生 (DSD Sewage Services Branch)",
@@ -174,7 +170,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "NEC4 ECC",
     publishDaysOffset: -7,
     closingDaysOffset: 19,
-    estimatedValueHKD: 890,
     contractorGroup: "Group C — Roads & Drainage",
     location: "九龍黃大仙摩士公園及觀塘區",
     contactOfficer: "工程師 鄭嘉敏女士 (DSD Drainage Projects Division)",
@@ -197,7 +192,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "GCC Lump Sum",
     publishDaysOffset: -15,
     closingDaysOffset: 9,
-    estimatedValueHKD: 3120,
     contractorGroup: "HA List — NW2 (New Works Group 2)",
     location: "新界屯門第 54 區",
     contactOfficer: "高級工料測量師 許志明先生 (Housing Department)",
@@ -220,7 +214,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "GCC Lump Sum",
     publishDaysOffset: -5,
     closingDaysOffset: 24,
-    estimatedValueHKD: 228,
     contractorGroup: "HA List — Lift & Escalator Contractors",
     location: "深水埗、長沙灣及石硤尾公共屋邨",
     contactOfficer: "屋宇裝備工程師 蔡文傑先生 (Housing Department)",
@@ -243,7 +236,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "NEC4 ECC",
     publishDaysOffset: -20,
     closingDaysOffset: 5,
-    estimatedValueHKD: 3680,
     contractorGroup: "Group C (Confirmed) — Roads & Drainage",
     location: "屯門掃管笏至大欖涌",
     contactOfficer: "總工程師 羅志強先生 (HyD Major Works Project Management Office)",
@@ -266,7 +258,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "NEC4 TSC",
     publishDaysOffset: -10,
     closingDaysOffset: 28,
-    estimatedValueHKD: 780,
     contractorGroup: "Group C — Roads & Drainage",
     location: "九龍東及九龍西各區主幹道",
     contactOfficer: "高級工程師 林佩儀女士 (HyD Urban Region)",
@@ -289,7 +280,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "NEC4 ECC",
     publishDaysOffset: -14,
     closingDaysOffset: 13,
-    estimatedValueHKD: 1140,
     contractorGroup: "Group C (Confirmed) — Waterworks",
     location: "將軍澳第 137 區及調景嶺",
     contactOfficer: "高級工程師 吳國榮先生 (WSD Consultants Management Division)",
@@ -312,7 +302,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     contractType: "GCC Remeasurement",
     publishDaysOffset: -11,
     closingDaysOffset: 17,
-    estimatedValueHKD: 185,
     contractorGroup: "DevB Approved Consultants & Systems Integrators",
     location: "香港特別行政區政府工務部門（跨部門）",
     contactOfficer: "總助理秘書長（工務） 劉子健先生 (DevB Works Branch)",
@@ -336,7 +325,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     publishDaysOffset: -45,
     closingDaysOffset: -6,
     explicitStatus: "Closed",
-    estimatedValueHKD: 265,
     contractorGroup: "Group B — Waterworks",
     location: "上水、粉嶺及打鼓嶺",
     contactOfficer: "工程師 梁耀輝先生 (WSD New Territories East Region)",
@@ -358,7 +346,6 @@ const BASELINE_SEEDS: BaselineTenderSeed[] = [
     publishDaysOffset: -62,
     closingDaysOffset: -18,
     explicitStatus: "Awarded",
-    estimatedValueHKD: 495,
     contractorGroup: "Group C — Buildings",
     location: "大嶼山東涌東第 89 區",
     contactOfficer: "高級工料測量師 潘慧敏女士 (ArchSD)",
@@ -378,6 +365,11 @@ export function buildBaselineTenders(referenceDate = new Date()): TenderItem[] {
     const publishDate = formatDateYmd(addDays(referenceDate, seed.publishDaysOffset));
     const closingDate = formatClosingHkIso(addDays(referenceDate, seed.closingDaysOffset));
     const status = deriveStatus(seed.closingDaysOffset, seed.explicitStatus);
+    const hasOfficialValue =
+      seed.estimatedValueHKD !== undefined &&
+      seed.estimatedValueHKD !== null &&
+      seed.estimatedValueHKD > 0;
+    const hasDevbBand = Boolean(detectDevbContractorGroup(seed.contractorGroup));
 
     const baseItem: TenderItem = {
       id: seed.id,
@@ -391,7 +383,12 @@ export function buildBaselineTenders(referenceDate = new Date()): TenderItem[] {
       status,
       publishDate,
       closingDate,
-      estimatedValueHKD: seed.estimatedValueHKD,
+      estimatedValueHKD: hasOfficialValue ? seed.estimatedValueHKD! : null,
+      valueBasis: hasOfficialValue
+        ? "official"
+        : hasDevbBand
+        ? "devb_group_band"
+        : "undisclosed",
       contractorGroup: seed.contractorGroup,
       location: seed.location,
       contactOfficer: seed.contactOfficer,

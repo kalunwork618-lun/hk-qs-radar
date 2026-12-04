@@ -29,8 +29,10 @@ export async function GET() {
       title: t.title,
       location: t.location,
       contractType: t.contractType,
+      contractorGroup: t.contractorGroup,
       status: t.status,
       estimatedValueHKD: t.estimatedValueHKD,
+      valueBasis: t.valueBasis,
     })),
   });
 }

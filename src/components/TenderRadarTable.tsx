@@ -13,8 +13,8 @@ import {
 } from "lucide-react";
 import {
   formatDateShort,
-  formatHKDMillions,
   getClosingCountdown,
+  getTenderValueInfo,
 } from "@/lib/format";
 import {
   CATEGORY_LABELS,
@@ -286,8 +286,8 @@ export function TenderRadarTable({
               className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 focus:border-slate-900 focus:outline-none"
             >
               <option value="closingSoon">即將截標優先</option>
-              <option value="valueDesc">估計金額（高至低）</option>
-              <option value="valueAsc">估計金額（低至高）</option>
+              <option value="valueDesc">工程規模 / 金額（高至低）</option>
+              <option value="valueAsc">工程規模 / 金額（低至高）</option>
               <option value="latest">最新發佈日期</option>
             </select>
           </div>
@@ -317,6 +317,7 @@ export function TenderRadarTable({
           <div className="divide-y divide-slate-100 md:hidden">
             {items.map((tender) => {
               const countdown = getClosingCountdown(tender.closingDate);
+              const valueInfo = getTenderValueInfo(tender);
               const isPending = bookmarkPendingId === tender.id;
               const isFocused = focusedTenderId === tender.id;
 
@@ -378,9 +379,20 @@ export function TenderRadarTable({
                   </h3>
 
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-mono font-bold text-[#0B1120] tabular-nums">
-                      {formatHKDMillions(tender.estimatedValueHKD)}
-                    </span>
+                    <div className="flex flex-wrap items-baseline gap-1.5">
+                      <span
+                        className={`font-mono font-bold tabular-nums ${
+                          !valueInfo.isDisclosed && !valueInfo.devbGroup
+                            ? "text-slate-500"
+                            : "text-[#0B1120]"
+                        }`}
+                      >
+                        {valueInfo.display}
+                      </span>
+                      <span className="text-[10px] text-slate-400">
+                        {valueInfo.basisShort}
+                      </span>
+                    </div>
                     <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
                       {tender.contractType}
                     </span>
@@ -427,7 +439,7 @@ export function TenderRadarTable({
                 <th className="py-3 px-3">標書編號 / 部門</th>
                 <th className="py-3 px-3">工程名稱與地點</th>
                 <th className="py-3 px-3">類別 / 合約</th>
-                <th className="py-3 px-3 text-right">估計金額</th>
+                <th className="py-3 px-3 text-right">工程規模 / 金額</th>
                 <th className="py-3 px-3">截標日期 / 倒數</th>
                 <th className="w-10 py-3 pl-2 pr-5"></th>
               </tr>
@@ -435,6 +447,7 @@ export function TenderRadarTable({
             <tbody className="divide-y divide-slate-100 text-sm">
               {items.map((tender) => {
                 const countdown = getClosingCountdown(tender.closingDate);
+                const valueInfo = getTenderValueInfo(tender);
                 const isPending = bookmarkPendingId === tender.id;
 
                 const isFocused = focusedTenderId === tender.id;
@@ -517,10 +530,17 @@ export function TenderRadarTable({
                     </td>
 
                     <td className="py-3.5 px-3 text-right align-top">
-                      <div className="tabular-nums font-semibold text-slate-900">
-                        {formatHKDMillions(tender.estimatedValueHKD)}
+                      <div
+                        className={`tabular-nums font-semibold ${
+                          !valueInfo.isDisclosed && !valueInfo.devbGroup
+                            ? "text-slate-500"
+                            : "text-slate-900"
+                        }`}
+                      >
+                        {valueInfo.display}
                       </div>
                       <div className="mt-0.5 text-[11px] text-slate-400">
+                        {valueInfo.basisShort} ·{" "}
                         {tender.sourceMode === "live" ? "Live 抓取" : "基準資料"}
                       </div>
                     </td>

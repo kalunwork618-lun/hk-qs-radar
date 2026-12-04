@@ -118,18 +118,40 @@ export function KpiStrip({
       </button>
 
       <div className="rounded-xl border border-emerald-200/90 border-t-4 border-t-[#10B981] bg-emerald-50/40 p-4 shadow-sm transition-shadow hover:shadow-md">
-        <div className="flex items-center justify-between text-xs font-semibold text-emerald-900">
-          <span>進行中標書估計總值</span>
-          <DollarSign className="h-4 w-4 text-[#10B981]" />
-        </div>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-bold tracking-tight text-[#0B1120]">
-            {formatHKDMillions(tenderSummary.totalEstimatedValueHKD)}
-          </span>
-        </div>
-        <p className="mt-1.5 text-xs text-emerald-800/80">
-          僅計算招標中及即將截標項目
-        </p>
+        {tenderSummary.disclosedValueCount > 0 ? (
+          <>
+            <div className="flex items-center justify-between text-xs font-semibold text-emerald-900">
+              <span>進行中已公開總值</span>
+              <DollarSign className="h-4 w-4 text-[#10B981]" />
+            </div>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="tabular-nums text-2xl font-bold tracking-tight text-[#0B1120]">
+                {formatHKDMillions(tenderSummary.totalEstimatedValueHKD)}
+              </span>
+            </div>
+            <p className="mt-1.5 text-xs text-emerald-800/80">
+              已公開預算共 {tenderSummary.disclosedValueCount} 份
+            </p>
+          </>
+        ) : (
+          <>
+            <div className="flex items-center justify-between text-xs font-semibold text-emerald-900">
+              <span>Group C 大型標書</span>
+              <DollarSign className="h-4 w-4 text-[#10B981]" />
+            </div>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="tabular-nums text-2xl font-bold tracking-tight text-[#0B1120]">
+                {tenderSummary.groupCOpenCount} 份
+              </span>
+              <span className="text-xs text-emerald-800/80">
+                / {tenderSummary.openCount} 份進行中
+              </span>
+            </div>
+            <p className="mt-1.5 text-xs text-emerald-800/80">
+              DEVB 丙組門檻 &gt; HK$400M · 實價見原文
+            </p>
+          </>
+        )}
       </div>
 
       <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-4 text-white shadow-sm transition-shadow hover:shadow-md">

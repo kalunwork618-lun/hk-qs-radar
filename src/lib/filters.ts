@@ -1,3 +1,4 @@
+import { detectDevbContractorGroup, getTenderValueInfo } from "@/lib/format";
 import {
   ContractType,
   DepartmentCode,
@@ -87,11 +88,13 @@ export function filterAndSortTenders(
   const sortBy = params.sort ?? "closingSoon";
 
   return [...filtered].sort((a, b) => {
-    if (sortBy === "valueDesc") {
-      return b.estimatedValueHKD - a.estimatedValueHKD;
-    }
-    if (sortBy === "valueAsc") {
-      return a.estimatedValueHKD - b.estimatedValueHKD;
+    if (sortBy === "valueDesc" || sortBy === "valueAsc") {
+      const av = getTenderValueInfo(a).sortValue;
+      const bv = getTenderValueInfo(b).sortValue;
+      if (av === null && bv === null) return 0;
+      if (av === null) return 1;
+      if (bv === null) return -1;
+      return sortBy === "valueDesc" ? bv - av : av - bv;
     }
     if (sortBy === "latest") {
       return Date.parse(b.publishDate) - Date.parse(a.publishDate);
@@ -112,12 +115,24 @@ export function computeTenderSummary(tenders: TenderItem[]): TenderSummaryKpi {
   let closingSoonCount = 0;
   let bookmarkedCount = 0;
   let totalEstimatedValueHKD = 0;
+  let disclosedValueCount = 0;
+  let groupCOpenCount = 0;
   let liveSourceCount = 0;
 
   for (const t of tenders) {
     if (t.status === "Open" || t.status === "Closing Soon") {
       openCount += 1;
-      totalEstimatedValueHKD += t.estimatedValueHKD;
+      if (
+        t.valueBasis === "official" &&
+        t.estimatedValueHKD !== null &&
+        t.estimatedValueHKD > 0
+      ) {
+        totalEstimatedValueHKD += t.estimatedValueHKD;
+        disclosedValueCount += 1;
+      }
+      if (detectDevbContractorGroup(t.contractorGroup) === "C") {
+        groupCOpenCount += 1;
+      }
     }
     if (t.status === "Closing Soon") {
       closingSoonCount += 1;
@@ -136,6 +151,8 @@ export function computeTenderSummary(tenders: TenderItem[]): TenderSummaryKpi {
     closingSoonCount,
     bookmarkedCount,
     totalEstimatedValueHKD,
+    disclosedValueCount,
+    groupCOpenCount,
     liveSourceCount,
   };
 }

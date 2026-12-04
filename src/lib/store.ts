@@ -10,7 +10,15 @@ import {
 } from "@/types/radar";
 import { RunSyncOptions, runPartASync } from "./scrapers/sync-engine";
 
+const STORE_SCHEMA_VERSION = 2;
+const VALID_VALUE_BASES = new Set<string>([
+  "official",
+  "devb_group_band",
+  "undisclosed",
+]);
+
 interface RadarStoreState {
+  schemaVersion: number;
   tenders: TenderItem[];
   indices: CostIndexSeries[];
   syncLogs: SyncRunLog[];
@@ -23,7 +31,7 @@ const MAX_SYNC_LOGS = 20;
 function getStoreFilePath(): string {
   return (
     process.env.HK_QS_RADAR_STORE_PATH ??
-    path.join(os.tmpdir(), "hk-qs-radar-store-v1.json")
+    path.join(os.tmpdir(), "hk-qs-radar-store-v2.json")
   );
 }
 
@@ -63,6 +71,7 @@ function createInitialState(): RadarStoreState {
   };
 
   return {
+    schemaVersion: STORE_SCHEMA_VERSION,
     tenders,
     indices,
     syncLogs: [bootstrapLog],
@@ -82,10 +91,25 @@ function tryLoadFromDisk(): RadarStoreState | null {
     if (!fs.existsSync(filePath)) return null;
     const raw = fs.readFileSync(filePath, "utf-8");
     const parsed = JSON.parse(raw) as Partial<RadarStoreState>;
-    if (!Array.isArray(parsed.tenders) || !Array.isArray(parsed.indices)) {
+    if (
+      parsed.schemaVersion !== STORE_SCHEMA_VERSION ||
+      !Array.isArray(parsed.tenders) ||
+      !Array.isArray(parsed.indices)
+    ) {
+      return null;
+    }
+    const hasValidTenders = parsed.tenders.every(
+      (item) =>
+        item !== null &&
+        typeof item === "object" &&
+        typeof (item as Partial<TenderItem>).valueBasis === "string" &&
+        VALID_VALUE_BASES.has((item as Partial<TenderItem>).valueBasis as string)
+    );
+    if (!hasValidTenders) {
       return null;
     }
     return {
+      schemaVersion: STORE_SCHEMA_VERSION,
       tenders: parsed.tenders,
       indices: parsed.indices,
       syncLogs: Array.isArray(parsed.syncLogs) ? parsed.syncLogs : [],

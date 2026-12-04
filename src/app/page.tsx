@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { getAllUpdates, getRadarStats } from "@/lib/data";
-import { formatHKDMillions } from "@/lib/format";
+import { computeTenderSummary } from "@/lib/filters";
 import { getIndices, getTenders } from "@/lib/store";
 import { formatHkDateTime } from "@/lib/utils";
 
@@ -39,10 +39,7 @@ export default async function LandingPage() {
   const openTenders = tenders.filter(
     (t) => t.status === "Open" || t.status === "Closing Soon"
   );
-  const totalOpenValue = openTenders.reduce(
-    (acc, t) => acc + t.estimatedValueHKD,
-    0
-  );
+  const tenderSummary = computeTenderSummary(tenders);
   const indices = getIndices();
   const bpi = indices.find((s) => s.id === "archsd-bpi");
 
@@ -100,10 +97,10 @@ export default async function LandingPage() {
               </div>
               <div>
                 <div className="font-mono text-xl font-bold text-[#38BDF8] tabular-nums sm:text-2xl">
-                  {formatHKDMillions(totalOpenValue)}
+                  {tenderSummary.openCount} 份
                 </div>
                 <div className="mt-0.5 text-xs text-slate-400">
-                  進行中公務招標總值
+                  進行中招標（{tenderSummary.groupCOpenCount} 份 &gt;HK$400M）
                 </div>
               </div>
               <div>

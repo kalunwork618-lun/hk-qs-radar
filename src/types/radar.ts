@@ -27,6 +27,8 @@ export type TenderStatus = "Open" | "Closing Soon" | "Closed" | "Awarded";
 
 export type DataSourceMode = "live" | "fallback";
 
+export type TenderValueBasis = "official" | "devb_group_band" | "undisclosed";
+
 export interface TenderCoordinates {
   lat: number;
   lng: number;
@@ -46,7 +48,8 @@ export interface TenderItem {
   status: TenderStatus;
   publishDate: string; // ISO date string YYYY-MM-DD
   closingDate: string; // ISO datetime string YYYY-MM-DDTHH:mm:ss+08:00
-  estimatedValueHKD: number; // HKD in millions
+  estimatedValueHKD: number | null; // Officially published value in HK$ millions, or null when undisclosed
+  valueBasis: TenderValueBasis;
   contractorGroup: string;
   location: string;
   coordinates?: TenderCoordinates;
@@ -133,6 +136,8 @@ export interface TenderSummaryKpi {
   closingSoonCount: number;
   bookmarkedCount: number;
   totalEstimatedValueHKD: number;
+  disclosedValueCount: number;
+  groupCOpenCount: number;
   liveSourceCount: number;
 }
 

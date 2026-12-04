@@ -1,4 +1,5 @@
 import { buildBaselineTenders } from "@/data/baseline-tenders";
+import { detectDevbContractorGroup } from "@/lib/format";
 import { resolveTenderCoordinates } from "@/lib/hk-geo";
 import {
   DEPARTMENT_LABELS,
@@ -149,6 +150,7 @@ function createDepartmentTenderAdapter(config: DepartmentAdapterConfig): TenderS
         const slug = `${config.department.toLowerCase()}-live-${index + 1}-${tenderRef
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")}`;
+        const detectedGroup = detectDevbContractorGroup(anchor.title);
 
         const liveItem: TenderItem = {
           id: slug,
@@ -162,8 +164,11 @@ function createDepartmentTenderAdapter(config: DepartmentAdapterConfig): TenderS
           status: "Open",
           publishDate: refDate.toISOString().slice(0, 10),
           closingDate: `${closingDefault}T12:00:00+08:00`,
-          estimatedValueHKD: 350,
-          contractorGroup: "Group C — Public Works",
+          estimatedValueHKD: null,
+          valueBasis: detectedGroup ? "devb_group_band" : "undisclosed",
+          contractorGroup: detectedGroup
+            ? `Group ${detectedGroup} — Public Works`
+            : "以官方招標公告為準",
           location: "香港特別行政區",
           contactOfficer: `${DEPARTMENT_LABELS[config.department].zh}招標組`,
           sourceUrl: anchor.href,

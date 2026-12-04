@@ -13,7 +13,8 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { formatHKDMillions } from "@/lib/format";
+import { getTenderValueInfo } from "@/lib/format";
+import { TenderStatus, TenderValueBasis } from "@/types/radar";
 
 interface SearchUpdateItem {
   id: string;
@@ -34,8 +35,10 @@ interface SearchTenderItem {
   title: string;
   location: string;
   contractType: string;
-  status: string;
-  estimatedValueHKD: number;
+  contractorGroup: string;
+  status: TenderStatus;
+  estimatedValueHKD: number | null;
+  valueBasis: TenderValueBasis;
 }
 
 interface PaletteEntry {
@@ -196,7 +199,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         title: t.title,
         subtitle: `${t.location} · ${t.contractType}`,
         badge: `${t.department} · ${t.tenderRef}`,
-        meta: formatHKDMillions(t.estimatedValueHKD),
+        meta: getTenderValueInfo(t).compactDisplay,
         href: `/tenders`,
       }));
 

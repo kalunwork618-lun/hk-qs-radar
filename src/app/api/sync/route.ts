@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   executeAndPersistSync,
+  getIndices,
   getLastSyncAt,
   getSyncLogs,
+  getTenders,
 } from "@/lib/store";
 import { DataSourceMode, SyncApiResponse, SyncTarget } from "@/types/radar";
 
@@ -22,6 +24,8 @@ export async function GET(request: NextRequest) {
       lastSyncAt: getLastSyncAt(),
       logs,
       latestRun: run,
+      tenders: getTenders(),
+      indices: getIndices(),
     };
     return NextResponse.json(payload, { status: 200 });
   }
@@ -76,6 +80,8 @@ export async function POST(request: NextRequest) {
     lastSyncAt: getLastSyncAt(),
     logs,
     latestRun: run,
+    tenders: getTenders(),
+    indices: getIndices(),
   };
 
   return NextResponse.json(payload, { status: 200 });

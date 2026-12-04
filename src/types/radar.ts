@@ -195,6 +195,8 @@ export interface SyncApiResponse {
   lastSyncAt: string;
   logs: SyncRunLog[];
   latestRun: SyncRunLog | null;
+  tenders?: TenderItem[];
+  indices?: CostIndexSeries[];
 }
 
 export interface HealthApiResponse {

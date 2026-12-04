@@ -200,6 +200,10 @@ export function TendersDashboardClient({
       const res = await fetch(`/api/tenders/${encodeURIComponent(tenderId)}/bookmark`, {
         method: "POST",
       });
+      if (res.status === 404) {
+        // Live-synced tender may live on a separate serverless instance; keep local optimistic state
+        return;
+      }
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }
@@ -239,21 +243,46 @@ export function TendersDashboardClient({
 
       const syncPayload = (await syncRes.json()) as SyncApiResponse;
 
-      const [tendersRes, indicesRes] = await Promise.all([
-        fetch("/api/tenders", { cache: "no-store" }),
-        fetch("/api/indices", { cache: "no-store" }),
-      ]);
-
-      if (tendersRes.ok) {
-        const tData = (await tendersRes.json()) as TendersApiResponse;
-        setTenders(tData.items);
+      if (syncPayload.tenders && syncPayload.tenders.length > 0) {
+        const syncedTenders = syncPayload.tenders;
+        setTenders((prev) => {
+          const bookmarkedIds = new Set(prev.filter((t) => t.bookmarked).map((t) => t.id));
+          return syncedTenders.map((item) => ({
+            ...item,
+            bookmarked: bookmarkedIds.has(item.id) || item.bookmarked,
+          }));
+        });
+      } else {
+        const tendersRes = await fetch("/api/tenders", { cache: "no-store" });
+        if (tendersRes.ok) {
+          const tData = (await tendersRes.json()) as TendersApiResponse;
+          setTenders(tData.items);
+        }
       }
 
-      if (indicesRes.ok) {
-        const iData = (await indicesRes.json()) as IndicesApiResponse;
-        setIndices(iData.series);
-        setMonths(iData.months);
-        setIndexSummary(iData.summary);
+      if (syncPayload.indices && syncPayload.indices.length > 0) {
+        const nextIndices = syncPayload.indices;
+        setIndices(nextIndices);
+        setMonths(nextIndices[0]?.points.map((p) => p.month) ?? []);
+        const bpi = nextIndices.find((s) => s.id === "archsd-bpi");
+        const rebar = nextIndices.find((s) => s.id === "csd-e052-rebar");
+        const barBender = nextIndices.find((s) => s.id === "cic-wage-barbender");
+        setIndexSummary({
+          archsdBpiLatest: bpi?.latestValue ?? 0,
+          archsdBpiYoyPct: bpi?.yoyChangePct ?? 0,
+          rebarLatest: rebar?.latestValue ?? 0,
+          rebarYoyPct: rebar?.yoyChangePct ?? 0,
+          barBenderWageLatest: barBender?.latestValue ?? 0,
+          barBenderWageYoyPct: barBender?.yoyChangePct ?? 0,
+        });
+      } else {
+        const indicesRes = await fetch("/api/indices", { cache: "no-store" });
+        if (indicesRes.ok) {
+          const iData = (await indicesRes.json()) as IndicesApiResponse;
+          setIndices(iData.series);
+          setMonths(iData.months);
+          setIndexSummary(iData.summary);
+        }
       }
 
       setSyncLogs(syncPayload.logs);

@@ -11,7 +11,7 @@ import {
 } from "@/types/radar";
 import { RunSyncOptions, runPartASync } from "./scrapers/sync-engine";
 
-const STORE_SCHEMA_VERSION = 3;
+const STORE_SCHEMA_VERSION = 4;
 const VALID_VALUE_BASES = new Set<string>([
   "official",
   "devb_cost_range",
@@ -33,7 +33,7 @@ const MAX_SYNC_LOGS = 20;
 function getStoreFilePath(): string {
   return (
     process.env.HK_QS_RADAR_STORE_PATH ??
-    path.join(os.tmpdir(), "hk-qs-radar-store-v3.json")
+    path.join(os.tmpdir(), "hk-qs-radar-store-v4.json")
   );
 }
 

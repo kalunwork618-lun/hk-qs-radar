@@ -79,7 +79,11 @@ export interface TenderItem {
   updatedAt: string;
 }
 
-export type IndexSourceGroup = "CSD_E052" | "ARCHSD_BPI" | "CIC_WAGE";
+export type IndexSourceGroup =
+  | "CSD_E052"
+  | "ARCHSD_BPI"
+  | "CSD_LABOUR_INDEX"
+  | "CIC_WAGE";
 
 export interface IndexDataPoint {
   month: string; // YYYY-MM

@@ -9,34 +9,40 @@ import { cn } from "@/lib/utils";
 import { SourceType } from "@/types/update";
 
 interface NavbarProps {
-  activeSource?: "home" | "all" | SourceType | "tenders" | "detail";
+  activeSource?: "home" | "all" | SourceType | "tenders" | "indices" | "detail";
 }
 
 const NAV_TABS: Array<{
-  key: "home" | "all" | SourceType | "tenders";
+  key: "home" | "all" | SourceType | "tenders" | "indices";
   label: string;
   mobileLabel: string;
   href: string;
 }> = [
   { key: "home", label: "主頁", mobileLabel: "主頁", href: "/" },
-  { key: "all", label: "今日情報", mobileLabel: "今日情報", href: "/radar" },
+  { key: "all", label: "今日情報", mobileLabel: "情報", href: "/radar" },
   {
     key: "government",
     label: "政府部門",
-    mobileLabel: "政府部門",
+    mobileLabel: "政府",
     href: "/radar?source=government",
   },
   {
     key: "news",
     label: "工程新聞",
-    mobileLabel: "工程新聞",
+    mobileLabel: "新聞",
     href: "/radar?source=news",
   },
   {
     key: "tenders",
     label: "招標 3D 地圖",
-    mobileLabel: "招標地圖",
+    mobileLabel: "招標",
     href: "/tenders",
+  },
+  {
+    key: "indices",
+    label: "造價與薪金指數",
+    mobileLabel: "造價指數",
+    href: "/indices",
   },
 ];
 
@@ -154,7 +160,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
         {/* Mobile Navigation Row */}
         <nav
           aria-label="行動版主導覽頁籤"
-          className="grid grid-cols-5 gap-1 border-t border-[#1E293B] bg-[#0F172A] px-2 py-1.5 md:hidden"
+          className="grid grid-cols-6 gap-1 border-t border-[#1E293B] bg-[#0F172A] px-2 py-1.5 md:hidden"
         >
           {NAV_TABS.map((tab) => {
             const isActive = activeSource === tab.key;

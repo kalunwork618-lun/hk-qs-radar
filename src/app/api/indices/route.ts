@@ -4,7 +4,12 @@ import { IndicesApiResponse, IndexSourceGroup } from "@/types/radar";
 
 export const dynamic = "force-dynamic";
 
-const VALID_GROUPS: IndexSourceGroup[] = ["CSD_E052", "ARCHSD_BPI", "CIC_WAGE"];
+const VALID_GROUPS: IndexSourceGroup[] = [
+  "CSD_E052",
+  "ARCHSD_BPI",
+  "CSD_LABOUR_INDEX",
+  "CIC_WAGE",
+];
 
 export async function GET(request: NextRequest) {
   const sourceParam = request.nextUrl.searchParams.get("source")?.toUpperCase();

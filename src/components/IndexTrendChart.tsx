@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, ExternalLink, LineChart } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ExternalLink, LineChart } from "lucide-react";
 import { CostIndexSeries, IndexSourceGroup } from "@/types/radar";
 
 interface IndexTrendChartProps {
@@ -13,13 +14,15 @@ type TabKey = "KEY" | IndexSourceGroup;
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "KEY", label: "綜合重點指標 (基期=100)" },
-  { key: "CSD_E052", label: "C&SD 表 E052 建築材料" },
+  { key: "CSD_E052", label: "C&SD 建築材料指數" },
   { key: "ARCHSD_BPI", label: "ArchSD BPI 投標指數" },
-  { key: "CIC_WAGE", label: "CIC 建築工人工資" },
+  { key: "CSD_LABOUR_INDEX", label: "公營工資成本指數" },
+  { key: "CIC_WAGE", label: "工人每日平均薪金" },
 ];
 
 const KEY_SERIES_IDS = [
   "archsd-bpi",
+  "csd-labour-bc",
   "csd-e052-rebar",
   "csd-e052-concrete",
   "cic-wage-barbender",
@@ -43,7 +46,7 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
     [visibleGroupSeries, hiddenIds]
   );
 
-  // Force normalized mode in "KEY" tab because units differ (HK$/tonne vs Index Points vs HK$/day)
+  // Force normalized mode in "KEY" tab because units differ (Index Points vs HK$/day)
   const useNormalized = activeTab === "KEY" ? true : normalized;
 
   const toggleSeries = (id: string) => {
@@ -127,19 +130,28 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
               </h2>
             </div>
             <p className="mt-0.5 text-xs text-slate-500">
-              整合政府統計處表 E052、建築署 BPI／BSTPI 及建造業議會 CIC 工資數據，支援跨指標正規化比較
+              整合政府統計處表 615-21002／615-21001／220-20001 及建築署 BWTPI／BSTPI 即時官方數據
             </p>
           </div>
 
-          {activeTab !== "KEY" && (
-            <button
-              type="button"
-              onClick={() => setNormalized((prev) => !prev)}
-              className="shrink-0 self-start rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-all hover:bg-slate-50 active:scale-[0.98]"
+          <div className="flex flex-wrap items-center gap-2">
+            {activeTab !== "KEY" && (
+              <button
+                type="button"
+                onClick={() => setNormalized((prev) => !prev)}
+                className="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-all hover:bg-slate-50 active:scale-[0.98]"
+              >
+                {useNormalized ? "切換為原始數值" : "切換為基期=100"}
+              </button>
+            )}
+            <Link
+              href="/indices"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-[#FBBF24] shadow-sm transition-all hover:bg-[#1E293B] active:scale-[0.98]"
             >
-              {useNormalized ? "切換為原始數值" : "切換為基期=100"}
-            </button>
-          )}
+              開啟詳細版＆工人日薪走勢
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         <div className="no-scrollbar overflow-x-auto pb-0.5">

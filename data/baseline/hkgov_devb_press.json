@@ -1,5 +1,53 @@
 [
   {
+    "ref_no": "HKGOVD-20261204-A52683",
+    "department": "新聞",
+    "title": "​律政司副司長在慶祝國家憲法日專題論壇—北部都會區系列講座致辭（只有中文）（附圖）",
+    "publish_date": "2026-12-04",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/04/P2026120400602.htm",
+    "content_hash": "2414826193a0baa821493b96e6b43943013baebba5d6ab75f7b8c1f428f2ea6a"
+  },
+  {
+    "ref_no": "HKGOVD-20261204-15BEF1",
+    "department": "新聞",
+    "title": "反非法勞工行動拘二十三人（附圖）",
+    "publish_date": "2026-12-04",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/04/P2026120400492.htm",
+    "content_hash": "6800453995e6b9bfbb21b9729b38c721ee999231aa5393fb0853d64c40cfa75a"
+  },
+  {
+    "ref_no": "HKGOVD-20261204-D581FD",
+    "department": "新聞",
+    "title": "行政長官出席二○二六年「國家憲法日」座談會致辭（只有中文）（附圖／短片）",
+    "publish_date": "2026-12-04",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/04/P2026120400439.htm",
+    "content_hash": "fb073e619a941c30158ba6a4746ee8913d3dbe98052e3dec9f88fae58d8948c5"
+  },
+  {
+    "ref_no": "HKGOVD-20261203-A409DB",
+    "department": "新聞",
+    "title": "政府批准中華電力有限公司與青山發電有限公司調高其二○二四至二八年發展計劃的總資本開支估算",
+    "publish_date": "2026-12-03",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300410.htm",
+    "content_hash": "620c0f6c2f05828f31356b6f8e7a706caf616685fd9151449fa2e1de9c0c1f6b"
+  },
+  {
+    "ref_no": "HKGOVD-20261203-0869EB",
+    "department": "新聞",
+    "title": "地政總署公布渣甸山用地作電動車充電站招標結果",
+    "publish_date": "2026-12-03",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300555.htm",
+    "content_hash": "59c045cb93ef98f8e6c40bc7be9771748f8f056142d3e2d823e57eccb2d4cbdb"
+  },
+  {
+    "ref_no": "HKGOVD-20261203-E98B32",
+    "department": "新聞",
+    "title": "政務司司長出席香港青年工商界專題午餐會2026致辭（只有中文）（附圖／短片）",
+    "publish_date": "2026-12-03",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300492.htm",
+    "content_hash": "403b46769794ba53f2b78a3dc896843803ddc6727c0ca282b2ea9f20e26b4c16"
+  },
+  {
     "ref_no": "HKGOVD-20261203-012329",
     "department": "新聞",
     "title": "政府宣布委任大嶼山保育基金諮詢委員會",
@@ -22,53 +70,5 @@
     "publish_date": "2026-12-02",
     "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120200454.htm",
     "content_hash": "22d25c5cb3e1c87f4caed542bb8c10f6fb3d4b88bf23c47fa2b5a20f1f78022d"
-  },
-  {
-    "ref_no": "HKGOVD-20261202-81DC21",
-    "department": "新聞",
-    "title": "立法會一題：實現跨境人員及科研物資高效流動",
-    "publish_date": "2026-12-02",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120200316.htm",
-    "content_hash": "13df1ce142de253e56ad2371e97e1862eeea8d71af7e52fc32fbec2c0910d7f0"
-  },
-  {
-    "ref_no": "HKGOVD-20261202-18F2A4",
-    "department": "新聞",
-    "title": "立法會十二題：北部都會區收地及補償進度",
-    "publish_date": "2026-12-02",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120200431.htm",
-    "content_hash": "7db910a383a3de4d65a379e58524153f094121700663a2e0350625c059c7e8f5"
-  },
-  {
-    "ref_no": "HKGOVD-20261202-8A0334",
-    "department": "新聞",
-    "title": "立法會二十題：提升數碼競爭力及人工智能管治",
-    "publish_date": "2026-12-02",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120200312.htm",
-    "content_hash": "c61f13732a179fe3e20e97e9fbe4fbd318d1c8362fe667ddca9b21ceaedf008d"
-  },
-  {
-    "ref_no": "HKGOVD-20261202-CF5215",
-    "department": "新聞",
-    "title": "立法會二十二題：爭取舉辦國家級展會",
-    "publish_date": "2026-12-02",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120200309.htm",
-    "content_hash": "9aa554b2552dda029ce3ae633e2571794bcb35c512ae2dd8c70490597773a4d0"
-  },
-  {
-    "ref_no": "HKGOVD-20261202-406373",
-    "department": "新聞",
-    "title": "立法會十七題：新資本投資者入境計劃",
-    "publish_date": "2026-12-02",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120100518.htm",
-    "content_hash": "60fdea773cf385bcaf173e81415bee5c8615e0fbb11bacc3aca316db549b7a41"
-  },
-  {
-    "ref_no": "HKGOVD-20261201-2381F1",
-    "department": "新聞",
-    "title": "發展局推動「新工程合約」在前海試行 拓展本地公私營應用（附圖）",
-    "publish_date": "2026-12-01",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/01/P2026120100346.htm",
-    "content_hash": "684b9e27366e121719d1e7db29c562e3aa051deae2ddfdfad162ecdec3ebfc47"
   }
 ]

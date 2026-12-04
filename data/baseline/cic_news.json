@@ -1,58 +1,66 @@
 [
   {
-    "ref_no": "NEWS-20261203-2C077C",
+    "ref_no": "NEWS-20261204-849F11",
+    "department": "新聞",
+    "title": "土木及建築工程項目",
+    "publish_date": "2026-12-04",
+    "original_url": "https://www.cic.hk/zh-hk/trade-tests/building-construction-trades",
+    "content_hash": "f30c1207a81202e364b29264f0c1f1b3b65e1dff14a12f4755cc00bb5588ac19"
+  },
+  {
+    "ref_no": "NEWS-20261204-2C077C",
     "department": "新聞",
     "title": "懸空式棚架安全訓練",
-    "publish_date": "2026-12-03",
+    "publish_date": "2026-12-04",
     "original_url": "https://www.cic.hk/zh-hk/trade-tests/other-assessment/tos-safety-training",
-    "content_hash": "3bf77db315c21904f2969296b78188cc9ec3cf50dc53d0625bc1b7cd8aa30f0d"
+    "content_hash": "0036eab096c4fecdd4e9140344c5b957b36b67780acf7b7a9c2e035f9458e6ba"
   },
   {
-    "ref_no": "NEWS-20261203-14F1CE",
+    "ref_no": "NEWS-20261204-14F1CE",
     "department": "新聞",
     "title": "前線人員安全表現紀錄計劃",
-    "publish_date": "2026-12-03",
+    "publish_date": "2026-12-04",
     "original_url": "https://safetyrecording.cic.hk/zh-hk/home",
-    "content_hash": "530374e08f1576f78625e30c90bdcd078a0e8868eb6ab4150f7b944e79cbbe03"
+    "content_hash": "801f14104440fdb6b95a6f47b1ed7b86763f2197782c9f44cb759ff629b94ecc"
   },
   {
-    "ref_no": "NEWS-20261203-3AB51C",
+    "ref_no": "NEWS-20261204-3AB51C",
     "department": "新聞",
     "title": "安全智慧工地系統標籤計劃",
-    "publish_date": "2026-12-03",
+    "publish_date": "2026-12-04",
     "original_url": "https://www.cic.hk/4s-labelling/zh-hk/home",
-    "content_hash": "3b2397eae43dfac4c2f8fec8151ea1c7a66c679e4530904ce82d9ea00a0c6f80"
+    "content_hash": "c01206e7e62105f3d6cb253481e8a0e53836d97d19a2e818c2d23348154d1e5e"
   },
   {
-    "ref_no": "NEWS-20261203-561F51",
+    "ref_no": "NEWS-20261204-561F51",
     "department": "新聞",
     "title": "安全訓練課程",
-    "publish_date": "2026-12-03",
+    "publish_date": "2026-12-04",
     "original_url": "https://www.hkic.edu.hk/zh-hk/programmes/safety-training",
-    "content_hash": "fa8d8bd51197ca357589afea9c13c9e081b0afb2136ceeef58ac7d2fbcc430a0"
+    "content_hash": "f01111b6b3eda3e49b44a912e8d70d1125cf0e7154e11a652d092d54862d5cb8"
   },
   {
-    "ref_no": "NEWS-20261203-FCAF03",
+    "ref_no": "NEWS-20261204-FCAF03",
     "department": "新聞",
     "title": "建築設計安全",
-    "publish_date": "2026-12-03",
+    "publish_date": "2026-12-04",
     "original_url": "https://www.cic.hk/dfs/zh-hk",
-    "content_hash": "4227e276fde078196c4f5950c7708220794e3266c87e8bd4371a79f313ef757b"
+    "content_hash": "28b4ea961c969db7eabad2a82081b89eb68bbbcbc2f1f8078b1b09a3f269516f"
   },
   {
-    "ref_no": "NEWS-20261203-3AF28F",
+    "ref_no": "NEWS-20261204-3AF28F",
     "department": "新聞",
     "title": "前線管理人員安全訓練課程認證計劃",
-    "publish_date": "2026-12-03",
+    "publish_date": "2026-12-04",
     "original_url": "https://www.cic.hk/zh-hk/safety/accreditation-scheme-for-frontline-supervisor-safety-training-course",
-    "content_hash": "e20d4b4e3c9e438a823042092eced914389668dc9a80c3834470bb54a3123c77"
+    "content_hash": "4f9c01065a9ecb53111095ba797e46e876fa8c778c03d079e33185620de97fed"
   },
   {
-    "ref_no": "NEWS-20261203-4A05D0",
+    "ref_no": "NEWS-20261204-4A05D0",
     "department": "新聞",
     "title": "建造業安全周​",
-    "publish_date": "2026-12-03",
+    "publish_date": "2026-12-04",
     "original_url": "https://www.safetyweek.hk/web/index.php?lang=hk",
-    "content_hash": "2a94500d5f6f66160de2f0e552195f8b461fee15bf781c277d1134e032c319f0"
+    "content_hash": "315d31d6f7d5bfb669f2b4423e3591a4dc513bb6c4203e7db677fb0c178cd60c"
   }
 ]

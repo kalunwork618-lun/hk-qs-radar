@@ -1,32 +1,1845 @@
 [
   {
-    "id": "bd-app-78-20261203",
+    "id": "hk-scmphk-20261204-3921e8-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "SCMP",
+    "ref_no": "SCMPHK-20261204-3921E8",
+    "title": "CLP Power vows to provide enough electricity to fuel AI development, Northern Metropolis",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理"
+    ],
+    "original_url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3376872/clp-power-vows-provide-enough-electricity-fuel-ai-development-northern-metropolis",
+    "content_hash": "6df39818adadc214f007b74c3e0bdca8653b97fb0eca194e01c125f3ea54e71b",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「CLP Power vows to provide enough electricity to fuel AI development, Northern Metropolis」。The chief of Hong Kong’s biggest power company has vowed to ensure there will be sufficient electricity to serve the city’s AI development and the Northern Metr",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "SCMPHK-20261204-3921E8 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-scmphk-20261204-1f5ae1-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "SCMP",
+    "ref_no": "SCMPHK-20261204-1F5AE1",
+    "title": "Hong Kong’s ESF weighs campus bid in Northern Metropolis as site nears roll-out",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.scmp.com/news/hong-kong/education/article/3376859/hong-kongs-largest-international-school-group-eyes-northern-metropolis-campus",
+    "content_hash": "96c30a56383065425513068ef70fb1232460a15e9f966d97a25bdb7075bbf84c",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「Hong Kong’s ESF weighs campus bid in Northern Metropolis as site nears roll-out」。A site earmarked for international schools in Hong Kong’s Northern Metropolis will be rolled out soon for interested parties to bid on, with the city’s largest",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "SCMPHK-20261204-1F5AE1 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-rthklo-20261204-aa8f38-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "RTHK",
+    "ref_no": "RTHKLO-20261204-AA8F38",
+    "title": "國家憲法日座談會 李家超：憲法與國家發展規劃具深刻傳承意義",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880326-20261204.htm",
+    "content_hash": "48f214f3d2ad8f426d97bbfdbc13a80000a7c657e81ca71a9c97d111a09da4a8",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「國家憲法日座談會 李家超：憲法與國家發展規劃具深刻傳承意義」。行政長官李家超表示，今年是國家「十五五」規劃開局之年，是香港首次制定五年規劃，以系統性的中長期藍圖對接國家戰略的開創之年。今日是第十三個國家憲法日，亦是香港連續第十年舉辦國家憲法日座談會，意義重大。 李家超出席國家憲法日座談會致辭時指出，今年座談會主題「憲法與國家發展規劃」正合時宜，並就《憲法》與發展規劃之間的關係與現",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "RTHKLO-20261204-AA8F38 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-rthklo-20261204-9cd756-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "RTHK",
+    "ref_no": "RTHKLO-20261204-9CD756",
+    "title": "陳國基稱香港大局穩定但須居安思危 提升青少年國情認識",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880348-20261204.htm",
+    "content_hash": "b0b2d804b32d1320d5eb81e4236966febc83d09f0bee5bf5743b1f8aa8474c68",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「陳國基稱香港大局穩定但須居安思危 提升青少年國情認識」。政務司司長陳國基表示，國家憲法日對香港而言，意義在於提醒要追本溯源，深刻把握國家《憲法》及香港《基本法》確立的「一國兩制」精神實質，在「一國」大局中，發揮好香港的獨特優勢。 陳國基在社交專頁說，未來要將「五年規劃」真正落到實處、做出成效，包括必須突破過去「小政府、大市場」的治理思維，以「有為政府」的創新作為，引領、推動",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "RTHKLO-20261204-9CD756 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-rthklo-20261204-7066c3-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "RTHK",
+    "ref_no": "RTHKLO-20261204-7066C3",
+    "title": "中電：將為北都園區和企業度身訂造供電",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "機電"
+    ],
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880355-20261204.htm",
+    "content_hash": "ee1ce699caf33b6cc42d07c21b22c5841af6a37fcf7c0825bdd47ad30b125253",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「中電：將為北都園區和企業度身訂造供電」。中華電力主席阮蘇少湄接受本台電視節目《廣播道會客室》訪問時表示，近年與政府緊密溝通，了解北部都會區的發展大方向，目前整個電網骨幹已經成形，將為各園區或企業度身訂造供電需要。 她說，即使香港未來有3至4個，類似沙嶺規模的超算中心，中電的供電也不成問題。 編輯：劉景輝",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "RTHKLO-20261204-7066C3 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-rthklo-20261204-096775-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "RTHK",
+    "ref_no": "RTHKLO-20261204-096775",
+    "title": "陳茂波稱於國家憲法日深入重溫憲法精神 更好認識規劃意義",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880343-20261204.htm",
+    "content_hash": "7e56a77e40c87bcfa467a3ea3a61c98817de3c8724fdeed14742b999ba5702f0",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「陳茂波稱於國家憲法日深入重溫憲法精神 更好認識規劃意義」。財政司司長陳茂波表示，《憲法》是國家的根本法，也是香港特區的「根」和「源」。重視憲法、堅持依法治國，為國家長遠發展提供穩固保障；規劃發展，把長遠目標轉化為清晰方向，讓企業、人才、投資者和社會各界知道往哪裏努力、如何共同參與。 陳茂波在社交專頁說，最近多次外訪，發現不少海外政商界已感受到長期規劃的重要性和引導作用，並對中",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "RTHKLO-20261204-096775 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-news-20261204-fcaf03-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CIC 行業動態",
+    "ref_no": "NEWS-20261204-FCAF03",
+    "title": "建築設計安全",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://www.cic.hk/dfs/zh-hk",
+    "content_hash": "28b4ea961c969db7eabad2a82081b89eb68bbbcbc2f1f8078b1b09a3f269516f",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「建築設計安全」。建築設計安全",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "NEWS-20261204-FCAF03 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-news-20261204-849f11-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CIC 行業動態",
+    "ref_no": "NEWS-20261204-849F11",
+    "title": "土木及建築工程項目",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "機電"
+    ],
+    "original_url": "https://www.cic.hk/zh-hk/trade-tests/building-construction-trades",
+    "content_hash": "f30c1207a81202e364b29264f0c1f1b3b65e1dff14a12f4755cc00bb5588ac19",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「土木及建築工程項目」。工藝測試 工藝測試 議會為建造業界提供工藝測試服務 瀏覽更多 土木及建築工程項目 土木及建築工程工藝測試（大工） 土木及建築工程中級工藝測試（中工） 測試日程表 建造業機電工程項目 建造業機電工程工藝測試（大工） 建造業機電工程中級工藝測試（中工） 測試日程表 A級電力工程工藝測試 機械操作項目 起重機操作員 負荷物移",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "NEWS-20261204-849F11 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-news-20261204-561f51-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CIC 行業動態",
+    "ref_no": "NEWS-20261204-561F51",
+    "title": "安全訓練課程",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://www.hkic.edu.hk/zh-hk/programmes/safety-training",
+    "content_hash": "f01111b6b3eda3e49b44a912e8d70d1125cf0e7154e11a652d092d54862d5cb8",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「安全訓練課程」。安全訓練課程",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "NEWS-20261204-561F51 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-news-20261204-4a05d0-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CIC 行業動態",
+    "ref_no": "NEWS-20261204-4A05D0",
+    "title": "建造業安全周​",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://www.safetyweek.hk/web/index.php?lang=hk",
+    "content_hash": "315d31d6f7d5bfb669f2b4423e3591a4dc513bb6c4203e7db677fb0c178cd60c",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「建造業安全周​」。建造業安全周​",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "NEWS-20261204-4A05D0 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-news-20261204-3af28f-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CIC 行業動態",
+    "ref_no": "NEWS-20261204-3AF28F",
+    "title": "前線管理人員安全訓練課程認證計劃",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://www.cic.hk/zh-hk/safety/accreditation-scheme-for-frontline-supervisor-safety-training-course",
+    "content_hash": "4f9c01065a9ecb53111095ba797e46e876fa8c778c03d079e33185620de97fed",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「前線管理人員安全訓練課程認證計劃」。前線管理人員安全訓練課程認證計劃",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "NEWS-20261204-3AF28F (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-news-20261204-3ab51c-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CIC 行業動態",
+    "ref_no": "NEWS-20261204-3AB51C",
+    "title": "安全智慧工地系統標籤計劃",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://www.cic.hk/4s-labelling/zh-hk/home",
+    "content_hash": "c01206e7e62105f3d6cb253481e8a0e53836d97d19a2e818c2d23348154d1e5e",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「安全智慧工地系統標籤計劃」。安全智慧工地系統標籤計劃",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "NEWS-20261204-3AB51C (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-news-20261204-2c077c-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CIC 行業動態",
+    "ref_no": "NEWS-20261204-2C077C",
+    "title": "懸空式棚架安全訓練",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "棚架",
+      "安全"
+    ],
+    "original_url": "https://www.cic.hk/zh-hk/trade-tests/other-assessment/tos-safety-training",
+    "content_hash": "0036eab096c4fecdd4e9140344c5b957b36b67780acf7b7a9c2e035f9458e6ba",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「懸空式棚架安全訓練」。其他技能評核 懸空式棚架安全訓練",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "NEWS-20261204-2C077C (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-news-20261204-14f1ce-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CIC 行業動態",
+    "ref_no": "NEWS-20261204-14F1CE",
+    "title": "前線人員安全表現紀錄計劃",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://safetyrecording.cic.hk/zh-hk/home",
+    "content_hash": "801f14104440fdb6b95a6f47b1ed7b86763f2197782c9f44cb759ff629b94ecc",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「前線人員安全表現紀錄計劃」。安全 安全 持續提升專業，加強安全文化。 瀏覽更多 生命第一 提示／訊息 前線人員安全表現紀錄計劃 安全智慧工地系統標籤計劃 安全訓練課程 建築設計安全 前線管理人員安全訓練課程認證計劃 安全活動 建造業安全周​ 資源 安全短片 指引 參考資料 海報 生命第一 提示／訊息 前線人員安全表現紀錄計劃 安全智慧工地系統標籤",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "NEWS-20261204-14F1CE (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-hkgovd-20261204-d581fd-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "政府公報",
+    "ref_no": "HKGOVD-20261204-D581FD",
+    "title": "行政長官出席二○二六年「國家憲法日」座談會致辭（只有中文）（附圖／短片）",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://www.info.gov.hk/gia/general/202612/04/P2026120400439.htm",
+    "content_hash": "fb073e619a941c30158ba6a4746ee8913d3dbe98052e3dec9f88fae58d8948c5",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「行政長官出席二○二六年「國家憲法日」座談會致辭（只有中文）（附圖／短片）」。以下是行政長官李家超今日（十二月四日）出席二○二六年「國家憲法日」座談會的致辭： 尊敬的周霽主任（中央人民政府駐香港特別行政區聯絡辦公室主任）、董經緯署長（中央人民政府駐香港特別行政區維護國家安全公署署長）、張長偉副特派員（中華人民共和國外交部駐香港特別行政區特派員公署副特派員）、張春山副司令員（中國人民解放軍駐香港部",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "HKGOVD-20261204-D581FD (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-hkgovd-20261204-a52683-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "政府公報",
+    "ref_no": "HKGOVD-20261204-A52683",
+    "title": "​律政司副司長在慶祝國家憲法日專題論壇—北部都會區系列講座致辭（只有中文）（附圖）",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.info.gov.hk/gia/general/202612/04/P2026120400602.htm",
+    "content_hash": "2414826193a0baa821493b96e6b43943013baebba5d6ab75f7b8c1f428f2ea6a",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「​律政司副司長在慶祝國家憲法日專題論壇—北部都會區系列講座致辭（只有中文）（附圖）」。以下是律政司副司長張國鈞博士今日（十二月四日）在慶祝國家憲法日專題論壇—北部都會區系列講座：發展條例草案解讀、實施安排與未來展望的致辭： 尊敬的劉春華部長（中央人民政府駐香港特別行政區聯絡辦公室法律部部長）、蘇紹聰議員（立法會議員）、湯文龍會長（香港律師會會長）、林健鋒先生（行政會議成員）、各位議員、各位嘉賓、各位朋友",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "HKGOVD-20261204-A52683 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-hkgovd-20261204-15bef1-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "政府公報",
+    "ref_no": "HKGOVD-20261204-15BEF1",
+    "title": "反非法勞工行動拘二十三人（附圖）",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "Preliminaries"
+    ],
+    "original_url": "https://www.info.gov.hk/gia/general/202612/04/P2026120400492.htm",
+    "content_hash": "6800453995e6b9bfbb21b9729b38c721ee999231aa5393fb0853d64c40cfa75a",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「反非法勞工行動拘二十三人（附圖）」。入境事務處（入境處）於十一月二十七日至昨日（十二月三日）在全港多區展開反非法勞工行動，包括「滙力行動」、「促進行動」、「曙光行動」、「機靈行動」以及「光影行動」。行動中，調查人員搜查了多個目標地點，包括餐廳、裝修單位及建築地盤等，共拘捕十九名懷疑非法勞工及四名涉嫌聘用非法勞工的僱主。被捕的懷疑非法勞工為十五男四女，年齡",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "HKGOVD-20261204-15BEF1 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261204-b9bb6a-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港政府資訊中心",
+    "ref_no": "GOOGLE-20261204-B9BB6A",
+    "title": "​律政司副司長在慶祝國家憲法日專題論壇—北部都會區系列講座致辭（只有中文）（附圖）",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5rVUdXUlJnT283UlpUeUZ4ZEtVTlAtWUQ3YTdEM1g4RElxOXFjd2hpV1NKNXhjcUQ5cURRekNZYkxsMExwVkxnMkxSUjNta2pRY3VxeDVnUUJxSTNkeXVCQXB4VjdITFVzSjA0UFU4dl8wUQ?oc=5",
+    "content_hash": "4e98e2d7e4e28bf836c11f858d2da4a4f25766f36e6cff3ff65f317f18304817",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「​律政司副司長在慶祝國家憲法日專題論壇—北部都會區系列講座致辭（只有中文）（附圖）」。​律政司副司長在慶祝國家憲法日專題論壇—北部都會區系列講座致辭（只有中文）（附圖） 香港政府資訊中心",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261204-B9BB6A (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261204-8ae71b-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "大公文匯網",
+    "ref_no": "GOOGLE-20261204-8AE71B",
+    "title": "第二屆國際基建項目領導峰會舉行開創發展新格局- 資訊",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1fMm92dnNHQ3I2SDF4cUhaamtIbldBSk1wajEzbzhjcFR3OVZFTUEtVXFFb2M5MkdDVkZ0OUU2cGdSYm1QSFZuaGtsd2VBQzdlOW96dXQ1c2RfLUdBcVdyR2JPamRaV2E4S2FiX0FUcHU?oc=5",
+    "content_hash": "1326d7236684e006bce7aa2df4e4f7499b5d9a4d68cf0562321845f3aa50d675",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「第二屆國際基建項目領導峰會舉行開創發展新格局- 資訊」。第二屆國際基建項目領導峰會舉行開創發展新格局- 資訊 大公文匯網",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261204-8AE71B (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261204-4ea4c9-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港文匯報",
+    "ref_no": "GOOGLE-20261204-4EA4C9",
+    "title": "李家超出席總商會論壇 多位優秀企業家發言",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3QlpiR1kzMldpTmxxNTBscC05SDhMUDNTX3JfZ1hxc0psNVB3cWZ3bW9yVkd6U1ctX2pYeDRxRUlKUlBLLUFKdWxUTFF0UUpObEhOTnpEMW5NUWtqWFBqbjVlMFJXUHkzdExTZFA1ZWFLdnBDd09n?oc=5",
+    "content_hash": "808f7d277686681b69ddb81ea361f160bf9054df7d67b93e9ec3c865287539ab",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「李家超出席總商會論壇 多位優秀企業家發言」。李家超出席總商會論壇 多位優秀企業家發言 香港文匯報",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261204-4EA4C9 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261204-34c7ca-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港文匯報",
+    "ref_no": "GOOGLE-20261204-34C7CA",
+    "title": "專訪︱洪水橋產業園主席林健鋒：唯一擔心「地不夠分」",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5HMkNlSUJJUHNhWGZnNmlGX2VValFqNDNwNWF0NjRxWXJaa0g1NWRoUXdvTTdDcC0zLS01Mk83TExKTFdYb0F2aklTQ2tnXzVMeVZtcnlOUk5haHZtS3BYZi1pdTlEN2pKYkxobnk3SU1KRmlYd0dz?oc=5",
+    "content_hash": "b443f023a6da16959c339ddba453354987389b8c2f8652c5930ebed8c2270e9e",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「專訪︱洪水橋產業園主席林健鋒：唯一擔心「地不夠分」」。專訪︱洪水橋產業園主席林健鋒：唯一擔心「地不夠分」 香港文匯報",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261204-34C7CA (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261204-32f6da-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "富途牛牛",
+    "ref_no": "GOOGLE-20261204-32F6DA",
+    "title": "京東與中國華潤置地聯合體贏得香港北部都會區HK$10.3億合約",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRURfN2JaU0ljZnoxcHdNbDZKVkViWjNmYVBkVXUtc0FQaEs1WTJLLXlOck1OYkJINnp2MGJBbHc1NUlPN1hGNVROWVRtTTRPcDZ4dzRfLS1GVmNFa250ZGxpZE5iTjc1dEVDaHNEVWlSdnVPM1M4VTNVdFpIbkFBRG9CdWszOXRDZ0RKZFN2SWlnWHRGLVA3UHc5OWxKQVJQ?oc=5",
+    "content_hash": "2080f0a2c7956662fc715eec50f8237f40ce9884ec046b3b9b5f80c19412b7bf",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「京東與中國華潤置地聯合體贏得香港北部都會區HK$10.3億合約」。京東與中國華潤置地聯合體贏得香港北部都會區HK$10.3億合約 富途牛牛",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261204-32F6DA (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261204-2eec75-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港文匯報",
+    "ref_no": "GOOGLE-20261204-2EEC75",
+    "title": "屋宇裝備監工來了！建造業新增三工種 推行「一試多證」安排",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8yc0ZJTHVjdXdYT3VWM1o1SWI0V2MxYjgwQUx5ZEJHYWR4OWJ3RnlEZmQzZGN3WWdGV0VtOHExN3BBZWRCUWs0dXQxa1duSkx6ejlaTWYxVXpwSXQ4alhzLV9YbUhnbU9FclFJby05Z3dKUzZfUUZN?oc=5",
+    "content_hash": "af84506602a36d8c3a9dd7eca268be8fd76980eeb368ef8ed177f4193ffec15c",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「屋宇裝備監工來了！建造業新增三工種 推行「一試多證」安排」。屋宇裝備監工來了！建造業新增三工種 推行「一試多證」安排 香港文匯報",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261204-2EEC75 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261204-2e0484-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "HKTDC Research",
+    "ref_no": "GOOGLE-20261204-2E0484",
+    "title": "超聲醫美產品分類界定指引生效| 香港貿易發展局經貿研究",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9RS1pEWDFZeVlyX2FUOEExX0xnN25fbGNGLWliS2Q4eTczTk1CSVlVdnFWWlRDM29saUF6Wl9rb2NPclJzUHEwNmUxSEdWQWt5YzNRbGE1dERQV0kyaTBTaGpB?oc=5",
+    "content_hash": "33ca82de1bc3f53e917d30768a241dad2db4042360065dd5fc05643865f89055",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「超聲醫美產品分類界定指引生效| 香港貿易發展局經貿研究」。超聲醫美產品分類界定指引生效| 香港貿易發展局經貿研究 HKTDC Research",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261204-2E0484 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261204-1fd068-20261204",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "hkcna.hk",
+    "ref_no": "GOOGLE-20261204-1FD068",
+    "title": "外國駐港領團參觀皇崗口岸：讚高效便利促進灣區經貿",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1tQjZvME9ld3lubVAxdjRIcGJlS3VwRDRXRTlDU1RUQ3NLaTlkOHZYaWNMY1BrbmZYTzVLV2VOVl8xdTA2cE5fdjZ5eFFuMnU3bTFIc1RvYUx6aURZdDBKaVpqOHd1NnRlQVZXb0s1QQ?oc=5",
+    "content_hash": "5d012f3a7e2346567b5dc26cec57c6f92336cd8abb7acb0d6ef169ea7b19def3",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「外國駐港領團參觀皇崗口岸：讚高效便利促進灣區經貿」。外國駐港領團參觀皇崗口岸：讚高效便利促進灣區經貿 hkcna.hk",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261204-1FD068 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-7-20261204",
     "source_type": "government",
     "department": "BD",
-    "doc_type": "PNAP",
-    "ref_no": "PNAP APP-78",
-    "title": "更新 APP-78 佔用新建築物－《建築物條例》第 21 條（入伙紙 OP 申請及驗收程序修訂）",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 7",
+    "title": "PNRC 7",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc07_c.pdf",
+    "content_hash": "485a309050be22aebe09df4fcf50528f597c869acb7a40d91b4fda3f72bc5c9c",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 7」。[第 1 頁]\n屋宇署 註冊承建商作業備考 7\n《香港機場(障礙管制) 條例》( 第 301 章)\n《 香 港 機 場( 障 礙 管 制) 條 例 》 限 定 ， 任 何 “ 建 築 物 ” 均 不\n得 超 過 訂 明 的 高 度。在 本 條 例 內，“ 建 築 物 ”一 詞 包 括 任 何 桅\n或 桿 ， 或 任 何",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 7 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-6-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 6",
+    "title": "PNRC 6",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc06_c.pdf",
+    "content_hash": "9d4c582999e008e6348f5b5fc7131f97c6b70df1b26a776a22f105bfa9e26938",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 6」。[第 1 頁]\n屋宇署 註冊承建商作業備考 6\n拆 卸 工 程\n保 障 公 眾 安 全 的 措 施\n不 斷 監 督\n根 據 《 建 築 物 條 例 》第 9 ( 6 ) 條 及 《 建 築 物（ 管\n理 ） 規 例 》 第 4 1 條 的 規 定 ， 獲 委任 進 行 拆 卸 工 程 的 註 冊 專\n門 承 建 商 ，",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 6 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-5-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 5",
+    "title": "PNRC 5",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "混凝土"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc05_c.pdf",
+    "content_hash": "2564fdaf84c4a3f5a2e83ce1716753c61522e68084cea3a66d27e7d507c4f91f",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 5 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-4-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 4",
+    "title": "PNRC 4",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc04.pdf",
+    "content_hash": "859597b2d5f1ba37bde40df38c2ce29e1d7d55c2720d6fe110cdb56b4466d6f2",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 4」。[第 1 頁]\nBuildings Department Practice Note for Registered Contractors 4\nHoardings, Covered Walkways and Gantries1\nPart IX of Building (Planning) Regulations\nHoa",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 4 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-38-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 38",
+    "title": "PNRC 38",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc38.pdf",
+    "content_hash": "b05b8b795eed73e041e22bb282ae485b284a99c2d9fed0934f1a14ce0d52cea6",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 38」。[第 1 頁]\nBuildings Department Practice Note for Registered Contractors 38\nRegistration of General Building Contractors and Specialist Contractors\nThis practice n",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 38 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-37-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 37",
+    "title": "PNRC 37",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc37_c.pdf",
+    "content_hash": "d78e668f6a82b6815989202662b8633fdcc83c6534709df83f1f5885ffc01d95",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 37 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-36-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 36",
+    "title": "PNRC 36",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "機電"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc36_c.pdf",
+    "content_hash": "245f804002670f21d7cf83657c02c264242e1d18f4bd2b3a9bdafae147b56ff8",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 36 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-34-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 34",
+    "title": "PNRC 34",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "地基"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc34_c.pdf",
+    "content_hash": "be34502e9c989323a9593187924deca9fd68949c44691c448187e0c126f11049",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 34 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-33-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 33",
+    "title": "PNRC 33",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc33_c.pdf",
+    "content_hash": "2b1569bd9ed1429bf12b0d160344383899920732ab804d8d351fa8f64a7bd8c1",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 33」。[第 1 頁]\n屋 宇 署 註 冊 承 建 商 作 業 備 考 33\n混 凝 土 鋼 筋 測 試\n《 建 築 物 條 例 》第 17(1)6條 賦 予 建 築 事 務 監 督 權 力，\n在 審 批 結 構 圖 則 或 同 意 展 開 建 築 工 程 時 ， 就 測 試 鋼 筋 訂 定 規\n定。此 類 測 試 的 目 的",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 33 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-32-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 32",
+    "title": "PNRC 32",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc32_c.pdf",
+    "content_hash": "acb99e49abcdd2558f2ff9fe2f0634bff574fb4e8956055234a2c6cd7c216296",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 32」。[第 1 頁]\n屋 宇 署 註 冊 承 建 商 作 業 備 考 32\n展 示 地 盤 資 料\n為 了 協 助 市 民 讓 註 冊 承 建 商 得 知 任 何 有 關 建 築 地 盤 有 欠\n妥 善 或 不 安 全 的 地 方 ， 現 請 你 提 供 有 關 資 料 ， 以 方 便 聯 絡 。 有\n關 資 料 宜 在 地",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 32 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-31-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 31",
+    "title": "PNRC 31",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc31_c.pdf",
+    "content_hash": "560078a8ed64f03b769e11560aa411e96ee769be3c5369de39eda0a16a95b7b9",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 31」。[第 1 頁]\n屋 宇 署 註 冊 承 建 商 作 業 備 考 31\n監 察 地 盤 的 安 全 及 質 素\n目 的 及 職 責\n屋 宇 署 的 地 盤 監 察 組 旨 在 透 過 一 項 有 系 統 的 巡 視 計 劃 ， 促 進\n建 築 及 拆 卸 地 盤 內 所 進 行 的 建 築 工 程 的 安 全 及 質 素",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 31 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-30-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 30",
+    "title": "PNRC 30",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc30_c.pdf",
+    "content_hash": "ee15734c87482d4fb45b35cbb7159b76f3b2ef251bccea0fdd295afe66436efa",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 30 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-3-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 3",
+    "title": "PNRC 3",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc03_c.pdf",
+    "content_hash": "020460bfb960f56a938c9f4fc6a1988b5d0ad58c7181be39a05e21fd43eea616",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 3 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-29-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 29",
+    "title": "PNRC 29",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "安全",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc29_c.pdf",
+    "content_hash": "5c6f83981521097a32338a4fad418ab27af10854f4a0f29fc915f94039970df8",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 29」。[第 1 頁]\n屋宇署 註冊承建商作業備考 29\n升降機槽平台\n升降機槽平台指建於興建中樓宇或建築物的升降機槽內的臨時架牆平\n台，作為遮雨蓋，建造升降機槽牆壁的板模平台，保護升降機井的中槽平台，\n碎料接收平台，或防撞層。\n2. 有關這些平台的建造，乃受《建築地盤（安全）規例》的條文規管。\n此外，根據《職業安全及健康條例",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 29 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-27-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 27",
+    "title": "PNRC 27",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc27_c.pdf",
+    "content_hash": "17885f4994f8dadb477b9fea8ff0af0d2a68470f739b8ecb2a7b1ceb85b1ffb9",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 27」。[第 1 頁]\n屋 宇 署 註 冊 承 建 商 作 業 備 考 27\n懸 臂 式 鋼 筋 混 凝 土 構 築 物 的\n設 計 及 建 造\n懸 臂 式 鋼 筋 混 凝 土 構 築 物 （ 特 別 是 那 些 完 全 屬 平 板 式\n結 構 者 ） 的 結 構 穩 定 性 ， 有 賴 適 當 的 設 計 、 建 造 及 保",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 27 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-26-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 26",
+    "title": "PNRC 26",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "棚架"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc26_c.pdf",
+    "content_hash": "c121e436e54d8dce62394918435c0dae8e44932f96ee2d9ee9a03e8240e76ea6",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 26 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-25-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 25",
+    "title": "PNRC 25",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc25_c.pdf",
+    "content_hash": "30ee4b2c0c2f6acc8e76a2a7fdbc835bac40f350d007b06942ad47d515828add",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 25」。[第 1 頁]\n屋 宇 署 註 冊 承 建 商 作 業 備 考 25\n呈 交 建 築 工 程 竣 工 證 明 書 及\n建 築 物 料 和 產 品 明 細 表\n呈 交 建 築 工 程 竣 工 證 明 書\n建 築 工 程 竣 工後 ， 應 按 照 《 建 築 物 （ 管 理 ）規 例 》\n第 25 條 呈 交 無 建 成",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 25 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-24-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 24",
+    "title": "PNRC 24",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc24_c.pdf",
+    "content_hash": "b164a48e468e10fd819cf0db9c61a477cbd85f9ec91c91eb8a0e88b1e78d88a7",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 24 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-23-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 23",
+    "title": "PNRC 23",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc23_c.pdf",
+    "content_hash": "441c743ac4a9ad4a6a0a106ed2c935fd70acffd4f666f471b6aac6015f156b1b",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 23 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-22-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 22",
+    "title": "PNRC 22",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc22_c.pdf",
+    "content_hash": "ddd8fc816ddcd7c0f17b39559e1ce11f2ddd2f7e8bc3f0f34b4f86ef22759549",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 22 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-21-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 21",
+    "title": "PNRC 21",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc21_c.pdf",
+    "content_hash": "1385ada54aece62fc1546516e3af22f049fc6ba36f18b4fad937f58741d76099",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 21 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-2-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 2",
+    "title": "PNRC 2",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc02.pdf",
+    "content_hash": "307a905cc60f893b9beee87c5294a8aab08a80277732fdf145458c3686fcbe69",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 2」。[第 1 頁]\nBuildings Department Practice Note for Registered Contractors 2\nBuildings Ordinance (Cap. 123)\nSpecified Forms\nWhere a section of the Buildings Ordinanc",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 2 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-19-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 19",
+    "title": "PNRC 19",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc19_c.pdf",
+    "content_hash": "4c191794f92306b979cd1d4c3495411aa9d08df1981ba1815483d2ec73b85f3a",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 19」。[第 1 頁]\n屋宇署 註冊承建商作業備考 19\n更改地址\n《建築物（管理）規例》第 45 條規定，所有註冊承建商\n須於更改營業地址後 14日內，以指定表格通知建築事務監督。\n2. 指明作此用途的表格編號為 BA24(比照《註冊承建商作業\n備考》 2)。屋宇署已經建立電子提交文件系統， 相關指明表格可於屋\n宇署網址（w",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 19 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-17-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 17",
+    "title": "PNRC 17",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc17_c.pdf",
+    "content_hash": "658316ef7fe09aa930996cd51caacd0004fb8c13145f67d117c70b2139ce3cae",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 17」。[第 1 頁]\n屋宇署 註冊承建商作業備考\n17\n管制建築 地盤對環境造成的 滋擾\n建 築 地 盤 若 管 理 不 當 ， 會 對 環 境 造 成 滋 擾 ， 並 且 引 致\n環 境 污 染 。 這 不 僅 影 響 在 地 盤 工 作 的 人 ， 毗 鄰 樓 宇 的 佔 用 人 及 市\n民 大 眾 亦 會 受 到 影",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 17 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-15-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 15",
+    "title": "PNRC 15",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc15_c.pdf",
+    "content_hash": "41e299132e95e9546dace1d83585d329252b963306e98b4cee3455308e6dc7f0",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 15」。[第 1 頁]\n屋 宇 署 註 冊 承 建 商 作 業 備 考 15\n石 棉\n接 觸 石 棉 會 危 害 健 康。一 般 來 說，所 有 參 與 樓 宇 設 計 、\n建 造 及 維 修保 養 的 人 士 ， 必須 避 免 使 用 含 石 棉 物 料 ， 以 及 確 保只\n會 由 註 冊 石 棉 人 士 拆 除現 存 樓",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 15 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-14-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 14",
+    "title": "PNRC 14",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc14_c.pdf",
+    "content_hash": "e4fcb3666d55f4c950ca0436ba54ae46eb91f6b7390f5fb68560c85195744ee9",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 14」。[第 1 頁]\n屋 宇 署 註 冊 承 建 商 作 業 備 考 14\n《 鐵 路 條 例 》、 《 地 下 鐵 路 （ 收 回 土 地 及 有 關 規 定 ） 條 例 》 及\n《 建 築 物 條 例 》 附 表 5 附 表 所 列 地 區 第 3 號 地 區 的 鐵 路 防 護 措 施\n由 於 地 下 鐵 路 公 司",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 14 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-13-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 13",
+    "title": "PNRC 13",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc13_c.pdf",
+    "content_hash": "3de7634e5f97366555a3c855a0934258e5eddb69f2fa5fef065919f25724f286",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 13」。[第 1 頁]\ntp U@~ 13\nVg\nHNqd@Vg AwXN\nO@q CL ATOi@ AObHN\nU AoVgj AiPqdV\ngC C\n2. {iHhUcu{vnbVgHN\nd AXUC G\n(a) @WuiPqd@_ AB\nX 1982 ~^ 3892 1 Ww A\nqh\\A F\n(b) tVXdX 198",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 13 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-12-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 12",
+    "title": "PNRC 12",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc12_c.pdf",
+    "content_hash": "9f8625428e0dbe04894775b2f04cdd1b90bd9146e707ca4d6059b0b424c05bad",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：PNRC 12 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-11-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 11",
+    "title": "PNRC 11",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc11_c.pdf",
+    "content_hash": "41a085c7a96449d1bcb0632d31227d7e5725bceb4fce168398310d85bfa2b33d",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 11」。[第 1 頁]\n屋 宇 署 註 冊 承 建 商 作 業 備 考 11\n排 水 工 程 的 測 試\n《 建 築 物 （ 衞 生 設 備 標 準 、 水 管 裝 置 、\n排 水 工 程 及 廁 所 ） 規 例 》 第 7 3條\n《 建 築 物 （ 衞 生 設 備 標 準 、 水 管 裝 置 、 排 水 工 程 及\n廁 所",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 11 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-pnrc-1-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 1",
+    "title": "PNRC 1",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc01_c.pdf",
+    "content_hash": "4e58e27f9d51b3de5a5de63ce014f88b9c6cad2dd937711afe5dcbca0e69af46",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「PNRC 1」。[第 1 頁]\n屋宇署 註冊承建商作業備考 1\n有效的作業備考\n建築事務監督不時發出作業備考，向註冊承建商公布如何\n應用和執行《建築物條例》及其附屬規例的規定，以及關乎註冊承建\n商的其他有關施行《建築物條例》的行政和建議事宜。\n有效的作業備考\n2. 為了可即時提供最新資訊，以及基於環保理由，所有註冊\n承建商作業備考（作",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "PNRC 1 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-bd-notice-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "提交標準化格式的電子測試報告",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "機電"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/circular/2026/CL_SETRSTRF2026e.pdf",
+    "content_hash": "ce5bf1cb80ae0560c7918be1c4e8b4185b27569d3ec16d2207bfdfaf87c5053c",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「提交標準化格式的電子測試報告」。[第 1 頁]\nYOUR REF 來函檔號 :\nOUR REF本署檔號 : CSE/NT/G/45\nFAX 圖文傳真 : 2523 9380\nTEL 電話 : 3842 3507\nWEBSITE 網址 : www.bd.gov.hk\n20 October 2026\nTo : All Authorized Persons",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "BD Notice (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "bd-app-78-20261204",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "APP-78",
+    "title": "更新 APP-78 佔用新建築物－《建築物條例》第21條",
+    "publish_date": "2026-12-04",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP078.pdf",
+    "content_hash": "a2e5c91f8b91200121707f8f909653aa6b5893f7d9f2250d544c8c66e05c0f5b",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「更新 APP-78 佔用新建築物－《建築物條例》第21條」。[第 1 頁]\nPractice Note for Authorized Persons,\nBuildings Department Registered Structural Engineers and APP-78\nRegistered Geotechnical Engineers\nOccupation of Ne",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "APP-78 (2026-12-04)"
+      ]
+    }
+  },
+  {
+    "id": "news-rthk-mtr-maintenance-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "RTHK",
+    "ref_no": "RTHK-20261203-01",
+    "title": "港鐵引入設備提升鐵路保養維修效率 協助更換逾 4 萬軌枕",
     "publish_date": "2026-12-03",
-    "effective_date": "2027-01-01",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "機電",
+      "安全",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880180-20261203.htm",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "香港電台報道，港鐵引入新型自動化鐵路保養維修設備，加速更換全線逾 4 萬條軌枕，在有限的凌晨非行車黃金兩小時窗口內顯著提高施工產出及減低人手搬運風險。",
+      "tender_impact": "參與鐵路、道路或夜間維修定期合約（Term Maintenance Contract）投標時，機械化設備折舊／租賃與高效率夜間產出正成為技術標（Technical Score）及價標競爭力核心，單靠純人手報價已難具優勢。",
+      "contract_vo_impact": "夜間限時封鎖窗口（Track Possession）若因鐵路營運調度縮短，承建商須保留每日工時及機械閒置紀錄（Standing Time Records），以便按合約條款申索效率損失或延長工期。",
+      "preliminaries_risk": "特種工程機械的前期資本開支及保養維修費較高，建議 QS 在標書現金流測算中審視動員預付款（Mobilization Payment）安排與設備備用方案。",
+      "citations": [
+        "香港電台 RTHK 即時本地新聞（2026-12-03）"
+      ]
+    },
+    "content_hash": "eac38fa8227d119536761cf31a975e319fc91ffab7ee33f5cf8502c01e7a6bdb"
+  },
+  {
+    "id": "hk-yahooh-20261203-c17763-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "Yahoo 香港",
+    "ref_no": "YAHOOH-20261203-C17763",
+    "title": "港鐵引新工程車及換軌枕機 換短軌省三成人手",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://hk.news.yahoo.com/%E6%B8%AF%E9%90%B5%E5%BC%95%E6%96%B0%E5%B7%A5%E7%A8%8B%E8%BB%8A%E5%8F%8A%E6%8F%9B%E8%BB%8C%E6%9E%95%E6%A9%9F-%E6%8F%9B%E7%9F%AD%E8%BB%8C%E7%9C%81%E4%B8%89%E6%88%90%E4%BA%BA%E6%89%8B-200000123.html",
+    "content_hash": "befb11e74b9b4bdf118336e857c09dcb752a899532012e3c6901787d3fe7a0ab",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「港鐵引新工程車及換軌枕機 換短軌省三成人手」。港鐵每晚收車後利用俗稱「黃金兩小時」的維修時段，平均進行約200項保養維修及資產更新等工作。為提升維修效率，港鐵引入全新流動軌道維修工程車及4部更換軌枕機，其中工程車可節省約三成人手，並已率先於東鐵綫投入服務；每部更換軌枕機每晚則可更換逾30條軌枕，效率為傳統人手施工的3倍。",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "YAHOOH-20261203-C17763 (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-scmphk-20261203-be0a25-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "SCMP",
+    "ref_no": "SCMPHK-20261203-BE0A25",
+    "title": "West Kowloon venue to remove all artificial turf after green powder stains concertgoers",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.scmp.com/news/hong-kong/health-environment/article/3376703/west-kowloon-arts-hub-chiefs-demand-probe-after-concertgoers-complain-about-green-powder",
+    "content_hash": "9bcfbd4d4269de892322a516f20160ab52a20fa907b05106f9f6f9306f18432e",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「West Kowloon venue to remove all artificial turf after green powder stains concertgoers」。The operator of an outdoor concert venue at Hong Kong’s West Kowloon arts hub will remove all artificial turf after fans at a show by Canadian band Simple Plan",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "SCMPHK-20261203-BE0A25 (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-scmphk-20261203-8525c1-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "SCMP",
+    "ref_no": "SCMPHK-20261203-8525C1",
+    "title": "Hong Kong raises CLP Power’s capital spending to HK$54 billion",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3376764/hong-kong-raises-clp-powers-capital-spending-hk54-billion",
+    "content_hash": "7c33e7a2bc7d023be719304fb5bd8e1411795f92e7e8157f5cd2a510ef3534bf",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「Hong Kong raises CLP Power’s capital spending to HK$54 billion」。Hong Kong’s biggest electricity utility, CLP Power, has been granted an additional HK$1.3 billion (US$165 million) for its capital expenditure plan between 2024",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "SCMPHK-20261203-8525C1 (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-scmphk-20261203-03aeed-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "SCMP",
+    "ref_no": "SCMPHK-20261203-03AEED",
+    "title": "After APEC China 2026, OHKF’s Hong Kong forum explores how to advance the energy transition and build low-carbon AI infrastructure",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理"
+    ],
+    "original_url": "https://www.scmp.com/presented/news/hong-kong/topics/asia-pacific-energy-transition/article/3376652/after-apec-china-2026-ohkfs-hong-kong-forum-explores-how-advance-energy-transition-and-build-low",
+    "content_hash": "3e7b2065517b2376d54c79a21b0d04e4c141f91f65a1caf542c29851d61ed6e3",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「After APEC China 2026, OHKF’s Hong Kong forum explores how to advance the energy transition and build low-carbon AI infrastructure」。[The content of this article has been produced by our advertising partner.] Asia-Pacific economies face two connected challenges: cutting emissions while keepin",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "SCMPHK-20261203-03AEED (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-hkgovd-20261203-e98b32-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "政府公報",
+    "ref_no": "HKGOVD-20261203-E98B32",
+    "title": "政務司司長出席香港青年工商界專題午餐會2026致辭（只有中文）（附圖／短片）",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300492.htm",
+    "content_hash": "403b46769794ba53f2b78a3dc896843803ddc6727c0ca282b2ea9f20e26b4c16",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「政務司司長出席香港青年工商界專題午餐會2026致辭（只有中文）（附圖／短片）」。​以下是政務司司長陳國基今日（十二月三日）出席香港青年工商界專題午餐會2026的致辭： 曾智明會長（香港中華總商會會長）、楊燕芝副會長（香港中華總商會副會長）、黃進達主席（香港中華總商會青年委員會主席）、各位青年工商界領袖、各位嘉賓、各位朋友： 大家好！我很高興出席香港青年工商界專題午餐會。很少有機會見到這麼多年青人在",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "HKGOVD-20261203-E98B32 (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-hkgovd-20261203-a409db-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "政府公報",
+    "ref_no": "HKGOVD-20261203-A409DB",
+    "title": "政府批准中華電力有限公司與青山發電有限公司調高其二○二四至二八年發展計劃的總資本開支估算",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "機電"
+    ],
+    "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300410.htm",
+    "content_hash": "620c0f6c2f05828f31356b6f8e7a706caf616685fd9151449fa2e1de9c0c1f6b",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「政府批准中華電力有限公司與青山發電有限公司調高其二○二四至二八年發展計劃的總資本開支估算」。政府今日（十二月三日）公布，行政長官會同行政會議已批准中華電力有限公司與青山發電有限公司（中電）調高其二○二四至二八年發展計劃的總資本開支估算上限，由現時529.32億元修訂為542.47億元，增加13.15億元。 為配合北部都會區的提速發展、新數據中心和其他政府項目的電力需求，以及就長遠輸入零碳能源而進行的籌備工程，",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "HKGOVD-20261203-A409DB (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-hkgovd-20261203-0869eb-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "政府公報",
+    "ref_no": "HKGOVD-20261203-0869EB",
+    "title": "地政總署公布渣甸山用地作電動車充電站招標結果",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "Preliminaries",
+      "合約管理"
+    ],
+    "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300555.htm",
+    "content_hash": "59c045cb93ef98f8e6c40bc7be9771748f8f056142d3e2d823e57eccb2d4cbdb",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「地政總署公布渣甸山用地作電動車充電站招標結果」。地政總署今日（十二月三日）公布，一幅位於香港渣甸山大坑道137號的內地段第9105號用地，以七百零二萬元批予BYD (H.K.) Co., Limited（母公司：比亞迪股份有限公司），批租期為十二年。該幅土地的地盤面積約為901.3平方米，指定作電動車充電站用途。 內地段第9105號的招標收到一份標書。",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "HKGOVD-20261203-0869EB (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261203-ab2808-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港文匯報",
+    "ref_no": "GOOGLE-20261203-AB2808",
+    "title": "穗黃埔區冀深化與港合作",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE15dFFuQlo3d3A5SWlXR3dFa0VPUWJsYjMxZVUxbHBFbWhpdTVyekVEX2RiTVYyUVpWSVpobERjLTVITDQ3VG5qblljYjRna19RclhuZ1FnWkdobHd3ck1QcWRZeFYzdndYTGFXOGJSbS1kZ181U2dn?oc=5",
+    "content_hash": "4812ca4c0c2ca3092bc7bf66f0f51451db4587451e1c8356dc425b6e3a47bd3d",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「穗黃埔區冀深化與港合作」。穗黃埔區冀深化與港合作 香港文匯報",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261203-AB2808 (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261203-8616ee-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "国务院港澳事务办公室",
+    "ref_no": "GOOGLE-20261203-8616EE",
+    "title": "河套港園區將進行首批跨境數據實際傳輸優惠稅制修訂條例草案明刊憲力吸高增值產業及高潛力企業落戶",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9LeHpjTmh3NXR1X1NGS0dEOXJZUDRoZGcwTXNQTmk5bmU4U0Z5czF6dFRnTTVBOXVxbGFoNkxVUk50VE8zd01FZ3RTVGZxVWJWWDZKWEwydHFPZDJTbER6NzZyUWQxaDRNNVZETWdiRkNWU1JFUTdwaXZ3?oc=5",
+    "content_hash": "5c604401ce2966f7d1c71e145e61603914a3c8819b8303fcc726a719180cc784",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「河套港園區將進行首批跨境數據實際傳輸優惠稅制修訂條例草案明刊憲力吸高增值產業及高潛力企業落戶」。河套港園區將進行首批跨境數據實際傳輸優惠稅制修訂條例草案明刊憲力吸高增值產業及高潛力企業落戶 国务院港澳事务办公室",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261203-8616EE (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261203-30e053-20261203",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "TVB",
+    "ref_no": "GOOGLE-20261203-30E053",
+    "title": "李家超︰擬訂優惠政策 吸引具潛力產業落戶北都",
+    "publish_date": "2026-12-03",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxOOVcyeEFWa1pqN3RSRGRtUGJTNUF4VEtJdDFUUWpvQkJaTERxZDNiLXhtcmVzQkF4X2xLRW1qZDVjWlRGU0JYdm5hWkJfcUdmR0JMTy1tR1NiS29tUXZaWHotQkVLajNycHM2bmhSUmNjMEEwY3psa2NQZXhpWHd3aVhSMHJpOXZOVWdwemtLS2J1ZmYzOTR3d2N3NXdUWUlleTlVUEZ3Mk42UG9ST3l1QTBIcmtmbmdOMFhJb1VqNHp5Nk1hcEFkZkk1R2tlYUd3em4xQzZKN3BKTEJ2RFB3RUhySTJKZmNrZkdRaGZqR3ZIODZaYXNGSmcwN1VKd0RFQUE0UnBJYV9EcDRnUExveUxZR2NLb2oyM1JmTjNrWUNWcURKMFNfR2pFT1BKN0pzS05YaDFOcw?oc=5",
+    "content_hash": "bba92393b52377859a43478d666a0709a43edb6dc6ad9f5c5fb7f9a871070b97",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「李家超︰擬訂優惠政策 吸引具潛力產業落戶北都」。李家超︰擬訂優惠政策 吸引具潛力產業落戶北都 TVB",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261203-30E053 (2026-12-03)"
+      ]
+    }
+  },
+  {
+    "id": "bd-cl-mwcs-20261203",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "通告函件",
+    "ref_no": "BD CL MWCS/2026",
+    "title": "更新小型工程監管制度下的指明表格（附最新指明表格範本）",
+    "publish_date": "2026-12-03",
+    "effective_date": "2027-01-15",
     "change_type": "revised",
     "trades": [
       "合約管理",
       "安全",
       "Preliminaries"
     ],
-    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP078.pdf",
-    "needs_manual_review": false,
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/circular/2026/CL_USFMWCSBHUO2026c.pdf",
+    "needs_manual_review": true,
     "qs_analysis": {
-      "plain_summary": "屋宇署更新作業備考 PNAP APP-78，釐清根據《建築物條例》第 21 條申請佔用許可證（Occupation Permit, OP）的文件清單、竣工檢驗程序及臨時佔用許可安排，協助項目團隊縮減竣工驗收的補交文件往返。",
-      "tender_impact": "投標階段編製大判 Preliminaries 內之「Testing & Commissioning / Statutory Submission」及竣工文件（As-built Drawings / O&M Manuals）預算時，需配合最新 OP 驗收時序預留充足 AP/RSE 協調與現場抽驗支援人工。",
-      "contract_vo_impact": "對進行中建築合約（HKIS SFBC / GCC），此屬行政程序指引更新而非強制設計改動，一般不直接構成 VO；惟若因新增提交文件要求而牽涉合約期內額外檢測項目，QS 應盡早與建築師核對責任歸屬，避免影響 Practical Completion 及扣減 LD（算定損害賠償）。",
-      "preliminaries_risk": "OP 審批進度直接決定發展商收樓及大判釋放第一期保固金（Retention Money）；若消防、機電或屋宇署聯合驗收出現延誤，將衍生大判地盤寫字樓、保安及保險（CAR / Third Party）延長開支。",
+      "plain_summary": "【需人工檢視】屋宇署更新小型工程監管制度（MWCS）下的多份指明申報表格。由於原文件附帶多頁表格格式及欄位修訂細節，系統已標記為需由 QS 及獲授權簽署人（AS）直接點擊官方 PDF 核對最新表格編號及過渡期安排。",
+      "tender_impact": "涉及第 I、II、III 級小型工程（如外牆維修、冷氣支架、改動排水渠及小型招牌工程）的定期維修合約（Term Contract）投標時，須確認行政申報成本及電子呈交系統配合度。",
+      "contract_vo_impact": "屬法定呈交表格版本更新，一般不構成合約 VO；但使用舊版表格提交可能遭屋宇署退回，拖慢竣工證書簽發及尾數結算（Final Account）進度。",
+      "preliminaries_risk": "建議大判及小型工程分判商即時更新內部行政範本，避免在過渡期完結後誤用舊表引致入則受阻或罰款。",
       "citations": [
-        "屋宇署 PNAP APP-78（2026 年更新版）",
-        "《建築物條例》（第 123 章）第 21 條"
+        "屋宇署通告函件 CL_USFMWCSBHUO2026c.pdf（請查閱官方 PDF 原文表格）"
       ]
     },
-    "content_hash": "4162d3607bcd9d7ea40c777b202054b401b64eb42f45117a6d7233f2da4af941"
+    "content_hash": "b40262caecc2bc21f8876db1481e5568f6444ff602d9b615910595654d884062"
   },
   {
     "id": "bd-cl-fspm-20261203",
@@ -58,32 +1871,356 @@
     "content_hash": "eb3676fdd03e8d92e925581666f9403e1dde02d31a80a397656ad4625a04d973"
   },
   {
-    "id": "bd-cl-mwcs-20261203",
+    "id": "bd-app-78-20261203",
     "source_type": "government",
     "department": "BD",
-    "doc_type": "通告函件",
-    "ref_no": "BD CL MWCS/2026",
-    "title": "更新小型工程監管制度下的指明表格（附最新指明表格範本）",
+    "doc_type": "PNAP",
+    "ref_no": "PNAP APP-78",
+    "title": "更新 APP-78 佔用新建築物－《建築物條例》第 21 條（入伙紙 OP 申請及驗收程序修訂）",
     "publish_date": "2026-12-03",
-    "effective_date": "2027-01-15",
+    "effective_date": "2027-01-01",
     "change_type": "revised",
     "trades": [
       "合約管理",
       "安全",
       "Preliminaries"
     ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/circular/2026/CL_USFMWCSBHUO2026c.pdf",
-    "needs_manual_review": true,
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP078.pdf",
+    "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "【需人工檢視】屋宇署更新小型工程監管制度（MWCS）下的多份指明申報表格。由於原文件附帶多頁表格格式及欄位修訂細節，系統已標記為需由 QS 及獲授權簽署人（AS）直接點擊官方 PDF 核對最新表格編號及過渡期安排。",
-      "tender_impact": "涉及第 I、II、III 級小型工程（如外牆維修、冷氣支架、改動排水渠及小型招牌工程）的定期維修合約（Term Contract）投標時，須確認行政申報成本及電子呈交系統配合度。",
-      "contract_vo_impact": "屬法定呈交表格版本更新，一般不構成合約 VO；但使用舊版表格提交可能遭屋宇署退回，拖慢竣工證書簽發及尾數結算（Final Account）進度。",
-      "preliminaries_risk": "建議大判及小型工程分判商即時更新內部行政範本，避免在過渡期完結後誤用舊表引致入則受阻或罰款。",
+      "plain_summary": "屋宇署更新作業備考 PNAP APP-78，釐清根據《建築物條例》第 21 條申請佔用許可證（Occupation Permit, OP）的文件清單、竣工檢驗程序及臨時佔用許可安排，協助項目團隊縮減竣工驗收的補交文件往返。",
+      "tender_impact": "投標階段編製大判 Preliminaries 內之「Testing & Commissioning / Statutory Submission」及竣工文件（As-built Drawings / O&M Manuals）預算時，需配合最新 OP 驗收時序預留充足 AP/RSE 協調與現場抽驗支援人工。",
+      "contract_vo_impact": "對進行中建築合約（HKIS SFBC / GCC），此屬行政程序指引更新而非強制設計改動，一般不直接構成 VO；惟若因新增提交文件要求而牽涉合約期內額外檢測項目，QS 應盡早與建築師核對責任歸屬，避免影響 Practical Completion 及扣減 LD（算定損害賠償）。",
+      "preliminaries_risk": "OP 審批進度直接決定發展商收樓及大判釋放第一期保固金（Retention Money）；若消防、機電或屋宇署聯合驗收出現延誤，將衍生大判地盤寫字樓、保安及保險（CAR / Third Party）延長開支。",
       "citations": [
-        "屋宇署通告函件 CL_USFMWCSBHUO2026c.pdf（請查閱官方 PDF 原文表格）"
+        "屋宇署 PNAP APP-78（2026 年更新版）",
+        "《建築物條例》（第 123 章）第 21 條"
       ]
     },
-    "content_hash": "b40262caecc2bc21f8876db1481e5568f6444ff602d9b615910595654d884062"
+    "content_hash": "4162d3607bcd9d7ea40c777b202054b401b64eb42f45117a6d7233f2da4af941"
+  },
+  {
+    "id": "news-nm-land-resumption-20261202",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "觀點網",
+    "ref_no": "GNEWS-20261202-01",
+    "title": "北部都會區累計收回逾 520 公頃私人土地 發放特惠補償超 413 億港元",
+    "publish_date": "2026-12-02",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "地基",
+      "混凝土",
+      "合約管理"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1WOWlLcFBlMlQ3TGU1aGhybnozSklQcmZLZ3pEYjFxZ251aTF6dTdmZFNqTnJyZzhfYlB5ZEd5bHhUTWt3Y21wcUMwWC1LXzBhTGp5RFdZRFNHeDJDZ3VZZUYwang?oc=5",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "據港媒綜合報道，北部都會區多個新發展區至今累計已收回逾 520 公頃私人土地並發放逾 413 億港元補償，標誌着大規模地盤平整、主幹道、渠務及公營房屋上蓋工程將陸續進入密集招標與動工期。",
+      "tender_impact": "北都大規模土地平整與基建招標將持續推高新界北區的土方機械、打樁分判、預拌混凝土及熟手建築工人需求；投標部在報價未來 2–3 年北都工務合約時應審慎評估區域人力與泥頭傾倒通脹風險。",
+      "contract_vo_impact": "大型基建合約多採用 NEC4 ECC Option C 或設價格調整條款（Contract Price Fluctuations），收地移交分期（Sectional Access）若出現局部延遲，QS 須及時發出 Early Warning 並跟進 Access Date 相關之 Compensation Event。",
+      "preliminaries_risk": "北都地盤面積廣闊且多鄰近鄉郊及生態敏感區，臨時工地道路、排水沉澱池、環境監測（EM&A）及工人接駁車開支在 Preliminaries 佔比顯著高於市區地盤。",
+      "citations": [
+        "港媒綜合報道（2026-12-02）：北部都會區收地及補償進度"
+      ]
+    },
+    "content_hash": "2a01163060f821e8d063695aec266b65121ebb851579eaa7d10f16c51094933e"
+  },
+  {
+    "id": "hk-google-20261202-6e3a98-20261202",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "HKTDC Research",
+    "ref_no": "GOOGLE-20261202-6E3A98",
+    "title": "以標準提升輕工業優化升級| 香港貿易發展局經貿研究",
+    "publish_date": "2026-12-02",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE91MTNNd2dITWREQnZYbWF2My1TTlNwSkQ4TFNBd0FNZnFZQUJuVjFSTTR5NlpYQWRyQlRHbzY0NDNYek1TODI3WXJfZmM2clV4dW1melpZdkc5dG55UnNQY0Z3?oc=5",
+    "content_hash": "0afb07c3d35b5c7611e267b7a6e4f3dcb0a2febea362cc2fa21cbe5838de599f",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「以標準提升輕工業優化升級| 香港貿易發展局經貿研究」。以標準提升輕工業優化升級| 香港貿易發展局經貿研究 HKTDC Research",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261202-6E3A98 (2026-12-02)"
+      ]
+    }
+  },
+  {
+    "id": "news-devb-nec-qianhai-20261201",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港政府資訊中心",
+    "ref_no": "GNEWS-20261201-01",
+    "title": "發展局推動「新工程合約」（NEC）在前海試行 拓展本地公私營及大灣區應用",
+    "publish_date": "2026-12-01",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5FV0lscGlZVklqSl94bzYwLWJhdl9DS3RRd1A5TVRRZm5uRGx5VUNXbWdvdWdhVlcwaXlMX2h6WmFTTF9Kb19TSmg3NjNRLTZTV3RJWlhtN2JuVjJmN29lOFRWbkFVb1NsY09Sb25ZemdLZw?oc=5",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "發展局宣布推動香港廣泛採用的「新工程合約」（NEC）模式在深圳前海項目試行，同時持續鼓勵香港私人發展商及公營機構採用 NEC 協作合約管理，深化粵港兩地造價與合約標準對接。",
+      "tender_impact": "隨着 NEC4 進一步滲透至私人發展及大灣區跨境項目，承建商及顧問行在投標時對 Defined Cost 核算、Fee Percentage 定價及風險登記冊（Risk Register）量化能力的要求持續提升。",
+      "contract_vo_impact": "NEC 合約講求「實時處理變更」，嚴格執行 Compensation Event（CE）8 星期時限（Time Bar）與前瞻性報價（Prospective Assessment），與傳統 GCC／SFBC 竣工後算總賬的 VO 模式截然不同。",
+      "preliminaries_risk": "項目團隊必須配置具實戰經驗的 NEC Project Manager / Commercial Manager 及數碼協作平台（如 Cemar / DWSS），否則容易因漏發通知或成本紀錄不全而蒙受商業損失。",
+      "citations": [
+        "香港政府新聞公報（2026-12-01）：發展局推動新工程合約在前海試行"
+      ]
+    },
+    "content_hash": "cd87853eb4ef4772bc1ca754aebd7f59b9c869c5734d19c8fdfa28f709cecb06"
+  },
+  {
+    "id": "hk-google-20261201-7b3e4f-20261201",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "大公文匯網",
+    "ref_no": "GOOGLE-20261201-7B3E4F",
+    "title": "房委會：創新科技融入設計建造及驗收 組裝合成法2.0建公營屋 提速17%",
+    "publish_date": "2026-12-01",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "混凝土"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1USDBiX1hna2dBTFF5ZExqUWNaVEI1S1ZZYkttcXVpWWhOT21qSUlQRWlHYmJTOTNNX0RqeXZRdHpWdFlMZEE0NHZXeVFwRVBRVk0yMkR0a3p0bVVIUzE1d1RQT09uU3V6TVJYbkI1ZW9JTWdB?oc=5",
+    "content_hash": "ec8c1c48f1176b715bf55866627b00c93e65d30e1f09599f6c97186f92d114ed",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「房委會：創新科技融入設計建造及驗收 組裝合成法2.0建公營屋 提速17%」。房委會：創新科技融入設計建造及驗收 組裝合成法2.0建公營屋 提速17% 大公文匯網",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261201-7B3E4F (2026-12-01)"
+      ]
+    }
+  },
+  {
+    "id": "news-scmp-tuenmun-fire-20261130",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "SCMP",
+    "ref_no": "SCMP-20261130-01",
+    "title": "Hong Kong to prosecute contractors over fire at Tuen Mun industrial building（政府檢控屯門工廈火警涉事承建商）",
+    "publish_date": "2026-11-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "棚架",
+      "安全",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.scmp.com/news/hong-kong/society/article/3376340/hong-kong-prosecute-contractors-over-fire-tuen-mun-industrial-building",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "《南華早報》報道，特區政府決定就屯門工業大廈火警事故向涉事承建商提出檢控，顯示當局對工廈及維修地盤棚架防火與熱工序（Hot Work）監管的執法力度全面升級。",
+      "tender_impact": "工地安全及防火合規紀錄直接影響承建商於工務工程標書評審中的安全表現評分（Past Performance Score），以及工程全險（CAR Insurance）續保保費率；投標時須充分計入防火裝備與安全督導開支。",
+      "contract_vo_impact": "因承建商或其分判商違反安全法例引發火警、停工檢控或損毀現有樓宇結構，所有修復費用、第三方索償及工期延誤均須由承建商承擔，絕無 VO 或 EOT 索償理據。",
+      "preliminaries_risk": "高風險分判（如外牆棚架、燒焊、防水明火工序）必須嚴格執行熱工序許可證（Hot Work Permit）制度、配備阻燃防火毯及確保分判商購買足額勞保與第三者責任保險，避免大判承擔連帶賠償風險。",
+      "citations": [
+        "South China Morning Post (2026-11-30): Hong Kong to prosecute contractors over fire at Tuen Mun industrial building"
+      ]
+    },
+    "content_hash": "eb7578b32dfd71b6dfe31326c0604c75a1d9016a1c224858df3a002bdfed4215"
+  },
+  {
+    "id": "hk-google-20261130-ef36d9-20261130",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港文匯報",
+    "ref_no": "GOOGLE-20261130-EF36D9",
+    "title": "屯門地盤火疑有人吸煙 勞工處擬檢控承建商",
+    "publish_date": "2026-11-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4wem5PMmZBNFBvdUdFUVE2SVNZWFRBamFYem1WdlFhbGFnRFRVVlRhT25MWklXX1Mtem81OGpjb3JxWUI3ZUVXaVpYbkFBN3JRMzF5aDB0M2hsSms0ZFJCb0h2UUFGSjUyeG14d0tRSzhpZlZKdFUw?oc=5",
+    "content_hash": "2b1183ae91b62b2584fb81e92b5baaefe8cf479135605b6f037003cf4fd93e3d",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「屯門地盤火疑有人吸煙 勞工處擬檢控承建商」。屯門地盤火疑有人吸煙 勞工處擬檢控承建商 香港文匯報",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261130-EF36D9 (2026-11-30)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261130-d75452-20261130",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "dotdotnews",
+    "ref_no": "GOOGLE-20261130-D75452",
+    "title": "駐港國際商會及貿易專員代表考察北都促進環球投資合作- 港聞",
+    "publish_date": "2026-11-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE14TzVRWHM5ZXR6Ukl5VTM1MDYtSHl1Ny01SkVQRUg5ZEVIU3EycVJjakJPUHMybnN6WU05dFM1al96SEpFTWliZi1TdW1TSUxVVG4wNUxwbjBBTlJVX1g3WDZJVmlQZFR6T3pldEtWY3JyeXhnYUU4VDFn?oc=5",
+    "content_hash": "2d33da73d3c7c4ef63e1b5011f43f6653974cdfccf85cfe84b7f250c029b508c",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「駐港國際商會及貿易專員代表考察北都促進環球投資合作- 港聞」。駐港國際商會及貿易專員代表考察北都促進環球投資合作- 港聞 dotdotnews",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261130-D75452 (2026-11-30)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261130-d46538-20261130",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "星島頭條",
+    "ref_no": "GOOGLE-20261130-D46538",
+    "title": "智能建造與職專教育並進 香港建造學院深化人才培訓",
+    "publish_date": "2026-11-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMi8wJBVV95cUxQNlJmb1k0OGJtR3FCUWV3elgtQXM2ZUVwRkZoOGRTR3R2TFd2NjY2cEkyamoyendJRV9vY05GWXNUcG5ULVJ3MlhaaFVkUFpHTmNjR1NDTXNFSUdZZHhjeGJnZDhjZ1RvVnhFMXNBQ1ljc2tua1lSMXpqdEo2eGF4SkdQTkJVYXVGcjJhQ0kwRjVfeFNFaVZRLUxKY0R6eXJfYzRRVm5KbDBBWVJfSjlybVRaOTlla0puYW9yNlZlOVk4dS1BT01yZmNxQnU2YXlZTGlXYkNVTHNGWDZpMnIyYllPbGwtQ1ZXNnZBOGxjRmlnQ0hGcUh2MUJlc004RE1NbEU4RU5XNVZLRTgwMVQwenk0NFZ1V25ROGZDOWVHVlhBV1RDdTNWWk4tSURINTJUNHpwR3lSN3VscnlTbEhhN3VRWVEyOUh0dzQyR1RDc000c0REMFlsMVBZYVh5ZWtYOGhCUUF0QVFnUGlDNkJsWTlUYw?oc=5",
+    "content_hash": "81ba4db04f3df296382654d157fd79e2e49597e029114bc1743663766e8e51ab",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「智能建造與職專教育並進 香港建造學院深化人才培訓」。智能建造與職專教育並進 香港建造學院深化人才培訓 星島頭條",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261130-D46538 (2026-11-30)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261130-6652e3-20261130",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "www.hkcna.hk",
+    "ref_no": "GOOGLE-20261130-6652E3",
+    "title": "首屆“香港鐵路新發展”技術論壇成功舉辦",
+    "publish_date": "2026-11-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE56NzhtZm82TC1DekkzZTFUZnRiNG91V3dJSGlaczZaTzk0UkFSX1ZJM1dTS1BsZTlfUkN2MUZYYjZZLXRjSEVWeFdkUWxVdXhBeS1RQ0lseEVreTRSeTRyQ19zVE1HcU5yLUxCbkJaSQ?oc=5",
+    "content_hash": "20b458c7db6c42c203055561ad506a54600c1489fa134a1175b6f34d3c279447",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「首屆“香港鐵路新發展”技術論壇成功舉辦」。首屆“香港鐵路新發展”技術論壇成功舉辦 www.hkcna.hk",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261130-6652E3 (2026-11-30)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261130-51279c-20261130",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "www.hkcna.hk",
+    "ref_no": "GOOGLE-20261130-51279C",
+    "title": "李家超：香港要全力落實“一五”規劃 以北都為發展新引擎",
+    "publish_date": "2026-11-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNb1NEb1JPTE5VcHYyVDZFTElKVFNxUndwWGMyOU1Mam1fTjgzNzVFQnV0SW1wR3JyYU0zVWpZYmd2WEJmNEx6bWZhdkhFRXozUzMtb1ZYaWR4VHI4X21hNHZraC0tRGQtbjFxNW5fVQ?oc=5",
+    "content_hash": "e646e430f3d58c7113df8f76588f41aea54870d483543d3b5a8d225b13fc264c",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「李家超：香港要全力落實“一五”規劃 以北都為發展新引擎」。李家超：香港要全力落實“一五”規劃 以北都為發展新引擎 www.hkcna.hk",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261130-51279C (2026-11-30)"
+      ]
+    }
+  },
+  {
+    "id": "hk-google-20261128-2ee7cb-20261128",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港電台新聞網",
+    "ref_no": "GOOGLE-20261128-2EE7CB",
+    "title": "勞顧會僱員代表選舉結束 周思傑等人當選",
+    "publish_date": "2026-11-28",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE52bVN5ZUwydW9zMU5NZk9IQV9OWXZpMDNpTU1ucG94QmJkTEREeE5lcGI0R2VUVDEyY0dEZk53MEdvMVlLTktFVU9lOFNYbXFfYnMxNmM0TnhQaFVGcUp2MFpaNHBuT21Bcl9Oclg2cw?oc=5",
+    "content_hash": "dae0b09e5616d88d0666b5f2b0602d77236ad49cdbf11ad149bd3c9cbe539eb4",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] 新聞 發布「勞顧會僱員代表選舉結束 周思傑等人當選」。勞顧會僱員代表選舉結束 周思傑等人當選 香港電台新聞網",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "GOOGLE-20261128-2EE7CB (2026-11-28)"
+      ]
+    }
+  },
+  {
+    "id": "bd-bd-notice-20261127",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "業主不遵從清拆令被判罰款五萬元",
+    "publish_date": "2026-11-27",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "地基"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/whats-new/press-releases/2026/1127-property-owner-fined-50000-for-not-complying-with-removal-order.html",
+    "content_hash": "2cb3ac338d2a162d0412142bc4d92dad316a97ae88efc87c5db382a6753aad05",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「業主不遵從清拆令被判罰款五萬元」。[第 1 頁]\nYOUR REF 來函檔號：\nBD GR/1-125/1(IV)\nOUR REF 本署檔號：\nBD TS/6-15/6(III)\nFAX 圖文傳真： 3162 0006\nTEL 電話： 3842 3552\nw ww.bd.gov.hk\n致： 所有 認可人士\n註冊結構工程師\n註冊岩土工程師\n註冊檢驗人員",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "BD Notice (2026-11-27)"
+      ]
+    }
   },
   {
     "id": "devb-tcw-06-2026-20261123",
@@ -142,6 +2279,221 @@
     "content_hash": "56450f28c13ad1f3747c4cbfc4eeff7a2f0b4e76f956d8294d2c6673ec125eef"
   },
   {
+    "id": "bd-bd-notice-20261120",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "屋宇署消防安全改善工程合約 （香港島、油尖旺、黃大仙及離島區） 消防處消防安全改善工程合約 ［九龍（油尖旺及黃大仙除外）及新界（離島區除外）］",
+    "publish_date": "2026-11-20",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "機電",
+      "安全",
+      "合約管理"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/whats-new/tender-notices/notices-of-invitation/F1BD2027_20261120c.pdf",
+    "content_hash": "c4c4fa748ef72ee0642f980c8d0892f17f32baca687cae6ae02c52614dcf7cca",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「屋宇署消防安全改善工程合約 （香港島、油尖旺、黃大仙及離島區） 消防處消防安全改善工程合約 ［九龍（油尖旺及黃大仙除外）及新界（離島區除外）］」。[第 1 頁]\n憲報招標公告\n屋宇署\n招標編號 項目 採購單位 截標日期和時間\nF1/BD/2027 屋宇署消防安全改善工程 屋宇署 11.12.2026（香港\n合約 時間正午 12 時）\n（香港島、油尖旺、黃大\n仙及離島區）\nFSD/IWC/2027(1) 消防處消防安全改善工程\n合約\n［九龍（油尖旺及黃大仙\n除外）",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "BD Notice (2026-11-20)"
+      ]
+    }
+  },
+  {
+    "id": "bd-bd-notice-20261119",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "屋宇署九月批出十六份建築圖則",
+    "publish_date": "2026-11-19",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/whats-new/press-releases/2026/1119-16-building-plans-approved-in-september.html",
+    "content_hash": "f9a49b56769eb23cb31d4171d4f38bb5a092ffd2bdf5db325152d062441be605",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「屋宇署九月批出十六份建築圖則」。2026年11月19日 新聞公報 屋宇署九月批出十六份建築圖則 更新資料月報 （暫只提供英文版本）",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "BD Notice (2026-11-19)"
+      ]
+    }
+  },
+  {
+    "id": "bd-app-78-20261118",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "APP-78",
+    "title": "業主不遵從清拆令被判罰款逾十二萬元",
+    "publish_date": "2026-11-18",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/whats-new/press-releases/2026/1118-property-owner-fined-over-120000-for-not-complying-with-removal-order.html",
+    "content_hash": "aa94ead82e7373511acf6903a2a35c004f97e889a8c8e52820f18ea9384e2566",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「業主不遵從清拆令被判罰款逾十二萬元」。[第 1 頁]\nPractice Note for Authorized Persons,\nBuildings Department Registered Structural Engineers and APP-78\nRegistered Geotechnical Engineers\nOccupation of Ne",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "APP-78 (2026-11-18)"
+      ]
+    }
+  },
+  {
+    "id": "bd-bd-notice-20261106",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "兩名註冊小型工程承建商及其獲授權簽署人被紀律處分",
+    "publish_date": "2026-11-06",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/whats-new/press-releases/2026/1106-two-registered-minor-works-contractors-and-their-authorized-signatories-disciplined.html",
+    "content_hash": "35b0c7af33e44222b1b7b36e8a748720c7267a263ea6bb3d486d8bb1914391d8",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「兩名註冊小型工程承建商及其獲授權簽署人被紀律處分」。2026年11月6日 新聞公報 兩名註冊小型工程承建商及其獲授權簽署人被紀律處分",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "BD Notice (2026-11-06)"
+      ]
+    }
+  },
+  {
+    "id": "bd-bd-notice-20261029",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "進行樓宇大維修須採取的消防安全預防措施",
+    "publish_date": "2026-10-29",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "機電",
+      "安全"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/circular/2026/CL_FSPM2026c.pdf",
+    "content_hash": "7aaa4ac95c1ebc6d518865edd45c75fca2f70849abe2c091d4c35503f743f3ea",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「進行樓宇大維修須採取的消防安全預防措施」。[第 1 頁]\nYOUR REF 來函檔號：\nOUR REF 本署檔號： BD MBI/1-50/1\nFAX 圖文傳真： 3162 0950\nTEL 電話： 3842 5193\nWEBSITE 網站： www.bd.gov.hk\n致 ： 所 有 認 可 人 士\n註 冊 結 構 工 程 師\n註 冊 岩 土 工 程 師\n註",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "BD Notice (2026-10-29)"
+      ]
+    }
+  },
+  {
+    "id": "bd-bd-notice-20261023",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "屋宇署八月批出十份建築圖則",
+    "publish_date": "2026-10-23",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/whats-new/press-releases/2026/1023-10-building-plans-approved-in-august.html",
+    "content_hash": "73bc910c36fb295865225f794d5d0d0efdcb1a4c1757760caece21094805648c",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「屋宇署八月批出十份建築圖則」。2026年10月23日 新聞公報 屋宇署八月批出十份建築圖則 更新資料月報 （暫只提供英文版本）",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "BD Notice (2026-10-23)"
+      ]
+    }
+  },
+  {
+    "id": "bd-bd-notice-20261020",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "業主屢不遵從清拆令被判罰款逾二十五萬元",
+    "publish_date": "2026-10-20",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "機電"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/whats-new/press-releases/2026/1020-property-owner-fined-over-250000-for-persistently-not-complying-with-removal-order.html",
+    "content_hash": "2130418d48ebfcdec1a2e43ca21374342140e36414934ee73ad128b66550c2f1",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "[未設定 LLM API Key] BD 發布「業主屢不遵從清拆令被判罰款逾二十五萬元」。[第 1 頁]\nYOUR REF 來函檔號 :\nOUR REF本署檔號 : CSE/NT/G/45\nFAX 圖文傳真 : 2523 9380\nTEL 電話 : 3842 3507\nWEBSITE 網址 : www.bd.gov.hk\n20 October 2026\nTo : All Authorized Persons",
+      "tender_impact": "請配置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 以啟用完整 QS 標書單價及規格影響分析。",
+      "contract_vo_impact": "請配置 LLM API Key 以自動判定 GCC / NEC4 追溯力及 VO / CE 申索理據。",
+      "preliminaries_risk": "請配置 LLM API Key 以自動識別地盤 Preliminaries 及安全開支風險。",
+      "citations": [
+        "BD Notice (2026-10-20)"
+      ]
+    }
+  },
+  {
+    "id": "bd-bd-notice-20261009",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "屋宇署工程合約（九龍及新界） 屋宇署工程合約（香港）",
+    "publish_date": "2026-10-09",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/tc/whats-new/tender-notices/notices-of-invitation/1_2BD2027_20261009c.pdf",
+    "content_hash": "1630d6129a86226e107206390aa5e457959ba1c4b16aa6a9759b3b5e301e3901",
+    "needs_manual_review": true,
+    "qs_analysis": {
+      "plain_summary": "【需人工檢視】無法下載官方 PDF：404 Client Error: Not Found for url: https://www.bd.gov.hk/doc/tc/whats-new/tender-notices/notices-of-invitation/1_2BD2027_20261009c.pdf",
+      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
+      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
+      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
+      "citations": [
+        "官方原文：BD Notice (2026-10-09)"
+      ]
+    }
+  },
+  {
     "id": "devb-tcw-05-2026-20260604",
     "source_type": "government",
     "department": "DEVB",
@@ -168,116 +2520,5 @@
       ]
     },
     "content_hash": "1eab60c4a5a65b983a1041c5b3c40194b63af588f80045ab4ac9fd1f0f2dd6fd"
-  },
-  {
-    "id": "news-rthk-mtr-maintenance-20261203",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "RTHK",
-    "ref_no": "RTHK-20261203-01",
-    "title": "港鐵引入設備提升鐵路保養維修效率 協助更換逾 4 萬軌枕",
-    "publish_date": "2026-12-03",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "機電",
-      "安全",
-      "Preliminaries"
-    ],
-    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880180-20261203.htm",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "香港電台報道，港鐵引入新型自動化鐵路保養維修設備，加速更換全線逾 4 萬條軌枕，在有限的凌晨非行車黃金兩小時窗口內顯著提高施工產出及減低人手搬運風險。",
-      "tender_impact": "參與鐵路、道路或夜間維修定期合約（Term Maintenance Contract）投標時，機械化設備折舊／租賃與高效率夜間產出正成為技術標（Technical Score）及價標競爭力核心，單靠純人手報價已難具優勢。",
-      "contract_vo_impact": "夜間限時封鎖窗口（Track Possession）若因鐵路營運調度縮短，承建商須保留每日工時及機械閒置紀錄（Standing Time Records），以便按合約條款申索效率損失或延長工期。",
-      "preliminaries_risk": "特種工程機械的前期資本開支及保養維修費較高，建議 QS 在標書現金流測算中審視動員預付款（Mobilization Payment）安排與設備備用方案。",
-      "citations": [
-        "香港電台 RTHK 即時本地新聞（2026-12-03）"
-      ]
-    },
-    "content_hash": "eac38fa8227d119536761cf31a975e319fc91ffab7ee33f5cf8502c01e7a6bdb"
-  },
-  {
-    "id": "news-nm-land-resumption-20261202",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "觀點網",
-    "ref_no": "GNEWS-20261202-01",
-    "title": "北部都會區累計收回逾 520 公頃私人土地 發放特惠補償超 413 億港元",
-    "publish_date": "2026-12-02",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "地基",
-      "混凝土",
-      "合約管理"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1WOWlLcFBlMlQ3TGU1aGhybnozSklQcmZLZ3pEYjFxZ251aTF6dTdmZFNqTnJyZzhfYlB5ZEd5bHhUTWt3Y21wcUMwWC1LXzBhTGp5RFdZRFNHeDJDZ3VZZUYwang?oc=5",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "據港媒綜合報道，北部都會區多個新發展區至今累計已收回逾 520 公頃私人土地並發放逾 413 億港元補償，標誌着大規模地盤平整、主幹道、渠務及公營房屋上蓋工程將陸續進入密集招標與動工期。",
-      "tender_impact": "北都大規模土地平整與基建招標將持續推高新界北區的土方機械、打樁分判、預拌混凝土及熟手建築工人需求；投標部在報價未來 2–3 年北都工務合約時應審慎評估區域人力與泥頭傾倒通脹風險。",
-      "contract_vo_impact": "大型基建合約多採用 NEC4 ECC Option C 或設價格調整條款（Contract Price Fluctuations），收地移交分期（Sectional Access）若出現局部延遲，QS 須及時發出 Early Warning 並跟進 Access Date 相關之 Compensation Event。",
-      "preliminaries_risk": "北都地盤面積廣闊且多鄰近鄉郊及生態敏感區，臨時工地道路、排水沉澱池、環境監測（EM&A）及工人接駁車開支在 Preliminaries 佔比顯著高於市區地盤。",
-      "citations": [
-        "港媒綜合報道（2026-12-02）：北部都會區收地及補償進度"
-      ]
-    },
-    "content_hash": "2a01163060f821e8d063695aec266b65121ebb851579eaa7d10f16c51094933e"
-  },
-  {
-    "id": "news-devb-nec-qianhai-20261201",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "香港政府資訊中心",
-    "ref_no": "GNEWS-20261201-01",
-    "title": "發展局推動「新工程合約」（NEC）在前海試行 拓展本地公私營及大灣區應用",
-    "publish_date": "2026-12-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5FV0lscGlZVklqSl94bzYwLWJhdl9DS3RRd1A5TVRRZm5uRGx5VUNXbWdvdWdhVlcwaXlMX2h6WmFTTF9Kb19TSmg3NjNRLTZTV3RJWlhtN2JuVjJmN29lOFRWbkFVb1NsY09Sb25ZemdLZw?oc=5",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "發展局宣布推動香港廣泛採用的「新工程合約」（NEC）模式在深圳前海項目試行，同時持續鼓勵香港私人發展商及公營機構採用 NEC 協作合約管理，深化粵港兩地造價與合約標準對接。",
-      "tender_impact": "隨着 NEC4 進一步滲透至私人發展及大灣區跨境項目，承建商及顧問行在投標時對 Defined Cost 核算、Fee Percentage 定價及風險登記冊（Risk Register）量化能力的要求持續提升。",
-      "contract_vo_impact": "NEC 合約講求「實時處理變更」，嚴格執行 Compensation Event（CE）8 星期時限（Time Bar）與前瞻性報價（Prospective Assessment），與傳統 GCC／SFBC 竣工後算總賬的 VO 模式截然不同。",
-      "preliminaries_risk": "項目團隊必須配置具實戰經驗的 NEC Project Manager / Commercial Manager 及數碼協作平台（如 Cemar / DWSS），否則容易因漏發通知或成本紀錄不全而蒙受商業損失。",
-      "citations": [
-        "香港政府新聞公報（2026-12-01）：發展局推動新工程合約在前海試行"
-      ]
-    },
-    "content_hash": "cd87853eb4ef4772bc1ca754aebd7f59b9c869c5734d19c8fdfa28f709cecb06"
-  },
-  {
-    "id": "news-scmp-tuenmun-fire-20261130",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "SCMP",
-    "ref_no": "SCMP-20261130-01",
-    "title": "Hong Kong to prosecute contractors over fire at Tuen Mun industrial building（政府檢控屯門工廈火警涉事承建商）",
-    "publish_date": "2026-11-30",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "棚架",
-      "安全",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.scmp.com/news/hong-kong/society/article/3376340/hong-kong-prosecute-contractors-over-fire-tuen-mun-industrial-building",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "《南華早報》報道，特區政府決定就屯門工業大廈火警事故向涉事承建商提出檢控，顯示當局對工廈及維修地盤棚架防火與熱工序（Hot Work）監管的執法力度全面升級。",
-      "tender_impact": "工地安全及防火合規紀錄直接影響承建商於工務工程標書評審中的安全表現評分（Past Performance Score），以及工程全險（CAR Insurance）續保保費率；投標時須充分計入防火裝備與安全督導開支。",
-      "contract_vo_impact": "因承建商或其分判商違反安全法例引發火警、停工檢控或損毀現有樓宇結構，所有修復費用、第三方索償及工期延誤均須由承建商承擔，絕無 VO 或 EOT 索償理據。",
-      "preliminaries_risk": "高風險分判（如外牆棚架、燒焊、防水明火工序）必須嚴格執行熱工序許可證（Hot Work Permit）制度、配備阻燃防火毯及確保分判商購買足額勞保與第三者責任保險，避免大判承擔連帶賠償風險。",
-      "citations": [
-        "South China Morning Post (2026-11-30): Hong Kong to prosecute contractors over fire at Tuen Mun industrial building"
-      ]
-    },
-    "content_hash": "eb7578b32dfd71b6dfe31326c0604c75a1d9016a1c224858df3a002bdfed4215"
   }
 ]

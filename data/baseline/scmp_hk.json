@@ -1,26 +1,42 @@
 [
   {
-    "ref_no": "SCMPHK-20261201-59121C",
+    "ref_no": "SCMPHK-20261204-3921E8",
     "department": "新聞",
-    "title": "Hong Kong to pay for Dongjiang water in yuan from 2028 as part of currency hub drive",
-    "publish_date": "2026-12-01",
-    "original_url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3376477/hong-kong-pay-dongjiang-water-yuan-2028-part-currency-hub-drive",
-    "content_hash": "76e23875a27431e08f959b2617a1c4ac5b744f291ca1ace182a99bf99cde0b7e"
+    "title": "CLP Power vows to provide enough electricity to fuel AI development, Northern Metropolis",
+    "publish_date": "2026-12-04",
+    "original_url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3376872/clp-power-vows-provide-enough-electricity-fuel-ai-development-northern-metropolis",
+    "content_hash": "6df39818adadc214f007b74c3e0bdca8653b97fb0eca194e01c125f3ea54e71b"
   },
   {
-    "ref_no": "SCMPHK-20261201-58C8B6",
+    "ref_no": "SCMPHK-20261204-1F5AE1",
     "department": "新聞",
-    "title": "Hong Kong to stage counterterrorism drill amid ‘complex and volatile’ global threats",
-    "publish_date": "2026-12-01",
-    "original_url": "https://www.scmp.com/news/hong-kong/society/article/3376397/hong-kong-stage-counterterrorism-drill-amid-complex-and-volatile-global-threats",
-    "content_hash": "a254e2c40643e70228ec356ee393e976df8f24dc62b93b7990bb6f850349541d"
+    "title": "Hong Kong’s ESF weighs campus bid in Northern Metropolis as site nears roll-out",
+    "publish_date": "2026-12-04",
+    "original_url": "https://www.scmp.com/news/hong-kong/education/article/3376859/hong-kongs-largest-international-school-group-eyes-northern-metropolis-campus",
+    "content_hash": "96c30a56383065425513068ef70fb1232460a15e9f966d97a25bdb7075bbf84c"
   },
   {
-    "ref_no": "SCMPHK-20261130-0013AD",
+    "ref_no": "SCMPHK-20261203-8525C1",
     "department": "新聞",
-    "title": "Hong Kong to prosecute contractors over fire at Tuen Mun industrial building",
-    "publish_date": "2026-11-30",
-    "original_url": "https://www.scmp.com/news/hong-kong/society/article/3376340/hong-kong-prosecute-contractors-over-fire-tuen-mun-industrial-building",
-    "content_hash": "3114e4f2a2ae1c13ca53f4baca22983f9aac7d489e7d8c85b4e094f20bed147a"
+    "title": "Hong Kong raises CLP Power’s capital spending to HK$54 billion",
+    "publish_date": "2026-12-03",
+    "original_url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3376764/hong-kong-raises-clp-powers-capital-spending-hk54-billion",
+    "content_hash": "7c33e7a2bc7d023be719304fb5bd8e1411795f92e7e8157f5cd2a510ef3534bf"
+  },
+  {
+    "ref_no": "SCMPHK-20261203-03AEED",
+    "department": "新聞",
+    "title": "After APEC China 2026, OHKF’s Hong Kong forum explores how to advance the energy transition and build low-carbon AI infrastructure",
+    "publish_date": "2026-12-03",
+    "original_url": "https://www.scmp.com/presented/news/hong-kong/topics/asia-pacific-energy-transition/article/3376652/after-apec-china-2026-ohkfs-hong-kong-forum-explores-how-advance-energy-transition-and-build-low",
+    "content_hash": "3e7b2065517b2376d54c79a21b0d04e4c141f91f65a1caf542c29851d61ed6e3"
+  },
+  {
+    "ref_no": "SCMPHK-20261203-BE0A25",
+    "department": "新聞",
+    "title": "West Kowloon venue to remove all artificial turf after green powder stains concertgoers",
+    "publish_date": "2026-12-03",
+    "original_url": "https://www.scmp.com/news/hong-kong/health-environment/article/3376703/west-kowloon-arts-hub-chiefs-demand-probe-after-concertgoers-complain-about-green-powder",
+    "content_hash": "9bcfbd4d4269de892322a516f20160ab52a20fa907b05106f9f6f9306f18432e"
   }
 ]

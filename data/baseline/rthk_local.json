@@ -1,34 +1,26 @@
 [
   {
+    "ref_no": "RTHKLO-20261205-BBAC94",
+    "department": "新聞",
+    "title": "陳美寶親身試用六號幹線 透露明天有開篷巴士團第一時間試新路",
+    "publish_date": "2026-12-05",
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880407-20261205.htm",
+    "content_hash": "0e7778fd7d4c56259f7e86dedd03e7f4f474148d14285e6ada49b0480ffb1bdc"
+  },
+  {
+    "ref_no": "RTHKLO-20261205-8B86D9",
+    "department": "新聞",
+    "title": "陳茂波等官員主持中九龍繞道九龍灣段通車儀式 參觀隧道路段",
+    "publish_date": "2026-12-05",
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880403-20261205.htm",
+    "content_hash": "781dd33f331b2d127f489ac0988f47656c0ea23c8a285782ab3f4a86e2f85294"
+  },
+  {
     "ref_no": "RTHKLO-20261204-7066C3",
     "department": "新聞",
     "title": "中電：將為北都園區和企業度身訂造供電",
     "publish_date": "2026-12-04",
     "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880355-20261204.htm",
     "content_hash": "ee1ce699caf33b6cc42d07c21b22c5841af6a37fcf7c0825bdd47ad30b125253"
-  },
-  {
-    "ref_no": "RTHKLO-20261204-9CD756",
-    "department": "新聞",
-    "title": "陳國基稱香港大局穩定但須居安思危 提升青少年國情認識",
-    "publish_date": "2026-12-04",
-    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880348-20261204.htm",
-    "content_hash": "b0b2d804b32d1320d5eb81e4236966febc83d09f0bee5bf5743b1f8aa8474c68"
-  },
-  {
-    "ref_no": "RTHKLO-20261204-096775",
-    "department": "新聞",
-    "title": "陳茂波稱於國家憲法日深入重溫憲法精神 更好認識規劃意義",
-    "publish_date": "2026-12-04",
-    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880343-20261204.htm",
-    "content_hash": "7e56a77e40c87bcfa467a3ea3a61c98817de3c8724fdeed14742b999ba5702f0"
-  },
-  {
-    "ref_no": "RTHKLO-20261204-AA8F38",
-    "department": "新聞",
-    "title": "國家憲法日座談會 李家超：憲法與國家發展規劃具深刻傳承意義",
-    "publish_date": "2026-12-04",
-    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880326-20261204.htm",
-    "content_hash": "48f214f3d2ad8f426d97bbfdbc13a80000a7c657e81ca71a9c97d111a09da4a8"
   }
 ]

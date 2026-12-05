@@ -1,5 +1,13 @@
 [
   {
+    "ref_no": "HKGOVD-20261205-89CD5C",
+    "department": "新聞",
+    "title": "財政司司長出席中九龍繞道（九龍灣段）通車儀式致辭（只有中文）（附圖）",
+    "publish_date": "2026-12-05",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/05/P2026120500235.htm",
+    "content_hash": "00cd07f54fce78c77f3d638c2daec6207529c482538043fb4b53a3387cfe3934"
+  },
+  {
     "ref_no": "HKGOVD-20261204-A52683",
     "department": "新聞",
     "title": "​律政司副司長在慶祝國家憲法日專題論壇—北部都會區系列講座致辭（只有中文）（附圖）",
@@ -62,13 +70,5 @@
     "publish_date": "2026-12-02",
     "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120200408.htm",
     "content_hash": "3552ef2291ded56a3479bf8516462518b5e612dd65a45981017b56aeb0b6409f"
-  },
-  {
-    "ref_no": "HKGOVD-20261202-B48E2B",
-    "department": "新聞",
-    "title": "立法會二十一題：香港賽馬會跑馬地體育綜合大樓改建",
-    "publish_date": "2026-12-02",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120200454.htm",
-    "content_hash": "22d25c5cb3e1c87f4caed542bb8c10f6fb3d4b88bf23c47fa2b5a20f1f78022d"
   }
 ]

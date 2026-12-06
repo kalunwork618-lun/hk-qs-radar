@@ -1,11 +1,27 @@
 [
   {
-    "ref_no": "HKGOVD-20261205-89CD5C",
+    "ref_no": "HKGOVD-20261206-96386A",
     "department": "新聞",
-    "title": "財政司司長出席中九龍繞道（九龍灣段）通車儀式致辭（只有中文）（附圖）",
+    "title": "中九龍繞道全線通車 交通大致暢順（附圖／短片）",
+    "publish_date": "2026-12-06",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/06/P2026120500521.htm",
+    "content_hash": "9fef3551ca8f7b297782c4a22df4f1519ff3b852adfb394aaeee647708bcd6f4"
+  },
+  {
+    "ref_no": "HKGOVD-20261205-F8CC94",
+    "department": "新聞",
+    "title": "​水務署公布資訊保安事故",
+    "publish_date": "2026-12-05",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/05/P2026120500613.htm",
+    "content_hash": "719c4b3f99b69ed296eff70f84aebddfb78e1626099414600bc7fb11659526a6"
+  },
+  {
+    "ref_no": "HKGOVD-20261205-9132CB",
+    "department": "新聞",
+    "title": "財政司司長出席中九龍繞道（九龍灣段）通車儀式致辭（只有中文）（附圖／短片）",
     "publish_date": "2026-12-05",
     "original_url": "https://www.info.gov.hk/gia/general/202612/05/P2026120500235.htm",
-    "content_hash": "00cd07f54fce78c77f3d638c2daec6207529c482538043fb4b53a3387cfe3934"
+    "content_hash": "2c2c401232a201d1a203f8958d30e5b338e6240ae78c4832d928f4e314fa375f"
   },
   {
     "ref_no": "HKGOVD-20261204-A52683",
@@ -62,13 +78,5 @@
     "publish_date": "2026-12-03",
     "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300295.htm",
     "content_hash": "ac65743265321cf4bb868815e0bf0b24a9e9f752dae477f6c1bdafb0f59bb6d0"
-  },
-  {
-    "ref_no": "HKGOVD-20261202-720810",
-    "department": "新聞",
-    "title": "政務司副司長主持地區治理專組第十四次會議（附圖）",
-    "publish_date": "2026-12-02",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/02/P2026120200408.htm",
-    "content_hash": "3552ef2291ded56a3479bf8516462518b5e612dd65a45981017b56aeb0b6409f"
   }
 ]

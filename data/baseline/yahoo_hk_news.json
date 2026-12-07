@@ -1,5 +1,21 @@
 [
   {
+    "ref_no": "YAHOOH-20261206-7A5865",
+    "department": "新聞",
+    "title": "61.6%人首選本地居家安老 團體倡建樂齡友善公屋社區",
+    "publish_date": "2026-12-06",
+    "original_url": "https://hk.news.yahoo.com/61-6-%E4%BA%BA%E9%A6%96%E9%81%B8%E6%9C%AC%E5%9C%B0%E5%B1%85%E5%AE%B6%E5%AE%89%E8%80%81-%E5%9C%98%E9%AB%94%E5%80%A1%E5%BB%BA%E6%A8%82%E9%BD%A1%E5%8F%8B%E5%96%84%E5%85%AC%E5%B1%8B%E7%A4%BE%E5%8D%80-200000299.html",
+    "content_hash": "e493fd86cc7b27761adfd6174846d9fe43c3ea2aad57e5629f7d658034332f4f"
+  },
+  {
+    "ref_no": "YAHOOH-20261206-B5FEE6",
+    "department": "新聞",
+    "title": "調查：逾六成港人首選本地居家安老 團體倡推「跨境養老試住」",
+    "publish_date": "2026-12-06",
+    "original_url": "https://hk.news.yahoo.com/%E8%AA%BF%E6%9F%A5-%E9%80%BE%E5%85%AD%E6%88%90%E6%B8%AF%E4%BA%BA%E9%A6%96%E9%81%B8%E6%9C%AC%E5%9C%B0%E5%B1%85%E5%AE%B6%E5%AE%89%E8%80%81-%E5%9C%98%E9%AB%94%E5%80%A1%E6%8E%A8-%E8%B7%A8%E5%A2%83%E9%A4%8A%E8%80%81%E8%A9%A6%E4%BD%8F-083352764.html",
+    "content_hash": "f53dda9f9fdb26ce41f5ce75f15670a09795f4f17a7b4d0274980f28c48032fb"
+  },
+  {
     "ref_no": "YAHOOH-20261205-90A8C6",
     "department": "新聞",
     "title": "6號幹線明日通車 陳茂波：打通重要交通動脈",
@@ -14,13 +30,5 @@
     "publish_date": "2026-12-05",
     "original_url": "https://hk.news.yahoo.com/%E7%89%9B%E9%A0%AD%E8%A7%92%E7%B0%A1%E7%B4%84%E5%85%AC%E5%B1%8B%E5%96%AE%E4%BD%8D%E7%96%91%E5%85%85%E9%9B%BB%E5%99%A8%E7%9F%AD%E8%B7%AF%E8%91%97%E7%81%AB-%E7%B4%8450%E5%B1%85%E6%B0%91%E7%96%8F%E6%95%A3%E7%84%A1%E4%BA%BA%E5%82%B7-063300705.html",
     "content_hash": "cfe4106bb999eff9383170d81f12faeaa43b608affa1d2e58907e87e7ec2ed4f"
-  },
-  {
-    "ref_no": "YAHOOH-20261203-C17763",
-    "department": "新聞",
-    "title": "港鐵引新工程車及換軌枕機 換短軌省三成人手",
-    "publish_date": "2026-12-03",
-    "original_url": "https://hk.news.yahoo.com/%E6%B8%AF%E9%90%B5%E5%BC%95%E6%96%B0%E5%B7%A5%E7%A8%8B%E8%BB%8A%E5%8F%8A%E6%8F%9B%E8%BB%8C%E6%9E%95%E6%A9%9F-%E6%8F%9B%E7%9F%AD%E8%BB%8C%E7%9C%81%E4%B8%89%E6%88%90%E4%BA%BA%E6%89%8B-200000123.html",
-    "content_hash": "befb11e74b9b4bdf118336e857c09dcb752a899532012e3c6901787d3fe7a0ab"
   }
 ]

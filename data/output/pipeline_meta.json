@@ -1,10 +1,10 @@
 {
-  "last_updated_at": "2026-12-06T05:51:11.890854+00:00",
+  "last_updated_at": "2026-12-07T06:15:43.819705+00:00",
   "mode": "all",
   "dry_run": false,
   "sources_checked": 10,
   "sources_healthy": 9,
   "sources_failed": 1,
-  "new_or_revised_count": 52,
+  "new_or_revised_count": 49,
   "manual_review_count": 12
 }

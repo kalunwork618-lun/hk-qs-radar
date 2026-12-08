@@ -13,6 +13,7 @@ import {
   ExternalLink,
   FileWarning,
   HardHat,
+  Newspaper,
   Scale,
   Sparkles,
 } from "lucide-react";
@@ -232,12 +233,35 @@ export default async function UpdateDetailPage({
                 rel="noopener noreferrer"
                 className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-4 text-sm font-bold text-[#0B1120] shadow-sm transition-all hover:bg-[#FBBF24] active:scale-[0.98]"
               >
-                <span>查看官方原文 PDF／網頁</span>
+                <span>
+                  {update.source_type === "news"
+                    ? "查看新聞原文連結"
+                    : "查看官方原文 PDF／網頁"}
+                </span>
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>
           </CardContent>
         </Card>
+
+        {/* Full News Article Content (when available on news items) */}
+        {update.source_type === "news" && update.news_body && (
+          <Card className="overflow-hidden border-t-4 border-t-emerald-600">
+            <CardHeader className="border-b border-emerald-100/90 bg-gradient-to-r from-emerald-50/90 via-white/85 to-sky-50/70 py-3.5 text-[#0F172A]">
+              <CardTitle className="flex items-center gap-2 text-base text-[#0F172A]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-600 text-white">
+                  <Newspaper className="h-4 w-4" />
+                </span>
+                新聞報道內容
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3.5 pt-4 text-sm leading-relaxed text-slate-700">
+              {update.news_body.split(/\n{2,}/).map((para, idx) => (
+                <p key={idx}>{para.trim()}</p>
+              ))}
+            </CardContent>
+          </Card>
+        )}
 
         {/* 4-Card Practical QS Analysis Grid */}
         <section aria-label="香港 QS 實戰分析" className="space-y-4">

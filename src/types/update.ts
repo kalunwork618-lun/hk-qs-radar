@@ -24,6 +24,7 @@ export interface UpdateRecord {
   original_url: string;
   content_hash: string;
   needs_manual_review: boolean;
+  news_body?: string;
   qs_analysis: QsAnalysis;
 }
 

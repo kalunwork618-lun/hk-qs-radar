@@ -16,6 +16,7 @@ import {
   ExternalLink,
   HardHat,
   Maximize2,
+  Newspaper,
   Scale,
   Sparkles,
   X,
@@ -252,6 +253,23 @@ export function UpdateQuickDrawer({
               ))}
             </div>
           </div>
+
+          {/* News Article Content (for news items with body) */}
+          {update.source_type === "news" && update.news_body && (
+            <div className="overflow-hidden rounded-xl border border-emerald-200/80 bg-white/85 shadow-sm backdrop-blur-md">
+              <div className="flex items-center gap-2 border-b border-emerald-100/90 bg-gradient-to-r from-emerald-50/90 via-white/85 to-sky-50/70 px-4 py-2.5 text-sm font-bold text-[#0F172A]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-600 text-white">
+                  <Newspaper className="h-3.5 w-3.5" />
+                </span>
+                新聞報道內容
+              </div>
+              <div className="space-y-3 p-4 text-sm leading-relaxed text-slate-700">
+                {update.news_body.split(/\n{2,}/).map((para, idx) => (
+                  <p key={idx}>{para.trim()}</p>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Card 1: Plain Summary */}
           <div className="overflow-hidden rounded-xl border border-white/85 bg-white/75 shadow-sm backdrop-blur-md">

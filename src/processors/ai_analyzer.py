@@ -59,19 +59,23 @@ def infer_trades_heuristic(title: str, snippet: str) -> List[str]:
 
 
 def clean_summary_snippet(raw_text: str, title: str) -> str:
-    """Strip PDF page tags, placeholder prefixes, and stray CJK spaces."""
+    """Strip PDF page tags, placeholder prefixes, stray CJK spaces, and duplicate headline text."""
     text = raw_text or ""
     text = re.sub(r"\[(?:未設定 LLM API Key|DRY-RUN 預覽)\]\s*", "", text)
     text = re.sub(r"\[第\s*\d+\s*頁\]\s*", "", text)
     text = re.sub(r"\s+", " ", text).strip()
     text = _CJK_SPACE_RE.sub("", text)
-    # Avoid duplicating the exact title verbatim at the start
-    clean_title = title.strip()
+    clean_title = _CJK_SPACE_RE.sub("", title.strip())
+    # Google News RSS descriptions often repeat the exact headline + publisher name with no body
     if clean_title and text.startswith(clean_title):
-        remainder = text[len(clean_title):].lstrip(" ：:。-—·")
-        if remainder:
-            text = remainder
-    return text[:180].strip()
+        remainder = text[len(clean_title):].lstrip(" ：:。-—·|｜")
+        text = remainder
+    # Also detect when snippet is essentially just the title plus a short publisher suffix
+    if clean_title and text and len(text) <= len(clean_title) + 18 and clean_title[:12] in text:
+        return ""
+    if len(text) < 16:
+        return ""
+    return text[:320].strip()
 
 
 def build_rule_based_qs_analysis(
@@ -93,18 +97,19 @@ def build_rule_based_qs_analysis(
         if department.upper() == "BD"
         else "發展局 (DEVB)"
         if department.upper() == "DEVB"
-        else (doc_type or department or "香港建造業")
+        else "香港建造業"
     )
 
     if source_type == "government":
         plain_summary = (
             f"{source_label} 發布 {ref_no}「{title}」。"
-            + (f"摘要：{cleaned_snippet}" if cleaned_snippet and cleaned_snippet != title else "建議相關承建商及顧問團隊點擊官方原文查閱最新技術及合規要求。")
+            + (f"{cleaned_snippet}" if cleaned_snippet else "建議相關承建商及顧問團隊點擊官方原文查閱最新技術及合規要求。")
         )
     else:
         plain_summary = (
-            f"{source_label} 報道「{title}」。"
-            + (f"{cleaned_snippet}" if cleaned_snippet and cleaned_snippet != title else "反映香港建造業及基建政策最新動向，供投標與商務團隊追蹤。")
+            cleaned_snippet
+            if cleaned_snippet
+            else f"焦點工程報道「{title}」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。"
         )
 
     # 1. Tender Impact (標書報價影響)
@@ -354,7 +359,7 @@ class AIAnalyzer:
         if effective_date in ("", "null", "N/A"):
             effective_date = None
 
-        return {
+        record: Dict[str, Any] = {
             "id": candidate.update_id,
             "source_type": raw.source_type,
             "department": raw.department,
@@ -384,6 +389,13 @@ class AIAnalyzer:
                 "citations": [str(c) for c in citations],
             },
         }
+        if raw.source_type == "news":
+            body_text = str(parsed.get("news_body") or "").strip() or clean_summary_snippet(
+                raw.summary_snippet, raw.title
+            )
+            if body_text:
+                record["news_body"] = body_text
+        return record
 
     def _build_manual_review_record(
         self, candidate: DiffCandidate, *, reason: str
@@ -435,7 +447,7 @@ class AIAnalyzer:
         if is_dry_run:
             qs_analysis["plain_summary"] = f"[預覽] {qs_analysis['plain_summary']}"
 
-        return {
+        record: Dict[str, Any] = {
             "id": candidate.update_id,
             "source_type": raw.source_type,
             "department": raw.department,
@@ -451,3 +463,8 @@ class AIAnalyzer:
             "needs_manual_review": False,
             "qs_analysis": qs_analysis,
         }
+        if raw.source_type == "news":
+            cleaned_body = clean_summary_snippet(snippet, raw.title)
+            if cleaned_body:
+                record["news_body"] = cleaned_body
+        return record

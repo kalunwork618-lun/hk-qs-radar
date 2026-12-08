@@ -51,9 +51,16 @@ const RADAR_SUB_ITEMS: Array<{
 
 export function Navbar({ activeSource = "home" }: NavbarProps) {
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [radarMenuOpen, setRadarMenuOpen] = useState(false);
+  const [radarHoverOpen, setRadarHoverOpen] = useState(false);
+  const [radarPinnedOpen, setRadarPinnedOpen] = useState(false);
   const [mobileRadarOpen, setMobileRadarOpen] = useState(false);
   const radarMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const radarMenuOpen = radarHoverOpen || radarPinnedOpen;
+  const closeRadarMenu = () => {
+    setRadarHoverOpen(false);
+    setRadarPinnedOpen(false);
+  };
 
   const isRadarGroup =
     activeSource === "all" ||
@@ -65,13 +72,15 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setRadarMenuOpen(false);
+        setRadarHoverOpen(false);
+        setRadarPinnedOpen(false);
         setMobileRadarOpen(false);
       }
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setRadarMenuOpen(false);
+        setRadarHoverOpen(false);
+        setRadarPinnedOpen(false);
         setPaletteOpen((prev) => !prev);
         return;
       }
@@ -89,7 +98,8 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
         )
       ) {
         e.preventDefault();
-        setRadarMenuOpen(false);
+        setRadarHoverOpen(false);
+        setRadarPinnedOpen(false);
         setPaletteOpen(true);
       }
     };
@@ -99,7 +109,8 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
         radarMenuRef.current &&
         !radarMenuRef.current.contains(e.target as Node)
       ) {
-        setRadarMenuOpen(false);
+        setRadarHoverOpen(false);
+        setRadarPinnedOpen(false);
       }
     };
 
@@ -166,8 +177,8 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
               <div
                 ref={radarMenuRef}
                 className="relative"
-                onMouseEnter={() => setRadarMenuOpen(true)}
-                onMouseLeave={() => setRadarMenuOpen(false)}
+                onMouseEnter={() => setRadarHoverOpen(true)}
+                onMouseLeave={() => setRadarHoverOpen(false)}
               >
                 <div
                   className={cn(
@@ -180,7 +191,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                   <Link
                     href="/radar"
                     aria-current={isRadarGroup ? "page" : undefined}
-                    onClick={() => setRadarMenuOpen(false)}
+                    onClick={closeRadarMenu}
                     className={cn(
                       "whitespace-nowrap py-1.5 pl-3.5 pr-1 text-xs transition-colors",
                       isRadarGroup ? "font-semibold" : "font-medium"
@@ -194,7 +205,13 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                     aria-label="展開今日情報分類（政府部門、工程新聞）"
                     aria-expanded={radarMenuOpen}
                     aria-haspopup="menu"
-                    onClick={() => setRadarMenuOpen((prev) => !prev)}
+                    onClick={() => {
+                      setRadarPinnedOpen((prev) => {
+                        const next = !prev;
+                        if (!next) setRadarHoverOpen(false);
+                        return next;
+                      });
+                    }}
                     className="inline-flex items-center justify-center rounded-r-full py-1.5 pl-0.5 pr-2.5 text-slate-500 transition-colors hover:text-[#0284C7]"
                   >
                     <ChevronDown
@@ -223,7 +240,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                             href={sub.href}
                             role="menuitem"
                             aria-current={subActive ? "page" : undefined}
-                            onClick={() => setRadarMenuOpen(false)}
+                            onClick={closeRadarMenu}
                             className={cn(
                               "group flex items-start gap-2.5 rounded-xl border px-3 py-2 text-left transition-all",
                               subActive

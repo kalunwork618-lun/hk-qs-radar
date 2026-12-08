@@ -132,7 +132,11 @@ function precisionBadgeClasses(tone: "emerald" | "sky" | "slate" | "amber"): str
   }
 }
 
-function buildLandsdStyle(styleMode: MapStyleMode): StyleSpecification {
+function buildLandsdStyle(
+  styleMode: MapStyleMode,
+  allSiteAreas: GeoJSON.FeatureCollection = EMPTY_FC,
+  focusedSiteArea: GeoJSON.FeatureCollection = EMPTY_FC
+): StyleSpecification {
   return {
     version: 8,
     sources: {
@@ -149,11 +153,11 @@ function buildLandsdStyle(styleMode: MapStyleMode): StyleSpecification {
       },
       allSiteAreas: {
         type: "geojson",
-        data: EMPTY_FC,
+        data: allSiteAreas,
       },
       focusedSiteArea: {
         type: "geojson",
-        data: EMPTY_FC,
+        data: focusedSiteArea,
       },
     },
     layers: [
@@ -576,6 +580,10 @@ export function HongKongTenderMap({
     };
   }, [pins, focusedPin, showSiteArea, is3D]);
 
+  const siteAreaGeoJsonRef = useRef(siteAreaGeoJson);
+  siteAreaGeoJsonRef.current = siteAreaGeoJson;
+  const appliedStyleModeRef = useRef<MapStyleMode>(styleMode);
+
   const syncSiteAreaSources = useCallback(
     (map: MapLibreMap) => {
       try {
@@ -608,10 +616,15 @@ export function HongKongTenderMap({
 
         const maplibregl = (mod.default ?? mod) as typeof import("maplibre-gl");
         maplibreglRef.current = maplibregl;
+        appliedStyleModeRef.current = styleMode;
 
         const map = new maplibregl.Map({
           container: containerRef.current,
-          style: buildLandsdStyle(styleMode),
+          style: buildLandsdStyle(
+            styleMode,
+            siteAreaGeoJsonRef.current.all,
+            siteAreaGeoJsonRef.current.focused
+          ),
           center: [HK_MAP_DEFAULT_CENTER[1], HK_MAP_DEFAULT_CENTER[0]],
           zoom: HK_MAP_DEFAULT_ZOOM,
           minZoom: 9.5,
@@ -683,11 +696,19 @@ export function HongKongTenderMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [useHtmlFallback]);
 
-  // Switch between LandsD Basemap (Street) and LandsD Aerial Imagery cleanly
+  // Switch between LandsD Basemap (Street) and LandsD Aerial Imagery cleanly while preserving Site Areas
   useEffect(() => {
     const map = mapRef.current;
     if (!mapReady || !map || useHtmlFallback) return;
-    map.setStyle(buildLandsdStyle(styleMode));
+    if (appliedStyleModeRef.current === styleMode) return;
+    appliedStyleModeRef.current = styleMode;
+    map.setStyle(
+      buildLandsdStyle(
+        styleMode,
+        siteAreaGeoJsonRef.current.all,
+        siteAreaGeoJsonRef.current.focused
+      )
+    );
   }, [styleMode, mapReady, useHtmlFallback]);
 
   // Push latest Site Area GeoJSON data into MapLibre whenever data, focus, toggle, or style changes

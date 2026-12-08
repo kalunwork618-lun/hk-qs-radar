@@ -12,6 +12,7 @@ import {
   Newspaper,
   Scale,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { getAllUpdates, getRadarStats } from "@/lib/data";
@@ -459,6 +460,13 @@ export default async function LandingPage() {
               className="inline-flex items-center gap-2 rounded-xl border border-[#334155] bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-[#38BDF8] hover:text-white"
             >
               <span>探索 3D 招標地圖與造價指數</span>
+            </Link>
+            <Link
+              href="/liquid-glass"
+              className="liquid-glass-pill inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#FDE68A] transition-all hover:border-[#FBBF24]/50 hover:bg-white/10 hover:text-white"
+            >
+              <Sparkles className="h-4 w-4 text-[#FBBF24]" />
+              <span>體驗 Liquid Glass 12 款光學動效</span>
             </Link>
           </div>
         </div>

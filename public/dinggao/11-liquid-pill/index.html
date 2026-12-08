@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>液态玻璃形变操作胶囊 — 定稿 Dinggao</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --speed: 1;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .cell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      isolation: isolate;
+      touch-action: none;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .cell canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <section class="cell" id="cell-5"><canvas id="canvas-5"></canvas></section>
+  <script>
+    (() => {
+      "use strict";
+      let playbackSpeed = 1.0;
+      const duration = 5.0;
+      let phase = 0;
+
+      window.addEventListener("message", (event) => {
+        const d = event.data;
+        if (!d || d.type !== "DINGGAO_TUNE") return;
+        if (d.radius !== undefined && d.radius !== "") {
+          const v = Number(d.radius);
+          if (!Number.isNaN(v) && v > 0) playbackSpeed = v / 10;
+        }
+      });
+
+      const MAX_DPR = Math.min(window.devicePixelRatio || 1, 2);
+      const TWO_PI = Math.PI * 2;
+      const SANS_FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif";
+      const MONO_FONT = "'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+
+      /* ======================================================================
+         Global State & Math / Easing Utilities
+         ====================================================================== */
+      const state = {
+        playing: true,
+        duration: 5.0,
+        fps: 60,
+        resW: 1280,
+        resH: 1080,
+        showTimecode: false,
+        phase: 0,
+        scrubbing: false,
+        isExporting: false,
+        cancelExport: false,
+        lastExportUrl: null,
+        lastExportFilename: 'ui-motion-masterpiece.mp4'
+      };
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function smootherstep(t) {
+        t = clamp(t, 0, 1);
+        return t * t * t * (t * (t * 6 - 15) + 10);
+      }
+
+      // Crisp Apple-keynote spring-quintic ease with subtle controlled overshoot
+      function springQuint(t, overshoot = 0.065) {
+        t = clamp(t, 0, 1);
+        const s = smootherstep(t);
+        const bump = Math.sin(t * Math.PI) * Math.sin(t * Math.PI * 2.0) * overshoot * (1 - t);
+        return s + bump;
+      }
+
+      function smootherstepDeriv(t) {
+        t = clamp(t, 0, 1);
+        return 30 * t * t * (t - 1) * (t - 1);
+      }
+
+      // Frame-rate-independent exponential damping
+      function dampFactor(k, dt) {
+        return 1 - Math.exp(-k * Math.min(dt, 0.05));
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w * 0.5, h * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawTrackedText(ctx, text, cx, cy, trackingPx) {
+        if (!text.length) return;
+        const widths = [];
+        let total = 0;
+        for (let i = 0; i < text.length; i++) {
+          const w = ctx.measureText(text[i]).width;
+          widths.push(w);
+          total += w + (i < text.length - 1 ? trackingPx : 0);
+        }
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        let x = cx - total * 0.5;
+        for (let i = 0; i < text.length; i++) {
+          ctx.fillText(text[i], x, cy);
+          x += widths[i] + trackingPx;
+        }
+      }
+
+      function formatStageTimecode(seconds) {
+        const whole = Math.floor(seconds);
+        const mins = Math.floor(whole / 60);
+        const secs = whole % 60;
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      }
+
+      /* ======================================================================
+         Shared WebGL2 Utilities (#version 300 es)
+         ====================================================================== */
+      const FULLSCREEN_VS = `#version 300 es
+        const vec2 POS[3] = vec2[3](
+          vec2(-1.0, -1.0),
+          vec2( 3.0, -1.0),
+          vec2(-1.0,  3.0)
+        );
+        out vec2 v_uv;
+        void main() {
+          vec2 p = POS[gl_VertexID];
+          v_uv = p * 0.5 + 0.5;
+          gl_Position = vec4(p, 0.0, 1.0);
+        }
+      `;
+
+      function createShader(gl, type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.error('WebGL2 Shader Error:', gl.getShaderInfoLog(s));
+          gl.deleteShader(s);
+          return null;
+        }
+        return s;
+      }
+
+      function createProgram(gl, vsSrc, fsSrc) {
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSrc);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return null;
+        const p = gl.createProgram();
+        gl.attachShader(p, vs);
+        gl.attachShader(p, fs);
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+          console.error('WebGL2 Link Error:', gl.getProgramInfoLog(p));
+          gl.deleteProgram(p);
+          return null;
+        }
+        return p;
+      }
+
+      function uploadStaticTexture(gl, sourceCanvas, oldTex) {
+        if (oldTex) gl.deleteTexture(oldTex);
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceCanvas);
+        return tex;
+      }
+
+
+      function createCell5() {
+        const cell = document.getElementById('cell-5');
+        const canvas = document.getElementById('canvas-5');
+        const gl = canvas.getContext('webgl2', {
+          antialias: true,
+          alpha: false,
+          preserveDrawingBuffer: true
+        });
+
+        // Pre-allocated offscreen 2D canvas (zero per-frame allocations)
+        const offCanvas = document.createElement('canvas');
+        const offCtx = offCanvas.getContext('2d', { alpha: false });
+
+        let width = 2, height = 2;
+        let dynTex = null, program = null, vao = null;
+        let uTex, uRes, uCenter, uHalfSize, uLightDir, uLift, uSheen, uScale;
+
+        let clickOffset = 0;
+        let pointerActive = false;
+        let lightX = -0.62, lightY = 0.78;
+        let curLX = -0.62, curLY = 0.78;
+
+        if (gl) {
+          const fsSrc = `#version 300 es
+            precision highp float;
+            in vec2 v_uv;
+            out vec4 outColor;
+
+            uniform sampler2D u_tex;
+            uniform vec2 u_res;
+            uniform vec2 u_center;
+            uniform vec2 u_halfSize;
+            uniform vec2 u_lightDir;
+            uniform float u_lift;
+            uniform float u_sheen;
+            uniform float u_scale;
+
+            float sdRoundedBox(vec2 p, vec2 b, float r) {
+              vec2 q = abs(p) - b + vec2(r);
+              return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+            }
+
+            vec2 gradCapsule(vec2 p, float halfLen) {
+              vec2 q = p;
+              q.x -= clamp(q.x, -halfLen, halfLen);
+              float len = length(q);
+              return len > 1e-4 ? (q / len) : vec2(0.0, 1.0);
+            }
+
+            void main() {
+              vec2 px = v_uv * u_res;
+              vec2 p = px - u_center;
+              float r = u_halfSize.y;
+              float halfLen = max(0.0, u_halfSize.x - r);
+              float d = sdRoundedBox(p, u_halfSize, r);
+
+              vec3 bg = texture(u_tex, v_uv).rgb;
+
+              // Dynamic soft drop shadow lifting slightly during morphs
+              vec2 shadowShift = vec2(2.5, -10.5 - u_lift * 6.0) * u_scale;
+              float dShadow = sdRoundedBox(p - shadowShift, u_halfSize * vec2(0.97, 0.95), r * 0.95);
+              float softShadow = 1.0 - smoothstep(-5.0 * u_scale, (26.0 + u_lift * 12.0) * u_scale, dShadow);
+              float contactShadow = 1.0 - smoothstep(-2.0 * u_scale, 9.0 * u_scale, dShadow + 3.0 * u_scale);
+              vec3 shadowedBg = mix(bg, bg * vec3(0.75, 0.82, 0.92), softShadow * 0.34 + contactShadow * 0.14);
+
+              float aa = 1.15 * u_scale;
+              float inside = 1.0 - smoothstep(-aa, aa, d);
+              if (inside <= 0.001) {
+                outColor = vec4(shadowedBg, 1.0);
+                return;
+              }
+
+              vec2 grad = gradCapsule(p, halfLen);
+              float bezelW = r * 0.72;
+              float edgeT = clamp(1.0 + d / bezelW, 0.0, 1.0);
+
+              float rimProfile = pow(edgeT, 2.1);
+              vec2 rimRefract = -grad * rimProfile * (22.0 * u_scale) / u_res;
+              vec2 coreMag = -p * 0.055 / u_res;
+              vec2 baseDisp = rimRefract + coreMag;
+
+              // Exact RGB chromatic dispersion: 1.12 / 1.00 / 0.88
+              vec2 uvR = clamp(v_uv + baseDisp * 1.12, 0.001, 0.999);
+              vec2 uvG = clamp(v_uv + baseDisp * 1.00, 0.001, 0.999);
+              vec2 uvB = clamp(v_uv + baseDisp * 0.88, 0.001, 0.999);
+
+              vec3 refracted;
+              refracted.r = texture(u_tex, uvR).r;
+              refracted.g = texture(u_tex, uvG).g;
+              refracted.b = texture(u_tex, uvB).b;
+
+              vec3 glass = refracted;
+
+              // Sweeping specular sheen on state transition
+              vec2 normP = p / max(u_halfSize, vec2(1.0));
+              float sweepPos = mix(-1.4, 1.4, u_sheen);
+              float sweepBand = exp(-pow((normP.x - normP.y * 0.35 - sweepPos) * 3.2, 2.0)) * sin(u_sheen * 3.14159);
+              glass = mix(glass, vec3(1.0), clamp(sweepBand * 0.38, 0.0, 0.4));
+
+              // Dual-direction Fresnel highlights
+              float rimBand = pow(edgeT, 3.3);
+              vec2 dirA = normalize(u_lightDir);
+              vec2 dirB = -dirA;
+              float fresnelA = pow(max(0.0, dot(grad, dirA)), 1.5) * rimBand;
+              float fresnelB = pow(max(0.0, dot(grad, dirB)), 1.9) * rimBand;
+
+              glass = mix(glass, vec3(0.99, 0.995, 1.0), clamp(fresnelA * 0.94, 0.0, 1.0));
+              glass += vec3(0.220, 0.741, 0.973) * fresnelB * 0.52;
+
+              float strokeBand = smoothstep(0.90, 0.99, edgeT);
+              float lightBias = clamp(dot(grad, dirA) * 0.5 + 0.5, 0.0, 1.0);
+              vec3 contourCol = mix(vec3(0.58, 0.66, 0.78), vec3(1.0), lightBias);
+              glass = mix(glass, contourCol, strokeBand * 0.56);
+
+              outColor = vec4(mix(shadowedBg, clamp(glass, 0.0, 1.0), inside), 1.0);
+            }
+          `;
+
+          program = createProgram(gl, FULLSCREEN_VS, fsSrc);
+          uTex = gl.getUniformLocation(program, 'u_tex');
+          uRes = gl.getUniformLocation(program, 'u_res');
+          uCenter = gl.getUniformLocation(program, 'u_center');
+          uHalfSize = gl.getUniformLocation(program, 'u_halfSize');
+          uLightDir = gl.getUniformLocation(program, 'u_lightDir');
+          uLift = gl.getUniformLocation(program, 'u_lift');
+          uSheen = gl.getUniformLocation(program, 'u_sheen');
+          uScale = gl.getUniformLocation(program, 'u_scale');
+          vao = gl.createVertexArray();
+        }
+
+        function resize(targetW, targetH) {
+          const rect = cell.getBoundingClientRect();
+          width = Math.max(2, Math.round(targetW || rect.width * MAX_DPR));
+          height = Math.max(2, Math.round(targetH || rect.height * MAX_DPR));
+          canvas.width = width;
+          canvas.height = height;
+          offCanvas.width = width;
+          offCanvas.height = height;
+          if (gl) {
+            gl.viewport(0, 0, width, height);
+            if (dynTex) gl.deleteTexture(dynTex);
+            dynTex = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, dynTex);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+          }
+        }
+
+        new ResizeObserver(() => { resize(); }).observe(cell);
+        resize();
+
+        cell.addEventListener('pointerdown', () => { clickOffset = (clickOffset + 1 / 3) % 1; });
+        cell.addEventListener('pointermove', (e) => {
+          pointerActive = true;
+          const rect = cell.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = 1 - ((e.clientY - rect.top) / rect.height) * 2;
+          const len = Math.hypot(nx, ny) || 1;
+          lightX = nx / len;
+          lightY = ny / len;
+        });
+        cell.addEventListener('pointerleave', () => { pointerActive = false; });
+
+        function renderAt(phase, dt, deterministic = false) {
+          const p = deterministic ? ((phase % 1) + 1) % 1 : (((phase + clickOffset) % 1) + 1) % 1;
+
+          if (!deterministic) {
+            const tlx = pointerActive ? lightX : -0.62;
+            const tly = pointerActive ? lightY : 0.78;
+            curLX = lerp(curLX, tlx, dampFactor(8.0, dt));
+            curLY = lerp(curLY, tly, dampFactor(8.0, dt));
+          }
+
+          // 3 brisk states in one closed loop:
+          // [0.00 - 0.24): State 0 Deploy (compact)
+          // [0.24 - 0.66): State 1 Syncing 0%->100% (expanded with liquid wave fill)
+          // [0.66 - 1.00): State 2 Complete (compact with drawing checkmark + pulse ring)
+          const sc = width / 640;
+          const cx = width * 0.5;
+          const cy = height * 0.5;
+
+          const compactHalfW = 86 * sc;
+          const expandedHalfW = 148 * sc;
+          const baseHalfH = 34 * sc;
+
+          let halfW = compactHalfW;
+          let lift = 0;
+          let sheen = 0;
+          let syncProg = 0;
+          let checkProg = 0;
+          let pulseProg = 0;
+          let stateIdx = 0;
+
+          if (p < 0.24) {
+            stateIdx = 0;
+            if (p > 0.17) {
+              const u = (p - 0.17) / 0.07;
+              halfW = lerp(compactHalfW, expandedHalfW, springQuint(u, 0.08));
+              lift = Math.sin(u * Math.PI);
+              sheen = u;
+            }
+          } else if (p < 0.66) {
+            stateIdx = 1;
+            halfW = expandedHalfW;
+            syncProg = smootherstep((p - 0.24) / 0.34);
+            if (p > 0.58) {
+              const u = (p - 0.58) / 0.08;
+              halfW = lerp(expandedHalfW, compactHalfW, springQuint(u, 0.08));
+              lift = Math.sin(u * Math.PI);
+              sheen = u;
+            }
+          } else {
+            stateIdx = 2;
+            halfW = compactHalfW;
+            checkProg = smootherstep((p - 0.66) / 0.12);
+            pulseProg = clamp((p - 0.66) / 0.24, 0, 1);
+            if (p > 0.92) {
+              const u = (p - 0.92) / 0.08;
+              lift = Math.sin(u * Math.PI) * 0.7;
+              sheen = u;
+            }
+          }
+
+          // Draw crisp live 2D scene onto pre-allocated offscreen canvas
+          offCtx.fillStyle = '#f8f9fb';
+          offCtx.fillRect(0, 0, width, height);
+
+          // Subtle concentric micro-grid dots
+          offCtx.fillStyle = 'rgba(11, 12, 16, 0.075)';
+          const dotStep = 24 * sc;
+          for (let gx = (width % dotStep) * 0.5; gx < width; gx += dotStep) {
+            for (let gy = (height % dotStep) * 0.5; gy < height; gy += dotStep) {
+              const dn = Math.hypot((gx - cx) / (width * 0.45), (gy - cy) / (height * 0.45));
+              if (dn < 0.95) {
+                offCtx.beginPath();
+                offCtx.arc(gx, gy, 1.0 * sc, 0, TWO_PI);
+                offCtx.fill();
+              }
+            }
+          }
+
+          // Soft sky-blue ambient floor reflection
+          const floorGlow = offCtx.createRadialGradient(cx, cy + 28 * sc, 4 * sc, cx, cy + 28 * sc, 165 * sc);
+          floorGlow.addColorStop(0, `rgba(56, 189, 248, ${(0.12 + (stateIdx === 1 ? 0.10 : 0) + (stateIdx === 2 ? 0.08 : 0)).toFixed(3)})`);
+          floorGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          offCtx.fillStyle = floorGlow;
+          offCtx.fillRect(0, 0, width, height);
+
+          // Expanding optical pulse ring on Complete
+          if (stateIdx === 2 && pulseProg < 1) {
+            const pAlpha = (1 - pulseProg) * 0.55;
+            const expand = pulseProg * 42 * sc;
+            drawRoundedRect(offCtx, cx - halfW - expand, cy - baseHalfH - expand * 0.55, (halfW + expand) * 2, (baseHalfH + expand * 0.55) * 2, baseHalfH + expand * 0.55);
+            offCtx.strokeStyle = `rgba(56, 189, 248, ${pAlpha.toFixed(3)})`;
+            offCtx.lineWidth = (2.0 * (1 - pulseProg) + 0.5) * sc;
+            offCtx.stroke();
+          }
+
+          // Inner pill container background & liquid wave fill
+          const pillX = cx - halfW;
+          const pillY = cy - baseHalfH;
+          const pillW = halfW * 2;
+          const pillH = baseHalfH * 2;
+
+          offCtx.save();
+          drawRoundedRect(offCtx, pillX, pillY, pillW, pillH, baseHalfH);
+          offCtx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+          offCtx.fill();
+          offCtx.clip();
+
+          // Animated luminous sky-blue liquid wave progress fill during Syncing
+          if (stateIdx === 1) {
+            const fillW = pillW * syncProg;
+            const waveGrad = offCtx.createLinearGradient(pillX, cy, pillX + pillW, cy);
+            waveGrad.addColorStop(0, 'rgba(37, 99, 235, 0.20)');
+            waveGrad.addColorStop(0.6, 'rgba(56, 189, 248, 0.34)');
+            waveGrad.addColorStop(1, 'rgba(125, 211, 252, 0.48)');
+
+            offCtx.beginPath();
+            offCtx.moveTo(pillX, pillY + pillH);
+            offCtx.lineTo(pillX, pillY);
+            const edgeX = pillX + fillW;
+            for (let y = pillY; y <= pillY + pillH; y += 3 * sc) {
+              const wy = Math.sin((y / (12 * sc)) + p * TWO_PI * 4.0) * 5.5 * sc * Math.sin(syncProg * Math.PI);
+              offCtx.lineTo(edgeX + wy, y);
+            }
+            offCtx.lineTo(pillX, pillY + pillH);
+            offCtx.closePath();
+            offCtx.fillStyle = waveGrad;
+            offCtx.fill();
+          }
+
+          // Crisp inner typography & vector icons
+          const fontSz = Math.round(16.5 * sc);
+          offCtx.textBaseline = 'middle';
+
+          if (stateIdx === 0) {
+            // Deploy + upward arrow
+            const ix = cx - 34 * sc;
+            offCtx.strokeStyle = '#0b0c10';
+            offCtx.lineWidth = 2.1 * sc;
+            offCtx.lineCap = 'round';
+            offCtx.lineJoin = 'round';
+            offCtx.beginPath();
+            offCtx.moveTo(ix, cy + 6 * sc);
+            offCtx.lineTo(ix, cy - 6 * sc);
+            offCtx.moveTo(ix - 5 * sc, cy - 1 * sc);
+            offCtx.lineTo(ix, cy - 6 * sc);
+            offCtx.lineTo(ix + 5 * sc, cy - 1 * sc);
+            offCtx.stroke();
+
+            offCtx.font = `600 ${fontSz}px ${SANS_FONT}`;
+            offCtx.fillStyle = '#0b0c10';
+            offCtx.textAlign = 'left';
+            offCtx.fillText('Deploy', cx - 18 * sc, cy + 0.5 * sc);
+          } else if (stateIdx === 1) {
+            // Syncing · XX%
+            const pct = Math.round(syncProg * 100);
+            offCtx.font = `600 ${fontSz}px ${SANS_FONT}`;
+            offCtx.fillStyle = '#0b0c10';
+            offCtx.textAlign = 'left';
+            offCtx.fillText('Syncing', pillX + 26 * sc, cy + 0.5 * sc);
+
+            offCtx.font = `600 ${Math.round(14.5 * sc)}px ${MONO_FONT}`;
+            offCtx.fillStyle = '#2563eb';
+            offCtx.textAlign = 'right';
+            offCtx.fillText(`${pct}%`, pillX + pillW - 24 * sc, cy + 0.5 * sc);
+          } else {
+            // Complete + animated drawing sky-blue checkmark
+            const ix = cx - 42 * sc;
+            offCtx.strokeStyle = '#2563eb';
+            offCtx.lineWidth = 2.4 * sc;
+            offCtx.lineCap = 'round';
+            offCtx.lineJoin = 'round';
+            offCtx.beginPath();
+            const p1 = clamp(checkProg * 2.0, 0, 1);
+            const p2 = clamp(checkProg * 2.0 - 1.0, 0, 1);
+            offCtx.moveTo(ix - 5.5 * sc, cy + 0.5 * sc);
+            offCtx.lineTo(lerp(ix - 5.5 * sc, ix - 1.2 * sc, p1), lerp(cy + 0.5 * sc, cy + 5.0 * sc, p1));
+            if (p2 > 0) {
+              offCtx.lineTo(lerp(ix - 1.2 * sc, ix + 7.2 * sc, p2), lerp(cy + 5.0 * sc, cy - 5.2 * sc, p2));
+            }
+            offCtx.stroke();
+
+            offCtx.font = `600 ${fontSz}px ${SANS_FONT}`;
+            offCtx.fillStyle = '#0b0c10';
+            offCtx.textAlign = 'left';
+            offCtx.fillText('Complete', cx - 24 * sc, cy + 0.5 * sc);
+          }
+          offCtx.restore();
+
+          // Upload via texSubImage2D & render WebGL2 Liquid Glass Capsule
+          if (gl && program && dynTex) {
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, dynTex);
+            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, offCanvas);
+
+            gl.useProgram(program);
+            gl.bindVertexArray(vao);
+            gl.uniform1i(uTex, 0);
+            gl.uniform2f(uRes, width, height);
+            gl.uniform2f(uCenter, cx, cy);
+            gl.uniform2f(uHalfSize, halfW, baseHalfH);
+            gl.uniform2f(uLightDir, deterministic ? -0.62 : curLX, deterministic ? 0.78 : curLY);
+            gl.uniform1f(uLift, lift);
+            gl.uniform1f(uSheen, sheen);
+            gl.uniform1f(uScale, sc);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          }
+        }
+
+        return { canvas, resize, renderAt };
+      }
+
+      const instance = createCell5();
+
+      let lastMs = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+        lastMs = now;
+        phase = (phase + (dt * playbackSpeed) / duration) % 1;
+        instance.renderAt(phase, dt, false);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

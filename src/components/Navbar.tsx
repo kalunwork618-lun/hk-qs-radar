@@ -9,11 +9,18 @@ import { cn } from "@/lib/utils";
 import { SourceType } from "@/types/update";
 
 interface NavbarProps {
-  activeSource?: "home" | "all" | SourceType | "tenders" | "indices" | "detail";
+  activeSource?:
+    | "home"
+    | "all"
+    | SourceType
+    | "tenders"
+    | "indices"
+    | "liquid"
+    | "detail";
 }
 
 const NAV_TABS: Array<{
-  key: "home" | "all" | SourceType | "tenders" | "indices";
+  key: "home" | "all" | SourceType | "tenders" | "indices" | "liquid";
   label: string;
   mobileLabel: string;
   href: string;
@@ -40,9 +47,15 @@ const NAV_TABS: Array<{
   },
   {
     key: "indices",
-    label: "造價與薪金指數",
-    mobileLabel: "造價指數",
+    label: "造價指數",
+    mobileLabel: "造價",
     href: "/indices",
+  },
+  {
+    key: "liquid",
+    label: "Liquid Glass",
+    mobileLabel: "動效",
+    href: "/liquid-glass",
   },
 ];
 
@@ -81,7 +94,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#1E293B] bg-[#0B1120]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B1120]/85 shadow-[0_8px_30px_rgba(2,6,23,0.4)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Left: Crisp High-Contrast Logo Icon + Real Webfont Wordmark */}
           <Link
@@ -114,7 +127,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
           <div className="flex items-center gap-2">
             <nav
               aria-label="主導覽頁籤"
-              className="hidden items-center gap-1 rounded-xl border border-[#1E293B] bg-[#0F172A] p-1 md:flex"
+              className="hidden items-center gap-1 rounded-xl border border-white/10 bg-[#0F172A]/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] md:flex"
             >
               {NAV_TABS.map((tab) => {
                 const isActive = activeSource === tab.key;
@@ -124,9 +137,9 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                     href={tab.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all active:scale-[0.98]",
+                      "whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all active:scale-[0.98] lg:px-3",
                       isActive
-                        ? "border border-[#F59E0B]/30 bg-[#1E293B] font-semibold text-[#FBBF24] shadow-sm"
+                        ? "border border-[#F59E0B]/35 bg-[#1E293B] font-semibold text-[#FBBF24] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
                         : "border border-transparent text-slate-200 hover:bg-[#1E293B]/60 hover:text-white"
                     )}
                   >
@@ -142,10 +155,10 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
               onClick={() => setPaletteOpen(true)}
               aria-label="全站快捷搜尋 (⌘K)"
               title="全站快捷搜尋（快捷鍵 ⌘K 或 /）"
-              className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#1E293B] bg-[#0F172A] px-2.5 text-xs font-medium text-slate-300 transition-all hover:border-[#38BDF8]/60 hover:bg-[#1E293B] hover:text-white active:scale-[0.98] sm:px-3"
+              className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/10 bg-[#0F172A]/85 px-2.5 text-xs font-medium text-slate-300 transition-all hover:border-[#38BDF8]/60 hover:bg-[#1E293B] hover:text-white active:scale-[0.98] sm:px-3"
             >
               <Search className="h-3.5 w-3.5 text-[#38BDF8]" />
-              <span className="hidden lg:inline">快搜法規／標書</span>
+              <span className="hidden xl:inline">快搜法規／標書</span>
               <kbd className="hidden rounded border border-[#334155] bg-[#0B1120] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-400 sm:inline-block">
                 ⌘K
               </kbd>
@@ -160,7 +173,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
         {/* Mobile Navigation Row */}
         <nav
           aria-label="行動版主導覽頁籤"
-          className="grid grid-cols-6 gap-1 border-t border-[#1E293B] bg-[#0F172A] px-2 py-1.5 md:hidden"
+          className="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-white/10 bg-[#0F172A]/90 px-2 py-1.5 md:hidden"
         >
           {NAV_TABS.map((tab) => {
             const isActive = activeSource === tab.key;
@@ -170,7 +183,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                 href={tab.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "truncate rounded-md px-1 py-1.5 text-center text-[11px] font-medium transition-colors",
+                  "shrink-0 flex-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-center text-[11px] font-medium transition-colors",
                   isActive
                     ? "bg-[#1E293B] font-semibold text-[#FBBF24]"
                     : "text-slate-200 hover:text-white"

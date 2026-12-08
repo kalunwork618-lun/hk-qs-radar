@@ -82,7 +82,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
 
   return (
     <>
-      <header className="lg-specular-edge sticky top-0 z-40 border-b border-white/15 bg-[#070D19]/78 shadow-[0_12px_36px_-12px_rgba(2,6,23,0.58)] backdrop-blur-2xl [backdrop-filter:blur(24px)_saturate(185%)]">
+      <header className="lg-specular-edge sticky top-0 z-40 border-b border-white/15 bg-[#070D19]/85 shadow-[0_12px_36px_-12px_rgba(2,6,23,0.58)] backdrop-blur-2xl [backdrop-filter:blur(24px)_saturate(185%)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Left: Crisp High-Contrast Logo Icon + Real Webfont Wordmark */}
           <Link
@@ -127,7 +127,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                     className={cn(
                       "whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97]",
                       isActive
-                        ? "border border-[#FBBF24]/40 bg-gradient-to-b from-white/18 to-white/6 font-semibold text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_-4px_rgba(245,158,11,0.4)]"
+                        ? "border border-[#FBBF24]/40 bg-gradient-to-b from-white/20 to-white/5 font-semibold text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_-4px_rgba(245,158,11,0.4)]"
                         : "border border-transparent text-slate-200 hover:bg-white/10 hover:text-white"
                     )}
                   >
@@ -143,7 +143,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
               onClick={() => setPaletteOpen(true)}
               aria-label="全站快捷搜尋 (⌘K)"
               title="全站快捷搜尋（快捷鍵 ⌘K 或 /）"
-              className="lg-dark-pill inline-flex h-9 items-center gap-2 rounded-full px-3 text-xs font-medium text-slate-200 transition-all hover:border-[#38BDF8]/55 hover:bg-white/12 hover:text-white active:scale-[0.98]"
+              className="lg-dark-pill inline-flex h-9 items-center gap-2 rounded-full px-3 text-xs font-medium text-slate-200 transition-all hover:border-[#38BDF8]/55 hover:bg-white/15 hover:text-white active:scale-[0.98]"
             >
               <Search className="h-3.5 w-3.5 text-[#38BDF8]" />
               <span className="hidden lg:inline">快搜法規／標書</span>
@@ -161,7 +161,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
         {/* Mobile Navigation Row */}
         <nav
           aria-label="行動版主導覽頁籤"
-          className="grid grid-cols-6 gap-1 border-t border-white/10 bg-[#0B1222]/85 px-2 py-1.5 backdrop-blur-xl md:hidden"
+          className="grid grid-cols-6 gap-1 border-t border-white/10 bg-[#0B1222]/90 px-2 py-1.5 backdrop-blur-xl md:hidden"
         >
           {NAV_TABS.map((tab) => {
             const isActive = activeSource === tab.key;
@@ -173,7 +173,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                 className={cn(
                   "truncate rounded-full px-1 py-1.5 text-center text-[11px] font-medium transition-all",
                   isActive
-                    ? "border border-[#FBBF24]/35 bg-white/12 font-semibold text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                    ? "border border-[#FBBF24]/35 bg-white/15 font-semibold text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
                     : "text-slate-300 hover:text-white"
                 )}
               >

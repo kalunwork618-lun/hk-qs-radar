@@ -294,7 +294,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Header */}
-        <div className="flex items-center gap-3 border-b border-white/12 bg-white/[0.04] px-5 py-4 text-white">
+        <div className="flex items-center gap-3 border-b border-white/15 bg-white/[0.04] px-5 py-4 text-white">
           <Search className="h-4 w-4 shrink-0 text-[#FBBF24]" />
           <input
             ref={inputRef}
@@ -361,7 +361,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       onClick={() => navigateTo(item.href)}
                       className={`flex w-full items-start justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all ${
                         isActive
-                          ? "border-[#FBBF24]/40 bg-gradient-to-r from-white/14 via-white/10 to-sky-400/12 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
+                          ? "border-[#FBBF24]/40 bg-gradient-to-r from-white/15 via-white/10 to-sky-400/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
                           : "border-transparent text-slate-200 hover:bg-white/[0.06]"
                       }`}
                     >

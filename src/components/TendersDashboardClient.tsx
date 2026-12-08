@@ -359,7 +359,7 @@ export function TendersDashboardClient({
           </div>
 
           {/* Obsidian Liquid Glass Notice-Type Segmented Tab Switcher */}
-          <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-4">
+          <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
             <div
               role="tablist"
               aria-label="切換招標公告類型"

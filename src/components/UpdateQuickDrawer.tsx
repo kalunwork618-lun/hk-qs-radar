@@ -104,11 +104,11 @@ export function UpdateQuickDrawer({
       onClick={onClose}
     >
       <div
-        className="animate-drawer-in flex h-full w-full max-w-2xl flex-col border-l border-white/60 bg-[#EEF4FB]/88 shadow-2xl backdrop-blur-2xl"
+        className="animate-drawer-in flex h-full w-full max-w-2xl flex-col border-l border-white/60 bg-[#EEF4FB]/90 shadow-2xl backdrop-blur-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Victoria Harbour Obsidian Glass Header */}
-        <div className="lg-specular-edge flex items-center justify-between gap-2 border-b border-white/15 bg-[#070D19]/92 px-5 py-3.5 text-white backdrop-blur-xl">
+        <div className="lg-specular-edge flex items-center justify-between gap-2 border-b border-white/15 bg-[#070D19]/95 px-5 py-3.5 text-white backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold text-[#FBBF24]">
               {update.ref_no}

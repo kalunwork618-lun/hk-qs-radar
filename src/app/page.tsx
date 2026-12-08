@@ -56,7 +56,7 @@ export default async function LandingPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-16 h-80 w-80 rounded-full bg-[#F59E0B]/12 blur-[120px]"
+          className="pointer-events-none absolute right-0 top-16 h-80 w-80 rounded-full bg-[#F59E0B]/15 blur-[120px]"
         />
         <div
           aria-hidden="true"
@@ -99,7 +99,7 @@ export default async function LandingPage() {
 
               <Link
                 href="/tenders"
-                className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-[#BAE6FD] transition-all hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-white/12 hover:text-white active:scale-[0.98]"
+                className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-[#BAE6FD] transition-all hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-white/15 hover:text-white active:scale-[0.98]"
               >
                 <MapIcon className="h-4 w-4 text-[#38BDF8]" />
                 <span>開啟公務招標 3D 地圖</span>
@@ -107,7 +107,7 @@ export default async function LandingPage() {
 
               <Link
                 href="/indices"
-                className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-slate-200 transition-all hover:-translate-y-0.5 hover:border-[#FBBF24]/50 hover:bg-white/12 hover:text-[#FDE68A] active:scale-[0.98]"
+                className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-slate-200 transition-all hover:-translate-y-0.5 hover:border-[#FBBF24]/50 hover:bg-white/15 hover:text-[#FDE68A] active:scale-[0.98]"
               >
                 <LineChart className="h-4 w-4 text-[#FBBF24]" />
                 <span>造價與日薪指數</span>
@@ -146,7 +146,7 @@ export default async function LandingPage() {
           {/* Right: Real Live Pulse Preview Card in Frosted Liquid Glass */}
           <div className="lg:col-span-5">
             <div className="lg-dark-surface lg-specular-edge rounded-3xl p-5">
-              <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
+              <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_8px_#10B981]" />
                   <span className="text-xs font-bold tracking-wide text-white">
@@ -197,7 +197,7 @@ export default async function LandingPage() {
                 ))}
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-white/12 pt-3">
+              <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3">
                 <span className="text-[11px] text-slate-400">
                   每日 HKT 08:00 自動抓取並比對 Baseline
                 </span>

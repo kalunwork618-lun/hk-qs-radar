@@ -199,7 +199,13 @@ export function UpdateQuickDrawer({
                   ? "DEVB 發展局"
                   : update.department}
               </Badge>
-              <Badge variant="secondary">{update.doc_type}</Badge>
+              <Badge variant="secondary">
+                {update.source_type === "news"
+                  ? update.trades.includes("工程中標") || update.ref_no.startsWith("AWARD-")
+                    ? "工程中標"
+                    : "重點工程"
+                  : update.doc_type}
+              </Badge>
               <Badge
                 variant={
                   update.change_type === "revised" ? "revised" : "newItem"

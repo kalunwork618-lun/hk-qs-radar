@@ -16,7 +16,7 @@ import { UpdateQuickDrawer } from "@/components/UpdateQuickDrawer";
 import { useReadingState } from "@/lib/useReadingState";
 import { SourceType, UpdateRecord } from "@/types/update";
 
-type NewsFocusFilter = "all" | "awards" | "major" | "now" | "hk01";
+type NewsFocusFilter = "all" | "awards" | "major";
 
 interface RadarFeedClientProps {
   updates: UpdateRecord[];
@@ -43,15 +43,11 @@ export function RadarFeedClient({
   const newsCounts = useMemo(() => {
     let awards = 0;
     let major = 0;
-    let now = 0;
-    let hk01 = 0;
     for (const u of newsItems) {
       if (isContractAwardUpdate(u)) awards += 1;
       else major += 1;
-      if (u.doc_type === "Now 新聞") now += 1;
-      if (u.doc_type === "香港01") hk01 += 1;
     }
-    return { all: newsItems.length, awards, major, now, hk01 };
+    return { all: newsItems.length, awards, major };
   }, [newsItems]);
 
   const showNewsFocusPills = activeSource !== "government" && newsItems.length > 0;
@@ -74,8 +70,6 @@ export function RadarFeedClient({
         if (u.source_type !== "news") return false;
         if (newsFocus === "awards" && !isContractAwardUpdate(u)) return false;
         if (newsFocus === "major" && isContractAwardUpdate(u)) return false;
-        if (newsFocus === "now" && u.doc_type !== "Now 新聞") return false;
-        if (newsFocus === "hk01" && u.doc_type !== "香港01") return false;
       }
       return true;
     });
@@ -107,11 +101,9 @@ export function RadarFeedClient({
     count: number;
     icon?: "trophy" | "news";
   }> = [
-    { key: "all", label: activeSource === "news" ? "全部精選" : "全部情報", count: activeSource === "news" ? newsCounts.all : updates.length },
+    { key: "all", label: activeSource === "news" ? "全部新聞" : "全部情報", count: activeSource === "news" ? newsCounts.all : updates.length },
     { key: "awards", label: "工程中標", count: newsCounts.awards, icon: "trophy" },
     { key: "major", label: "重點工程", count: newsCounts.major, icon: "news" },
-    { key: "now", label: "Now 新聞", count: newsCounts.now },
-    { key: "hk01", label: "香港01", count: newsCounts.hk01 },
   ];
 
   return (

@@ -84,8 +84,8 @@ export function UpdateCard({
                 ? "BD 屋宇署"
                 : update.department === "DEVB"
                 ? "DEVB 發展局"
-                : update.source_type === "news" && update.doc_type
-                ? `新聞 · ${update.doc_type}`
+                : update.source_type === "news"
+                ? "新聞"
                 : update.department}
             </Badge>
 

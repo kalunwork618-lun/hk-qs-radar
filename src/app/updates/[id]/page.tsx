@@ -161,7 +161,13 @@ export default async function UpdateDetailPage({
               <Badge variant="outline" className="font-mono font-bold text-[#0B1120]">
                 {update.ref_no}
               </Badge>
-              <Badge variant="secondary">{update.doc_type}</Badge>
+              <Badge variant="secondary">
+                {update.source_type === "news"
+                  ? update.trades.includes("工程中標") || update.ref_no.startsWith("AWARD-")
+                    ? "工程中標"
+                    : "重點工程"
+                  : update.doc_type}
+              </Badge>
               <Badge variant={update.change_type === "revised" ? "revised" : "newItem"}>
                 {update.change_type === "revised" ? "修訂項目" : "新增項目"}
               </Badge>

@@ -55,7 +55,7 @@ export default async function RadarPage({ searchParams }: RadarPageProps) {
                 香港工程法規、技術通告與建造業新聞
               </h1>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                自動追蹤屋宇署（BD PNAP / PNRC）、發展局（DEVB TC(W)），並精選 Now 新聞、香港01、RTHK 重點工程及工程中標情報，提煉標書單價、VO 追溯力及 Preliminaries 風險分析。
+                自動追蹤屋宇署（BD PNAP / PNRC）、發展局（DEVB TC(W)），並精選香港重點工程及工程中標新聞，提煉標書單價、VO 追溯力及 Preliminaries 風險分析。
               </p>
             </div>
             <Link

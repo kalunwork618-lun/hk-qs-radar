@@ -2,8 +2,8 @@ name: HK QS Radar Daily Pipeline
 
 on:
   schedule:
-    # Daily at 08:00 HKT (00:00 UTC)
-    - cron: "0 0 * * *"
+    # Daily at 06:00 HKT (22:00 UTC)
+    - cron: "0 22 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -68,3 +68,11 @@ jobs:
             git commit -m "chore(data): daily HK QS Radar update ($(date -u +'%Y-%m-%d'))"
             git push
           fi
+
+      - name: Sync live public works tenders, forecasts & cost indices
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          curl -fsSL -X POST "https://hk-qs-radar.vercel.app/api/sync" \
+            -H "Content-Type: application/json" \
+            -d '{"mode":"live","targets":["tenders","forecasts","indices"]}' \
+            --max-time 35 > /dev/null || echo "Live /api/sync ping skipped (will auto-sync on Vercel cron)"

@@ -185,7 +185,7 @@ export default async function LandingPage() {
 
               <div className="mt-4 flex items-center justify-between border-t border-white/80 pt-3">
                 <span className="text-[11px] text-slate-600">
-                  每日 HKT 08:00 自動抓取並比對 Baseline
+                  每日 HKT 06:00 全站自動同步最新情報、招標與指數
                 </span>
                 <Link
                   href="/radar"

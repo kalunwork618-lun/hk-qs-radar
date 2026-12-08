@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Briefcase, CalendarClock, RefreshCw } from "lucide-react";
 import { HarmonicWaveBackdrop } from "@/components/HarmonicWaveBackdrop";
 import { HongKongTenderMap } from "@/components/HongKongTenderMap";
-import { IndexTrendChart } from "@/components/IndexTrendChart";
 import { KpiStrip } from "@/components/KpiStrip";
 import { Navbar } from "@/components/Navbar";
 import { SyncLogPanel } from "@/components/SyncLogPanel";
@@ -13,9 +12,7 @@ import { TenderRadarTable } from "@/components/TenderRadarTable";
 import { computeTenderSummary, filterAndSortTenders } from "@/lib/filters";
 import { formatDateTimeHK } from "@/lib/format";
 import {
-  CostIndexSeries,
   DataSourceMode,
-  IndicesApiResponse,
   SyncApiResponse,
   SyncRunLog,
   TenderFilterParams,
@@ -26,9 +23,6 @@ import {
 
 interface TendersDashboardClientProps {
   initialTenders: TenderItem[];
-  initialIndices: CostIndexSeries[];
-  initialMonths: string[];
-  initialIndexSummary: IndicesApiResponse["summary"];
   initialSyncLogs: SyncRunLog[];
   initialLastSyncAt: string;
 }
@@ -93,17 +87,10 @@ function buildExportUrl(
 
 export function TendersDashboardClient({
   initialTenders,
-  initialIndices,
-  initialMonths,
-  initialIndexSummary,
   initialSyncLogs,
   initialLastSyncAt,
 }: TendersDashboardClientProps) {
   const [tenders, setTenders] = useState<TenderItem[]>(initialTenders);
-  const [indices, setIndices] = useState<CostIndexSeries[]>(initialIndices);
-  const [months, setMonths] = useState<string[]>(initialMonths);
-  const [indexSummary, setIndexSummary] =
-    useState<IndicesApiResponse["summary"]>(initialIndexSummary);
   const [syncLogs, setSyncLogs] = useState<SyncRunLog[]>(initialSyncLogs);
   const [lastSyncAt, setLastSyncAt] = useState<string>(initialLastSyncAt);
 
@@ -202,7 +189,6 @@ export function TendersDashboardClient({
         method: "POST",
       });
       if (res.status === 404) {
-        // Live-synced tender may live on a separate serverless instance; keep local optimistic state
         return;
       }
       if (!res.ok) {
@@ -234,7 +220,7 @@ export function TendersDashboardClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode,
-          targets: ["tenders", "forecasts", "indices"],
+          targets: ["tenders", "forecasts"],
         }),
       });
 
@@ -261,42 +247,17 @@ export function TendersDashboardClient({
         }
       }
 
-      if (syncPayload.indices && syncPayload.indices.length > 0) {
-        const nextIndices = syncPayload.indices;
-        setIndices(nextIndices);
-        setMonths(nextIndices[0]?.points.map((p) => p.month) ?? []);
-        const bpi = nextIndices.find((s) => s.id === "archsd-bpi");
-        const rebar = nextIndices.find((s) => s.id === "csd-e052-rebar");
-        const barBender = nextIndices.find((s) => s.id === "cic-wage-barbender");
-        setIndexSummary({
-          archsdBpiLatest: bpi?.latestValue ?? 0,
-          archsdBpiYoyPct: bpi?.yoyChangePct ?? 0,
-          rebarLatest: rebar?.latestValue ?? 0,
-          rebarYoyPct: rebar?.yoyChangePct ?? 0,
-          barBenderWageLatest: barBender?.latestValue ?? 0,
-          barBenderWageYoyPct: barBender?.yoyChangePct ?? 0,
-        });
-      } else {
-        const indicesRes = await fetch("/api/indices", { cache: "no-store" });
-        if (indicesRes.ok) {
-          const iData = (await indicesRes.json()) as IndicesApiResponse;
-          setIndices(iData.series);
-          setMonths(iData.months);
-          setIndexSummary(iData.summary);
-        }
-      }
-
       setSyncLogs(syncPayload.logs);
       setLastSyncAt(syncPayload.lastSyncAt);
 
       const latest = syncPayload.latestRun;
       if (latest) {
         setNotice(
-          `同步完成 (${latest.runId})：更新 ${latest.tendersSynced} 份現正招標、${
+          `同步完成 (${latest.runId})：更新 ${latest.tendersSynced} 份現正招標及 ${
             latest.forecastsSynced ?? 0
-          } 項招標預報及 ${latest.indicesSynced} 組造價指數（Live ${
-            latest.liveSuccessCount
-          } / Fallback ${latest.fallbackCount}，耗時 ${latest.durationMs}ms）。`
+          } 項招標預報（Live ${latest.liveSuccessCount} / Fallback ${
+            latest.fallbackCount
+          }，耗時 ${latest.durationMs}ms）。`
         );
       }
     } catch {
@@ -335,10 +296,10 @@ export function TendersDashboardClient({
           <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-lg font-bold tracking-tight text-[#0F172A] sm:text-2xl">
-                公務工程招標、預報與造價指數雷達
+                公務工程招標與 3D 地圖雷達
               </h1>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                同步追蹤香港七大工務部門（ArchSD / DevB / HA / DSD / CEDD / HyD / WSD）現正招標公告及未來 4 季招標預報，結合地政總署 3D 地圖與 C&amp;SD / BPI / 工人日薪指數。
+                同步追蹤香港七大工務部門（ArchSD / DevB / HA / DSD / CEDD / HyD / WSD）現正招標公告及未來 4 季招標預報，結合地政總署 3D 地圖精準工地定位與工地範圍高亮（每日 06:00 HKT 自動更新）。
               </p>
             </div>
 
@@ -353,7 +314,7 @@ export function TendersDashboardClient({
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-60"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-                {isSyncing ? "同步中..." : "即時同步招標、預報與指數"}
+                {isSyncing ? "同步中..." : "即時同步招標與預報"}
               </button>
             </div>
           </div>
@@ -442,7 +403,6 @@ export function TendersDashboardClient({
 
         <KpiStrip
           tenderSummary={tenderSummary}
-          indexSummary={indexSummary}
           activeTab={activeTab}
           forecastImminentCount={forecastImminentCount}
           activeClosingSoon={filters.status === "Closing Soon"}
@@ -502,8 +462,6 @@ export function TendersDashboardClient({
           exportUrlJson={exportUrlJson}
         />
 
-        <IndexTrendChart series={indices} months={months} />
-
         <SyncLogPanel
           logs={syncLogs}
           lastSyncAt={lastSyncAt}
@@ -515,7 +473,7 @@ export function TendersDashboardClient({
       <footer className="mt-12 border-t border-white/80 bg-white/50 text-slate-600 backdrop-blur-2xl md:pb-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs sm:flex-row sm:px-6">
           <span className="font-semibold text-[#0F172A]">
-            HKQS <span className="text-[#D97706]">Pulse</span>｜港測脈搏 · ArchSD / DevB / HA / DSD / CEDD / HyD / WSD 及 C&amp;SD / BPI / 工人日薪指數
+            HKQS <span className="text-[#D97706]">Pulse</span>｜港測脈搏 · ArchSD / DevB / HA / DSD / CEDD / HyD / WSD 公務招標雷達
           </span>
           <span className="text-slate-500">以上資料僅供參考，請以政府官方招標公告及招標預報為準</span>
         </div>

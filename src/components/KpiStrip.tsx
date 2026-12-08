@@ -6,18 +6,12 @@ import {
   Briefcase,
   Check,
   DollarSign,
-  TrendingUp,
 } from "lucide-react";
 import { formatHKDMillions } from "@/lib/format";
-import {
-  IndicesApiResponse,
-  TenderNoticeType,
-  TenderSummaryKpi,
-} from "@/types/radar";
+import { TenderNoticeType, TenderSummaryKpi } from "@/types/radar";
 
 interface KpiStripProps {
   tenderSummary: TenderSummaryKpi;
-  indexSummary: IndicesApiResponse["summary"];
   activeTab?: TenderNoticeType;
   forecastImminentCount?: number;
   activeClosingSoon?: boolean;
@@ -30,7 +24,6 @@ interface KpiStripProps {
 
 export function KpiStrip({
   tenderSummary,
-  indexSummary,
   activeTab = "current",
   forecastImminentCount = 0,
   activeClosingSoon = false,
@@ -40,13 +33,12 @@ export function KpiStrip({
   onQuickFilterForecastImminent,
   onQuickFilterBookmarked,
 }: KpiStripProps) {
-  const bpiUp = indexSummary.archsdBpiYoyPct >= 0;
   const isForecast = activeTab === "forecast";
 
   return (
     <section
-      aria-label="關鍵績效指標總覽"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+      aria-label="招標關鍵績效指標總覽"
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
     >
       <div className="lg-card lg-card-interactive rounded-2xl border-t-4 border-t-[#0B1120] p-4">
         <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
@@ -224,31 +216,6 @@ export function KpiStrip({
             </p>
           </>
         )}
-      </div>
-
-      <div className="lg-dark-surface lg-specular-edge lg-card-interactive rounded-2xl border-t-4 border-t-[#D97706] p-4 text-[#0F172A]">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
-          <span>ArchSD BPI 投標指數</span>
-          <TrendingUp className="h-4 w-4 text-[#D97706]" />
-        </div>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-bold tracking-tight text-[#B45309]">
-            {indexSummary.archsdBpiLatest.toLocaleString("en-HK")}
-          </span>
-          <span
-            className={`tabular-nums rounded-full px-2 py-0.5 text-xs font-semibold ${
-              bpiUp
-                ? "bg-rose-100/85 text-rose-700"
-                : "bg-emerald-100/85 text-emerald-700"
-            }`}
-          >
-            {bpiUp ? "+" : ""}
-            {indexSummary.archsdBpiYoyPct}% YoY
-          </span>
-        </div>
-        <p className="mt-1.5 text-xs text-slate-600">
-          鋼筋 HK${indexSummary.rebarLatest.toLocaleString("en-HK")}/t
-        </p>
       </div>
     </section>
   );

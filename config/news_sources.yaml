@@ -97,7 +97,7 @@ news_sources:
       - "site safety"
       - "industrial building"
     schedule: "daily"
-    enabled: true
+    enabled: false
 
   - id: google_news_hk_construction
     name: "香港主流媒體聚合（建造業、招標與承建商）"

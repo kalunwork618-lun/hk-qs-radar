@@ -101,15 +101,17 @@ export function HarmonicWaveBackdrop({
           const dist = Math.hypot(dx, dy);
           const glow = Math.max(0, 1 - dist * 2.2);
 
-          const depthAlpha = Math.max(0.08, 1 - v * 0.65);
-          const radius = Math.max(0.8, (1.65 - v * 0.75) * scale + glow * 1.15);
-          const alpha = Math.min(0.88, depthAlpha * (0.28 + glow * 0.52));
+          const depthAlpha = Math.max(0.1, 1 - v * 0.62);
+          const radius = Math.max(0.9, (1.8 - v * 0.7) * scale + glow * 1.2);
+          const alpha = Math.min(0.75, depthAlpha * (0.26 + glow * 0.48));
 
-          // Gold accent near pointer halo, sapphire optical field elsewhere
-          if (glow > 0.36) {
-            ctx.fillStyle = `rgba(251, 191, 36, ${alpha.toFixed(3)})`;
+          // Warm amber-gold near pointer halo, sapphire/indigo elsewhere for light glass canvas
+          if (glow > 0.34) {
+            ctx.fillStyle = `rgba(217, 119, 6, ${alpha.toFixed(3)})`;
+          } else if ((c + r) % 3 === 0) {
+            ctx.fillStyle = `rgba(99, 102, 241, ${(alpha * 0.78).toFixed(3)})`;
           } else {
-            ctx.fillStyle = `rgba(56, 189, 248, ${(alpha * 0.85).toFixed(3)})`;
+            ctx.fillStyle = `rgba(2, 132, 199, ${(alpha * 0.85).toFixed(3)})`;
           }
 
           ctx.beginPath();

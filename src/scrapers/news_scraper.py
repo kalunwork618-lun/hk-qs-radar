@@ -160,13 +160,19 @@ CONSTRUCTION_SIGNAL_KEYWORDS = (
 )
 
 
+_CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
 def is_construction_relevant(
     title: str,
     summary: str,
     keywords: List[str],
     exclude_keywords: List[str],
+    require_chinese: bool = True,
 ) -> bool:
     """Ensure scraped news is genuinely about HK construction, QS, tenders, or infrastructure."""
+    if require_chinese and len(_CJK_CHAR_RE.findall(title)) < 4:
+        return False
     combined = f"{title} {summary}".lower()
     title_lower = title.lower()
     for bad in exclude_keywords:

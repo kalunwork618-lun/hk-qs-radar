@@ -97,23 +97,23 @@ export function UpdateQuickDrawer({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-[#070D19]/55 backdrop-blur-md"
+      className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-slate-900/35 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-drawer-title"
       onClick={onClose}
     >
       <div
-        className="animate-drawer-in lg-dark-surface flex h-full w-full max-w-2xl flex-col border-l border-white/25 text-slate-100"
+        className="animate-drawer-in lg-dark-surface flex h-full w-full max-w-2xl flex-col border-l border-white/90 text-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Sticky Victoria Harbour Obsidian Glass Header */}
-        <div className="lg-specular-edge flex items-center justify-between gap-2 border-b border-white/15 bg-[#0B1026]/85 px-5 py-3.5 text-white backdrop-blur-xl">
+        {/* Sticky Daylight Crystal Glass Header */}
+        <div className="lg-specular-edge flex items-center justify-between gap-2 border-b border-white/80 bg-white/75 px-5 py-3.5 text-[#0F172A] backdrop-blur-2xl">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-[#FBBF24]">
+            <span className="font-mono text-xs font-bold text-[#B45309]">
               {update.ref_no}
             </span>
-            <span className="text-xs text-slate-400 tabular-nums">
+            <span className="text-xs text-slate-500 tabular-nums">
               · {currentIndex + 1} / {totalCount}
             </span>
           </div>
@@ -125,7 +125,7 @@ export function UpdateQuickDrawer({
               disabled={!canPrev}
               aria-label="上一則更新"
               title="上一則 (←)"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#1E293B] bg-[#0F172A] text-slate-200 transition-colors hover:border-[#38BDF8] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/85 bg-white/75 text-slate-700 shadow-sm transition-colors hover:border-[#0284C7] hover:bg-white hover:text-[#0F172A] disabled:cursor-not-allowed disabled:opacity-35"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -135,7 +135,7 @@ export function UpdateQuickDrawer({
               disabled={!canNext}
               aria-label="下一則更新"
               title="下一則 (→)"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#1E293B] bg-[#0F172A] text-slate-200 transition-colors hover:border-[#38BDF8] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/85 bg-white/75 text-slate-700 shadow-sm transition-colors hover:border-[#0284C7] hover:bg-white hover:text-[#0F172A] disabled:cursor-not-allowed disabled:opacity-35"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -143,9 +143,9 @@ export function UpdateQuickDrawer({
             <Link
               href={`/updates/${encodeURIComponent(update.id)}`}
               title="以完整頁面開啟"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#1E293B] bg-[#0F172A] px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#38BDF8] hover:text-white"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/85 bg-white/75 px-2.5 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:border-[#0284C7] hover:bg-white hover:text-[#0F172A]"
             >
-              <Maximize2 className="h-3.5 w-3.5 text-[#38BDF8]" />
+              <Maximize2 className="h-3.5 w-3.5 text-[#0284C7]" />
               <span className="hidden sm:inline">完整頁面</span>
             </Link>
 
@@ -153,7 +153,7 @@ export function UpdateQuickDrawer({
               type="button"
               onClick={onClose}
               aria-label="關閉快速預覽"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-[#1E293B] hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-white/80 hover:text-[#0F172A]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -248,8 +248,8 @@ export function UpdateQuickDrawer({
           </div>
 
           {/* Card 1: Plain Summary */}
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="flex items-center gap-2 bg-[#0B1120] px-4 py-2.5 text-sm font-bold text-white">
+          <div className="overflow-hidden rounded-xl border border-white/85 bg-white/75 shadow-sm backdrop-blur-md">
+            <div className="flex items-center gap-2 border-b border-white/80 bg-gradient-to-r from-sky-100/80 via-white/80 to-amber-100/70 px-4 py-2.5 text-sm font-bold text-[#0F172A]">
               <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F59E0B] text-[#0B1120]">
                 <Sparkles className="h-3.5 w-3.5" />
               </span>
@@ -262,7 +262,7 @@ export function UpdateQuickDrawer({
 
           {/* Cards 2-4: Practical QS Impact Cards */}
           <div className="space-y-3">
-            <div className="rounded-xl border border-slate-200 border-t-4 border-t-[#0284C7] bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-white/85 border-t-4 border-t-[#0284C7] bg-white/75 p-4 shadow-sm backdrop-blur-md">
               <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B1120]">
                 <Calculator className="h-4 w-4 text-[#0284C7]" />
                 標書報價影響
@@ -272,7 +272,7 @@ export function UpdateQuickDrawer({
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 border-t-4 border-t-indigo-600 bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-white/85 border-t-4 border-t-indigo-600 bg-white/75 p-4 shadow-sm backdrop-blur-md">
               <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B1120]">
                 <Scale className="h-4 w-4 text-indigo-600" />
                 現有合約與 VO 影響
@@ -282,7 +282,7 @@ export function UpdateQuickDrawer({
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 border-t-4 border-t-[#F59E0B] bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-white/85 border-t-4 border-t-[#F59E0B] bg-white/75 p-4 shadow-sm backdrop-blur-md">
               <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B1120]">
                 <HardHat className="h-4 w-4 text-[#D97706]" />
                 地盤 Preliminaries 與分判風險
@@ -294,7 +294,7 @@ export function UpdateQuickDrawer({
           </div>
 
           {/* Citations */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="rounded-xl border border-white/85 bg-white/60 p-4 backdrop-blur-md">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
               <BookOpenCheck className="h-3.5 w-3.5 text-[#0284C7]" />
               原文引用與條文依據 (Citations)
@@ -308,7 +308,7 @@ export function UpdateQuickDrawer({
         </div>
 
         {/* Sticky Bottom Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/80 bg-white/75 px-5 py-3.5 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <button
               type="button"

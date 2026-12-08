@@ -7,16 +7,16 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-white/25 bg-white/15 text-white",
-        secondary: "border-white/15 bg-white/10 text-slate-200",
-        outline: "border-white/20 bg-white/5 text-slate-200",
-        bd: "border-cyan-400/40 bg-cyan-400/15 text-cyan-200",
-        devb: "border-violet-400/40 bg-violet-500/20 text-violet-200",
-        news: "border-emerald-400/40 bg-emerald-500/15 text-emerald-200",
-        revised: "border-amber-400/40 bg-amber-500/15 text-amber-200",
-        newItem: "border-cyan-300/45 bg-cyan-400/20 text-cyan-100",
-        warning: "border-amber-400/50 bg-amber-500/20 text-amber-200",
-        urgent: "border-rose-400/50 bg-rose-500/20 text-rose-200",
+        default: "border-white/80 bg-[#0F172A]/85 text-white shadow-sm",
+        secondary: "border-white/80 bg-white/60 text-slate-700",
+        outline: "border-slate-300/70 bg-white/50 text-slate-700",
+        bd: "border-sky-300/80 bg-sky-100/70 text-sky-900",
+        devb: "border-indigo-300/80 bg-indigo-100/70 text-indigo-900",
+        news: "border-emerald-300/80 bg-emerald-100/70 text-emerald-900",
+        revised: "border-amber-300/80 bg-amber-100/75 text-amber-900",
+        newItem: "border-sky-400/70 bg-[#0F172A]/90 text-[#FDE68A]",
+        warning: "border-amber-400/80 bg-amber-100/85 text-amber-950",
+        urgent: "border-rose-300/80 bg-rose-100/80 text-rose-800",
       },
     },
     defaultVariants: {

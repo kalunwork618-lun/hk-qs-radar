@@ -80,7 +80,7 @@ const QUICK_NAV_ITEMS: PaletteEntry[] = [
     key: "nav-news",
     group: "quick",
     title: "香港工程新聞精選",
-    subtitle: "RTHK / SCMP / 港媒建造業重點新聞",
+    subtitle: "RTHK / 香港01 / 港媒中文建造業重點新聞",
     badge: "導覽",
     href: "/radar?source=news",
   },
@@ -283,19 +283,19 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-start justify-center bg-[#0B1120]/70 px-4 pt-[10vh] backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-50 flex items-start justify-center bg-slate-900/35 px-4 pt-[10vh] backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label="全站快捷搜尋"
       onClick={onClose}
     >
       <div
-        className="animate-modal-in lg-dark-surface lg-specular-edge w-full max-w-2xl overflow-hidden rounded-3xl text-slate-100"
+        className="animate-modal-in lg-dark-surface lg-specular-edge w-full max-w-2xl overflow-hidden rounded-3xl text-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Header */}
-        <div className="flex items-center gap-3 border-b border-white/15 bg-white/[0.04] px-5 py-4 text-white">
-          <Search className="h-4 w-4 shrink-0 text-[#FBBF24]" />
+        <div className="flex items-center gap-3 border-b border-white/80 bg-white/55 px-5 py-4 text-[#0F172A]">
+          <Search className="h-4 w-4 shrink-0 text-[#0284C7]" />
           <input
             ref={inputRef}
             id="global-command-search-input"
@@ -303,14 +303,14 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜尋法規編號 (如 APP-78、TC(W))、工種、新聞或公務招標..."
-            className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-sm text-[#0F172A] placeholder:text-slate-500 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="清除搜尋文字"
-              className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+              className="rounded-lg p-1 text-slate-500 transition-colors hover:bg-white/80 hover:text-[#0F172A]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -318,7 +318,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           <button
             type="button"
             onClick={onClose}
-            className="hidden rounded-lg border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-300 transition-colors hover:border-white/30 hover:text-white sm:inline-block"
+            className="hidden rounded-lg border border-white/85 bg-white/75 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600 transition-colors hover:border-slate-300 hover:text-[#0F172A] sm:inline-block"
           >
             ESC
           </button>
@@ -327,15 +327,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         {/* Results List */}
         <div className="max-h-[58vh] overflow-y-auto p-2.5">
           {loading && !loaded ? (
-            <div className="px-4 py-8 text-center text-xs text-slate-400">
+            <div className="px-4 py-8 text-center text-xs text-slate-500">
               正在載入法規與招標索引...
             </div>
           ) : results.length === 0 ? (
             <div className="px-4 py-10 text-center">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-[#0F172A]">
                 找不到與「{query}」相符的項目
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-600">
                 試試搜尋「PNAP」、「消防」、「NEC4」、「啟德」或「ArchSD」
               </p>
               <button
@@ -343,7 +343,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 onClick={() =>
                   navigateTo(`/radar?q=${encodeURIComponent(query.trim())}`)
                 }
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_8px_20px_-6px_rgba(245,158,11,0.5)] transition-all hover:brightness-110"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_8px_20px_-6px_rgba(245,158,11,0.45)] transition-all hover:brightness-110"
               >
                 前往情報雷達全文搜尋「{query.trim()}」
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -361,20 +361,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       onClick={() => navigateTo(item.href)}
                       className={`flex w-full items-start justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all ${
                         isActive
-                          ? "border-[#FBBF24]/40 bg-gradient-to-r from-white/15 via-white/10 to-sky-400/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
-                          : "border-transparent text-slate-200 hover:bg-white/[0.06]"
+                          ? "border-white bg-white/85 text-[#0F172A] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_6px_18px_-8px_rgba(2,132,199,0.28)]"
+                          : "border-transparent text-slate-800 hover:bg-white/55"
                       }`}
                     >
                       <div className="flex min-w-0 items-start gap-2.5">
                         <span
                           className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border ${
                             isActive
-                              ? "border-[#FBBF24]/40 bg-[#F59E0B]/20 text-[#FDE68A]"
+                              ? "border-sky-300/80 bg-sky-100/90 text-[#0284C7]"
                               : item.group === "update"
-                              ? "border-sky-400/25 bg-sky-400/10 text-[#7DD3FC]"
+                              ? "border-sky-200/80 bg-sky-50/80 text-[#0369A1]"
                               : item.group === "tender"
-                              ? "border-amber-400/25 bg-amber-400/10 text-[#FCD34D]"
-                              : "border-white/15 bg-white/[0.06] text-slate-300"
+                              ? "border-amber-200/80 bg-amber-50/80 text-[#B45309]"
+                              : "border-white/80 bg-white/70 text-slate-600"
                           }`}
                         >
                           {item.group === "update" ? (
@@ -395,8 +395,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                             <span
                               className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                                 isActive
-                                  ? "bg-[#38BDF8]/20 text-[#7DD3FC]"
-                                  : "bg-white/10 text-slate-300"
+                                  ? "bg-sky-100/90 text-[#0369A1]"
+                                  : "bg-white/75 text-slate-600"
                               }`}
                             >
                               {item.badge}
@@ -407,7 +407,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           </div>
                           <p
                             className={`mt-0.5 line-clamp-1 text-[11px] ${
-                              isActive ? "text-slate-200" : "text-slate-400"
+                              isActive ? "text-slate-700" : "text-slate-500"
                             }`}
                           >
                             {item.subtitle}
@@ -419,7 +419,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         {item.meta && (
                           <span
                             className={`hidden font-mono text-[11px] tabular-nums sm:inline ${
-                              isActive ? "text-[#FBBF24]" : "text-slate-400"
+                              isActive ? "font-semibold text-[#B45309]" : "text-slate-500"
                             }`}
                           >
                             {item.meta}
@@ -427,7 +427,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         )}
                         <CornerDownLeft
                           className={`h-3.5 w-3.5 ${
-                            isActive ? "text-[#FBBF24]" : "text-transparent"
+                            isActive ? "text-[#0284C7]" : "text-transparent"
                           }`}
                         />
                       </div>
@@ -440,28 +440,28 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         </div>
 
         {/* Keyboard Hints Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-5 py-2.5 text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/80 bg-white/50 px-5 py-2.5 text-[11px] text-slate-600">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-200">
+              <kbd className="rounded border border-slate-200/80 bg-white/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
                 ↑↓
               </kbd>
               選擇
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-200">
+              <kbd className="rounded border border-slate-200/80 bg-white/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
                 Enter
               </kbd>
               開啟
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-200">
+              <kbd className="rounded border border-slate-200/80 bg-white/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
                 Esc
               </kbd>
               關閉
             </span>
           </div>
-          <span className="font-mono text-[10px] text-slate-400">
+          <span className="font-mono text-[10px] text-slate-500">
             HKQS Pulse 光學快搜索引（法規＋招標）
           </span>
         </div>

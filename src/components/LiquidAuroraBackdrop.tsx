@@ -1,42 +1,42 @@
 "use client";
 
 /**
- * Full-viewport Liquid Glass Aurora Light Field (#0B1026 Midnight Sapphire +
- * #7C5CFF Aurora Violet + #22D3EE Optical Cyan + #F59E0B HKQS Pulse Gold).
- * Sits fixed behind all pages so every frosted glass card visibly refracts
- * luminous color depth with genuine Apple iOS 26 / Glassmorphism optics.
+ * Full-viewport Daylight Liquid Glass Aurora Light Field.
+ * Saturated pastel-jewel Sky Azure (#38BDF8), Iridescent Lavender (#818CF8),
+ * Champagne Gold (#FBBF24), and Glacier Mint (#2DD4BF) orbs over cool alabaster
+ * sky (#DCE8FA) so every translucent white crystal card visibly refracts color.
  */
 export function LiquidAuroraBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0B1026]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#DCE8FA]"
     >
-      {/* Base midnight sapphire gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#14204A_0%,_#0B1026_55%,_#060919_100%)]" />
+      {/* Luminous daylight pearl-sky base gradient */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#EFF6FF_0%,_#DCE8FA_52%,_#E5ECFA_100%)]" />
 
-      {/* Vibrant Aurora Violet orb (top-left) */}
-      <div className="lg-aurora-orb-1 absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-[#7C5CFF]/30 blur-[125px]" />
+      {/* Vivid Glacier Cyan light pool (top-left) */}
+      <div className="lg-aurora-orb-1 absolute -left-24 -top-20 h-[560px] w-[560px] rounded-full bg-[#38BDF8]/40 blur-[115px]" />
 
-      {/* Optical Cyan orb (top-right) */}
-      <div className="lg-aurora-orb-2 absolute -right-24 top-20 h-[500px] w-[500px] rounded-full bg-[#22D3EE]/25 blur-[130px]" />
+      {/* Iridescent Periwinkle-Violet ribbon (top-right) */}
+      <div className="lg-aurora-orb-2 absolute -right-24 top-12 h-[540px] w-[540px] rounded-full bg-[#818CF8]/35 blur-[120px]" />
 
-      {/* Victoria Harbour Sapphire orb (center) */}
-      <div className="lg-aurora-orb-3 absolute left-1/3 top-[42%] h-[540px] w-[620px] rounded-full bg-[#2563EB]/25 blur-[140px]" />
+      {/* Warm Champagne-Gold sunbeam pool (upper-center / mid-right) */}
+      <div className="lg-aurora-orb-3 absolute left-[42%] top-[32%] h-[500px] w-[560px] rounded-full bg-[#FBBF24]/30 blur-[125px]" />
 
-      {/* Warm Pulse Gold caustic orb (lower-left) */}
-      <div className="lg-aurora-orb-2 absolute -left-16 bottom-12 h-[420px] w-[420px] rounded-full bg-[#F59E0B]/20 blur-[130px]" />
+      {/* Glacier Mint-Cyan light pool (lower-left) */}
+      <div className="lg-aurora-orb-2 absolute -left-16 bottom-10 h-[480px] w-[500px] rounded-full bg-[#2DD4BF]/25 blur-[120px]" />
 
-      {/* Violet-Cyan ribbon orb (bottom-right) */}
-      <div className="lg-aurora-orb-1 absolute -right-16 -bottom-24 h-[480px] w-[520px] rounded-full bg-[#7C5CFF]/25 blur-[135px]" />
+      {/* Soft Sapphire-Violet light pool (bottom-right) */}
+      <div className="lg-aurora-orb-1 absolute -right-20 -bottom-24 h-[520px] w-[540px] rounded-full bg-[#60A5FA]/35 blur-[125px]" />
 
-      {/* Subtle architectural hairline coordinate grid for glass refraction cues */}
+      {/* Crisp subtle architectural dot matrix to heighten optical refraction cues */}
       <div
-        className="absolute inset-0 opacity-[0.14]"
+        className="absolute inset-0 opacity-[0.22]"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(148, 163, 184, 0.55) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+            "radial-gradient(rgba(30, 58, 138, 0.22) 1px, transparent 1px)",
+          backgroundSize: "30px 30px",
         }}
       />
     </div>

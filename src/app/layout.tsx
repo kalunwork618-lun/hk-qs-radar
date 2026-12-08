@@ -46,7 +46,7 @@ export default function RootLayout({
       lang="zh-Hant-HK"
       className={`${inter.variable} ${notoSansTc.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="relative min-h-screen bg-[#0B1026] font-sans text-slate-100 antialiased selection:bg-[#22D3EE]/30 selection:text-white">
+      <body className="relative min-h-screen bg-[#DCE8FA] font-sans text-slate-900 antialiased selection:bg-[#0284C7]/20 selection:text-[#0F172A]">
         <LiquidAuroraBackdrop />
         {children}
       </body>

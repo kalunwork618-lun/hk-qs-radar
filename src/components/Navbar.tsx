@@ -82,7 +82,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
 
   return (
     <>
-      <header className="lg-specular-edge sticky top-0 z-40 border-b border-white/15 bg-[#070D19]/85 shadow-[0_12px_36px_-12px_rgba(2,6,23,0.58)] backdrop-blur-2xl [backdrop-filter:blur(24px)_saturate(185%)]">
+      <header className="lg-specular-edge sticky top-0 z-40 border-b border-white/85 bg-white/55 shadow-[0_14px_38px_-16px_rgba(30,58,138,0.18)] backdrop-blur-2xl [backdrop-filter:blur(26px)_saturate(215%)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Left: Crisp High-Contrast Logo Icon + Real Webfont Wordmark */}
           <Link
@@ -93,29 +93,29 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
             <img
               src="/favicon.svg?v=2"
               alt="HKQS Pulse｜港測脈搏"
-              className="h-11 w-11 shrink-0 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.34)] ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-[1.03] sm:h-12 sm:w-12"
+              className="h-11 w-11 shrink-0 rounded-xl shadow-[0_8px_20px_-6px_rgba(2,132,199,0.4)] ring-1 ring-white/80 transition-transform duration-200 group-hover:scale-[1.03] sm:h-12 sm:w-12"
             />
 
             <div className="leading-none">
-              <div className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
-                HKQS <span className="text-[#FBBF24]">Pulse</span>
+              <div className="text-lg font-extrabold tracking-tight text-[#0F172A] sm:text-xl">
+                HKQS <span className="text-[#D97706]">Pulse</span>
               </div>
-              <div className="mt-1.5 hidden border-t border-white/15 pt-1 text-[11px] font-medium tracking-wide text-slate-300 sm:block">
-                <span className="font-semibold text-white">港測脈搏</span>
-                <span className="mx-1.5 text-slate-500">｜</span>
+              <div className="mt-1.5 hidden border-t border-slate-300/60 pt-1 text-[11px] font-medium tracking-wide text-slate-600 sm:block">
+                <span className="font-semibold text-[#0F172A]">港測脈搏</span>
+                <span className="mx-1.5 text-slate-400">｜</span>
                 <span>香港工程法規與造價情報雷達</span>
               </div>
-              <div className="mt-1 text-[11px] font-semibold tracking-wider text-slate-200 sm:hidden">
+              <div className="mt-1 text-[11px] font-semibold tracking-wider text-slate-700 sm:hidden">
                 港測脈搏
               </div>
             </div>
           </Link>
 
-          {/* Right: Frosted Glass Segmented Navigation Capsule + Optical Specular Search Trigger */}
+          {/* Right: Frosted Crystal Segmented Navigation Capsule + Optical Specular Search Trigger */}
           <div className="flex items-center gap-2">
             <nav
               aria-label="主導覽頁籤"
-              className="hidden items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl md:flex"
+              className="lg-segment-track hidden items-center gap-1 rounded-full p-1 md:flex"
             >
               {NAV_TABS.map((tab) => {
                 const isActive = activeSource === tab.key;
@@ -127,8 +127,8 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                     className={cn(
                       "whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97]",
                       isActive
-                        ? "border border-[#FBBF24]/40 bg-gradient-to-b from-white/20 to-white/5 font-semibold text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_-4px_rgba(245,158,11,0.4)]"
-                        : "border border-transparent text-slate-200 hover:bg-white/10 hover:text-white"
+                        ? "border border-white bg-white/90 font-semibold text-[#0F172A] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_6px_16px_-6px_rgba(30,58,138,0.22)]"
+                        : "border border-transparent text-slate-700 hover:bg-white/60 hover:text-[#0F172A]"
                     )}
                   >
                     {tab.label}
@@ -143,11 +143,11 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
               onClick={() => setPaletteOpen(true)}
               aria-label="全站快捷搜尋 (⌘K)"
               title="全站快捷搜尋（快捷鍵 ⌘K 或 /）"
-              className="lg-dark-pill inline-flex h-9 items-center gap-2 rounded-full px-3 text-xs font-medium text-slate-200 transition-all hover:border-[#38BDF8]/55 hover:bg-white/15 hover:text-white active:scale-[0.98]"
+              className="lg-dark-pill inline-flex h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-slate-700 transition-all hover:border-[#0284C7]/60 hover:bg-white/85 hover:text-[#0F172A] active:scale-[0.98]"
             >
-              <Search className="h-3.5 w-3.5 text-[#38BDF8]" />
+              <Search className="h-3.5 w-3.5 text-[#0284C7]" />
               <span className="hidden lg:inline">快搜法規／標書</span>
-              <kbd className="hidden rounded-md border border-white/15 bg-black/35 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-200 sm:inline-block">
+              <kbd className="hidden rounded-md border border-slate-200/80 bg-white/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#0284C7] sm:inline-block">
                 ⌘K
               </kbd>
             </button>
@@ -161,7 +161,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
         {/* Mobile Navigation Row */}
         <nav
           aria-label="行動版主導覽頁籤"
-          className="grid grid-cols-6 gap-1 border-t border-white/10 bg-[#0B1222]/90 px-2 py-1.5 backdrop-blur-xl md:hidden"
+          className="grid grid-cols-6 gap-1 border-t border-white/75 bg-white/65 px-2 py-1.5 backdrop-blur-xl md:hidden"
         >
           {NAV_TABS.map((tab) => {
             const isActive = activeSource === tab.key;
@@ -173,8 +173,8 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                 className={cn(
                   "truncate rounded-full px-1 py-1.5 text-center text-[11px] font-medium transition-all",
                   isActive
-                    ? "border border-[#FBBF24]/35 bg-white/15 font-semibold text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
-                    : "text-slate-300 hover:text-white"
+                    ? "border border-white bg-white/95 font-semibold text-[#0F172A] shadow-sm"
+                    : "text-slate-600 hover:text-[#0F172A]"
                 )}
               >
                 {tab.mobileLabel}

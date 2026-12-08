@@ -328,29 +328,29 @@ export function TendersDashboardClient({
       <Navbar activeSource="tenders" />
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-        {/* Page Header + Sync Trigger — Obsidian Liquid Glass Banner */}
-        <div className="lg-obsidian-banner lg-specular-edge relative overflow-hidden rounded-3xl px-5 py-6 text-white sm:px-7">
+        {/* Page Header + Sync Trigger — Daylight Crystal Liquid Glass Banner */}
+        <div className="lg-obsidian-banner lg-specular-edge relative overflow-hidden rounded-3xl px-5 py-6 text-[#0F172A] sm:px-7">
           <HarmonicWaveBackdrop density="banner" className="opacity-55" />
 
           <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-2xl">
+              <h1 className="text-lg font-bold tracking-tight text-[#0F172A] sm:text-2xl">
                 公務工程招標、預報與造價指數雷達
               </h1>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
                 同步追蹤香港七大工務部門（ArchSD / DevB / HA / DSD / CEDD / HyD / WSD）現正招標公告及未來 4 季招標預報，結合地政總署 3D 地圖與 C&amp;SD / BPI / 工人日薪指數。
               </p>
             </div>
 
             <div className="flex items-center gap-3 self-start sm:self-auto">
-              <span className="lg-dark-pill rounded-full px-3 py-1 text-xs text-slate-300 tabular-nums">
+              <span className="lg-dark-pill rounded-full px-3 py-1 text-xs font-medium text-slate-700 tabular-nums">
                 更新：{formatDateTimeHK(lastSyncAt)}
               </span>
               <button
                 type="button"
                 disabled={isSyncing}
                 onClick={() => handleTriggerSync("live")}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(245,158,11,0.5)] transition-all hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-60"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-60"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
                 {isSyncing ? "同步中..." : "即時同步招標、預報與指數"}
@@ -358,12 +358,12 @@ export function TendersDashboardClient({
             </div>
           </div>
 
-          {/* Obsidian Liquid Glass Notice-Type Segmented Tab Switcher */}
-          <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
+          {/* Daylight Crystal Liquid Glass Notice-Type Segmented Tab Switcher */}
+          <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/80 pt-4">
             <div
               role="tablist"
               aria-label="切換招標公告類型"
-              className="inline-flex flex-wrap rounded-full border border-white/15 bg-white/[0.06] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl"
+              className="lg-segment-track inline-flex flex-wrap rounded-full p-1"
             >
               <button
                 id="tab-current-tenders"
@@ -373,8 +373,8 @@ export function TendersDashboardClient({
                 onClick={() => handleSwitchTab("current")}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all ${
                   activeTab === "current"
-                    ? "bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] text-[#070D19] shadow-[0_6px_18px_-4px_rgba(245,158,11,0.55)]"
-                    : "text-slate-300 hover:bg-white/10 hover:text-white"
+                    ? "bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] text-[#070D19] shadow-[0_6px_18px_-4px_rgba(217,119,6,0.45)]"
+                    : "text-slate-700 hover:bg-white/70 hover:text-[#0F172A]"
                 }`}
               >
                 <Briefcase className="h-3.5 w-3.5" />
@@ -383,7 +383,7 @@ export function TendersDashboardClient({
                   className={`rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums ${
                     activeTab === "current"
                       ? "bg-[#070D19]/15 text-[#070D19]"
-                      : "bg-white/10 text-slate-200"
+                      : "bg-white/75 text-slate-700"
                   }`}
                 >
                   {tenderSummary.currentCount}
@@ -398,8 +398,8 @@ export function TendersDashboardClient({
                 onClick={() => handleSwitchTab("forecast")}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all ${
                   activeTab === "forecast"
-                    ? "bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] text-[#070D19] shadow-[0_6px_18px_-4px_rgba(245,158,11,0.55)]"
-                    : "text-slate-300 hover:bg-white/10 hover:text-white"
+                    ? "bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] text-[#070D19] shadow-[0_6px_18px_-4px_rgba(217,119,6,0.45)]"
+                    : "text-slate-700 hover:bg-white/70 hover:text-[#0F172A]"
                 }`}
               >
                 <CalendarClock className="h-3.5 w-3.5" />
@@ -408,7 +408,7 @@ export function TendersDashboardClient({
                   className={`rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums ${
                     activeTab === "forecast"
                       ? "bg-[#070D19]/15 text-[#070D19]"
-                      : "bg-white/10 text-slate-200"
+                      : "bg-white/75 text-slate-700"
                   }`}
                 >
                   {tenderSummary.forecastCount}
@@ -416,7 +416,7 @@ export function TendersDashboardClient({
               </button>
             </div>
 
-            <span className="text-[11px] text-slate-300">
+            <span className="text-[11px] text-slate-600">
               {activeTab === "forecast"
                 ? "來源：發展局每季工程招標預報 (2026 Q4–2027 Q3) 及房委會半年招標預報"
                 : "來源：ArchSD / CEDD / DSD / HyD / WSD / HA / DevB 官方現正及近期招標數據"}
@@ -512,12 +512,12 @@ export function TendersDashboardClient({
         />
       </main>
 
-      <footer className="mt-12 border-t border-white/10 bg-[#070D19]/95 text-slate-300 backdrop-blur-xl md:pb-16">
+      <footer className="mt-12 border-t border-white/80 bg-white/50 text-slate-600 backdrop-blur-2xl md:pb-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs sm:flex-row sm:px-6">
-          <span className="font-medium text-slate-200">
-            HKQS <span className="text-[#FBBF24]">Pulse</span>｜港測脈搏 · ArchSD / DevB / HA / DSD / CEDD / HyD / WSD 及 C&amp;SD / BPI / 工人日薪指數
+          <span className="font-semibold text-[#0F172A]">
+            HKQS <span className="text-[#D97706]">Pulse</span>｜港測脈搏 · ArchSD / DevB / HA / DSD / CEDD / HyD / WSD 及 C&amp;SD / BPI / 工人日薪指數
           </span>
-          <span className="text-slate-400">以上資料僅供參考，請以政府官方招標公告及招標預報為準</span>
+          <span className="text-slate-500">以上資料僅供參考，請以政府官方招標公告及招標預報為準</span>
         </div>
       </footer>
 

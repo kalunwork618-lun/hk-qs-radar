@@ -342,15 +342,15 @@ export function IndicesDashboardClient({
   };
 
   return (
-    <div className="min-h-screen text-slate-100 md:pb-20">
+    <div className="min-h-screen text-slate-900 md:pb-20">
       <Navbar activeSource="indices" />
 
-      {/* Transparent Liquid Glass Hero over Global Aurora Backdrop */}
-      <section className="relative isolate overflow-hidden border-b border-white/15 text-white">
-        <HarmonicWaveBackdrop density="banner" className="opacity-65" />
+      {/* Transparent Light Liquid Glass Hero over Global Daylight Aurora Backdrop */}
+      <section className="relative isolate overflow-hidden border-b border-white/75 text-[#0F172A]">
+        <HarmonicWaveBackdrop density="banner" className="opacity-70" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.14),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(56,189,248,0.12),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(251,191,36,0.16),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(56,189,248,0.18),transparent_55%)]"
         />
         <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -358,32 +358,32 @@ export function IndicesDashboardClient({
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <Link
                   href="/tenders"
-                  className="lg-dark-pill inline-flex items-center gap-1 rounded-full px-3 py-1 font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/60 hover:text-white"
+                  className="lg-dark-pill inline-flex items-center gap-1 rounded-full px-3 py-1 font-medium text-slate-700 transition-colors hover:border-[#0284C7]/60 hover:bg-white/85 hover:text-[#0F172A]"
                 >
                   <ArrowLeft className="h-3 w-3" />
                   招標雷達
                 </Link>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3 py-1 font-semibold text-[#FDE68A] backdrop-blur-md">
-                  <TrendingUp className="h-3.5 w-3.5 text-[#FBBF24]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/80 bg-amber-100/75 px-3 py-1 font-semibold text-amber-900 backdrop-blur-md">
+                  <TrendingUp className="h-3.5 w-3.5 text-[#D97706]" />
                   詳細版 · 官方開放數據即時對接
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] text-emerald-200 backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34D399]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-emerald-100/75 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-800 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.55)]" />
                   {liveCount > 0 ? `Live ${liveCount}/${indices.length} 組` : `核驗基準 ${indices.length} 組`}
                 </span>
               </div>
 
-              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
                 12 個月物料價格、造價指數與工人每日薪金走勢
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">
                 專為香港工料測量師（QS）整理：整合建築署{" "}
-                <strong className="font-semibold text-[#FBBF24]">BWTPI / BSTPI 投標價格指數</strong>、政府統計處{" "}
-                <strong className="font-semibold text-sky-300">表 615-21002（建築材料成本指數）</strong>、
-                <strong className="font-semibold text-emerald-300">表 615-21001（公營工程工資指數）</strong>及{" "}
-                <strong className="font-semibold text-emerald-300">表 220-20001（每月 10 大工種平均日薪）</strong>。
+                <strong className="font-semibold text-[#B45309]">BWTPI / BSTPI 投標價格指數</strong>、政府統計處{" "}
+                <strong className="font-semibold text-[#0369A1]">表 615-21002（建築材料成本指數）</strong>、
+                <strong className="font-semibold text-emerald-700">表 615-21001（公營工程工資指數）</strong>及{" "}
+                <strong className="font-semibold text-emerald-700">表 220-20001（每月 10 大工種平均日薪）</strong>。
               </p>
-              <p className="mt-2 font-mono text-[11px] text-slate-400">
+              <p className="mt-2 font-mono text-[11px] text-slate-600">
                 最後同步時間：{formatDateTimeHK(lastSyncAt)} · 最新統計期：{fullMonths[fullMonths.length - 1] ?? "-"}
               </p>
             </div>
@@ -393,7 +393,7 @@ export function IndicesDashboardClient({
                 type="button"
                 onClick={() => void handleTriggerSync()}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-5 py-2.5 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(245,158,11,0.5)] transition-all hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-5 py-2.5 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.98] disabled:opacity-60"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
                 {isSyncing ? "正在同步官方數據..." : "即時同步 C&SD / ArchSD"}
@@ -402,9 +402,9 @@ export function IndicesDashboardClient({
               <button
                 type="button"
                 onClick={handleDownloadCsv}
-                className="lg-dark-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-slate-200 transition-all hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:text-white active:scale-[0.98]"
+                className="lg-dark-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition-all hover:-translate-y-0.5 hover:border-[#0284C7]/60 hover:bg-white/85 active:scale-[0.98]"
               >
-                <Download className="h-3.5 w-3.5 text-[#38BDF8]" />
+                <Download className="h-3.5 w-3.5 text-[#0284C7]" />
                 匯出 12 個月 CSV
               </button>
             </div>
@@ -413,7 +413,7 @@ export function IndicesDashboardClient({
           {notice && (
             <div
               role="status"
-              className="mt-4 rounded-2xl border border-sky-400/35 bg-sky-500/15 px-4 py-2.5 text-xs text-sky-100 backdrop-blur-md"
+              className="lg-card-sky mt-4 rounded-2xl px-4 py-2.5 text-xs font-medium text-sky-950"
             >
               {notice}
             </div>
@@ -473,12 +473,12 @@ export function IndicesDashboardClient({
         <section
           id="what-is-bpi"
           aria-label="BPI 投標價格指數與工料薪金指數解說"
-          className="lg-obsidian-banner lg-specular-edge rounded-3xl p-5 text-white sm:p-6"
+          className="lg-obsidian-banner lg-specular-edge rounded-3xl p-5 text-[#0F172A] sm:p-6"
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#FBBF24]" />
-              <h2 className="text-base font-bold text-white">
+              <BookOpen className="h-4 w-4 text-[#D97706]" />
+              <h2 className="text-base font-bold text-[#0F172A]">
                 QS 速讀：BPI 投標指數係咩？同物料／工人薪金指數有咩分別？
               </h2>
             </div>
@@ -486,7 +486,7 @@ export function IndicesDashboardClient({
               href="https://www.archsd.gov.hk/tc/reports/building-works-tender-price-index.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] hover:underline"
             >
               建築署 BWTPI 官方說明
               <ExternalLink className="h-3 w-3" />
@@ -494,45 +494,45 @@ export function IndicesDashboardClient({
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-3">
-            <div className="rounded-xl border border-amber-400/25 bg-white/[0.04] p-4">
-              <div className="text-xs font-bold text-[#FBBF24]">
+            <div className="lg-pill-light rounded-2xl border-t-4 border-t-[#F59E0B] p-4">
+              <div className="text-xs font-bold text-[#B45309]">
                 1. 建築署投標價格指數 (BWTPI / 俗稱 BPI)
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
                 全稱 <strong>Building Works Tender Price Index</strong>，由建築署按季編製（基期{" "}
-                <span className="font-mono text-amber-200">1970 Q1 = 100</span>），量度香港公營新建築工程（不包括屋宇設備）嘅<strong>實際中標價水平</strong>。它同時反映工料成本、市場競爭激烈程度及承建商利潤／風險溢價；機電工程則另睇{" "}
-                <strong>BSTPI</strong>（<span className="font-mono text-amber-200">1989 Q4 = 100</span>）。
+                <span className="font-mono font-semibold text-[#B45309]">1970 Q1 = 100</span>），量度香港公營新建築工程（不包括屋宇設備）嘅<strong>實際中標價水平</strong>。它同時反映工料成本、市場競爭激烈程度及承建商利潤／風險溢價；機電工程則另睇{" "}
+                <strong>BSTPI</strong>（<span className="font-mono font-semibold text-[#B45309]">1989 Q4 = 100</span>）。
               </p>
-              <p className="mt-2 text-[11px] text-amber-200/90">
+              <p className="mt-2 text-[11px] font-medium text-amber-800">
                 QS 用途：舊項目每平方米單價換算今日估算、核對回標價水平。
               </p>
             </div>
 
-            <div className="rounded-xl border border-emerald-400/25 bg-white/[0.04] p-4">
-              <div className="text-xs font-bold text-emerald-300">
+            <div className="lg-pill-light rounded-2xl border-t-4 border-t-[#10B981] p-4">
+              <div className="text-xs font-bold text-emerald-700">
                 2. 工人每日薪金 &amp; 工資成本指數 (C&amp;SD)
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
                 政府統計處每月根據總承建商申報公布：
                 <strong>表 220-20001</strong> 提供 39 個公營建築工種（紮鐵、釘板、落石屎、電工、水喉、雜工等）<strong>實際平均日薪（HK$/日）</strong>；
                 <strong>表 615-21001</strong> 則彙編為「綜合工資指數」（分建築合約／土木合約，基期{" "}
-                <span className="font-mono text-emerald-200">2021年4月 = 100</span>）。
+                <span className="font-mono font-semibold text-emerald-700">2021年4月 = 100</span>）。
               </p>
-              <p className="mt-2 text-[11px] text-emerald-200/90">
+              <p className="mt-2 text-[11px] font-medium text-emerald-800">
                 QS 用途：人工單價拆解（Rate Build-up）、VO / Star Rate 審核、CPF 價格波動調整。
               </p>
             </div>
 
-            <div className="rounded-xl border border-sky-400/25 bg-white/[0.04] p-4">
-              <div className="text-xs font-bold text-sky-300">
+            <div className="lg-pill-light rounded-2xl border-t-4 border-t-[#0284C7] p-4">
+              <div className="text-xs font-bold text-[#0369A1]">
                 3. 建築材料成本指數 (C&amp;SD 表 615-21002)
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
                 按月追蹤公營建築工程主要材料（鋼筋、波特蘭水泥、預拌混凝土、柴油、銅喉、瀝青、玻璃、鍍鋅軟鋼等）嘅投入成本指數（基期{" "}
-                <span className="font-mono text-sky-200">2021年4月 = 100</span>，預拌混凝土基期為{" "}
-                <span className="font-mono text-sky-200">2025年4月 = 100</span>）。反映上游材料通脹，未必即時等於投標市價。
+                <span className="font-mono font-semibold text-[#0369A1]">2021年4月 = 100</span>，預拌混凝土基期為{" "}
+                <span className="font-mono font-semibold text-[#0369A1]">2025年4月 = 100</span>）。反映上游材料通脹，未必即時等於投標市價。
               </p>
-              <p className="mt-2 text-[11px] text-sky-200/90">
+              <p className="mt-2 text-[11px] font-medium text-sky-800">
                 QS 用途：追蹤鋼筋／銅喉／柴油波動、公營合約 CPF 調整公式核對。
               </p>
             </div>
@@ -840,18 +840,18 @@ export function IndicesDashboardClient({
 
         {/* Search bar for detailed 12-month tables */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <Layers className="h-4 w-4 text-[#FBBF24]" />
+          <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
+            <Layers className="h-4 w-4 text-[#D97706]" />
             <span>12 個月詳細數據表（橫向可滑動查看逐月數值）</span>
           </div>
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
             <input
               type="search"
               value={tableQuery}
               onChange={(e) => setTableQuery(e.target.value)}
               placeholder="篩選工種或材料（如 紮鐵、電工、鋼筋）"
-              className="w-full rounded-full border border-white/20 bg-[#070B1E]/65 py-2 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-400 backdrop-blur-xl focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/25"
+              className="w-full rounded-full border border-white/85 bg-white/65 py-2 pl-8 pr-3 text-xs text-slate-900 shadow-sm placeholder:text-slate-500 backdrop-blur-xl focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25"
             />
           </div>
         </div>
@@ -862,7 +862,7 @@ export function IndicesDashboardClient({
           aria-label="每月建築工人每日薪金與工資成本指數明細表"
           className="lg-card overflow-hidden rounded-3xl"
         >
-          <div className="flex flex-col gap-1 border-b border-white/60 bg-white/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1 border-b border-white/75 bg-white/45 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
                 <HardHat className="h-4 w-4 text-emerald-600" />
@@ -870,7 +870,7 @@ export function IndicesDashboardClient({
                   每月工人每日薪金指數與平均日薪走勢（C&amp;SD 表 615-21001 &amp; 表 220-20001）
                 </h2>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-600">
                 涵蓋建築／土木綜合工資指數及 10 大主要建築工種每月總承建商申報平均每日工資（港元/日）
               </p>
             </div>
@@ -894,7 +894,7 @@ export function IndicesDashboardClient({
           aria-label="建築物料成本指數與 ArchSD 投標指數 12 個月明細表"
           className="lg-card overflow-hidden rounded-3xl"
         >
-          <div className="flex flex-col gap-1 border-b border-white/60 bg-white/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1 border-b border-white/75 bg-white/45 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-[#D97706]" />
@@ -902,7 +902,7 @@ export function IndicesDashboardClient({
                   ArchSD 投標價格指數（BPI / BSTPI）與建築物料成本指數 12 個月明細（表 615-21002）
                 </h2>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-600">
                 建築署按季投標價格指數（已對齊月度時間軸）及政府統計處 8 大主要公營建築材料月度成本指數
               </p>
             </div>
@@ -938,27 +938,27 @@ function KpiHeroCard({
   accent: "amber" | "emerald" | "sky" | "blue";
 }) {
   const isUp = yoyPct >= 0;
-  const accentRing =
+  const accentBorder =
     accent === "amber"
-      ? "border-[#F59E0B]/40"
+      ? "border-t-[#F59E0B]"
       : accent === "emerald"
-      ? "border-emerald-400/35"
+      ? "border-t-[#10B981]"
       : accent === "sky"
-      ? "border-sky-400/35"
-      : "border-blue-400/35";
+      ? "border-t-[#0284C7]"
+      : "border-t-indigo-500";
 
   return (
-    <div className={`lg-dark-pill rounded-2xl p-4 ${accentRing}`}>
-      <div className="text-[11px] font-medium text-slate-300">{label}</div>
+    <div className={`lg-card lg-card-interactive rounded-2xl border-t-4 p-4 ${accentBorder}`}>
+      <div className="text-[11px] font-semibold text-slate-600">{label}</div>
       <div className="mt-2 flex items-baseline justify-between gap-2">
-        <span className="font-mono text-xl font-extrabold tracking-tight text-white">
+        <span className="font-mono text-xl font-extrabold tracking-tight text-[#0F172A]">
           {value}
         </span>
         <span
           className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-mono text-[11px] font-bold ${
             isUp
-              ? "bg-rose-500/15 text-rose-300"
-              : "bg-emerald-500/15 text-emerald-300"
+              ? "bg-rose-100/85 text-rose-700"
+              : "bg-emerald-100/85 text-emerald-700"
           }`}
         >
           {isUp ? (
@@ -970,7 +970,7 @@ function KpiHeroCard({
           {yoyPct.toFixed(1)}%
         </span>
       </div>
-      <div className="mt-1.5 truncate text-[11px] text-slate-400">{sub}</div>
+      <div className="mt-1.5 truncate text-[11px] text-slate-600">{sub}</div>
     </div>
   );
 }

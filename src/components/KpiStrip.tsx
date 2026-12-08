@@ -226,27 +226,27 @@ export function KpiStrip({
         )}
       </div>
 
-      <div className="lg-dark-surface lg-specular-edge lg-card-interactive rounded-2xl p-4 text-white">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
+      <div className="lg-dark-surface lg-specular-edge lg-card-interactive rounded-2xl border-t-4 border-t-[#D97706] p-4 text-[#0F172A]">
+        <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
           <span>ArchSD BPI 投標指數</span>
-          <TrendingUp className="h-4 w-4 text-[#FBBF24]" />
+          <TrendingUp className="h-4 w-4 text-[#D97706]" />
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-bold tracking-tight text-[#FBBF24]">
+          <span className="tabular-nums text-2xl font-bold tracking-tight text-[#B45309]">
             {indexSummary.archsdBpiLatest.toLocaleString("en-HK")}
           </span>
           <span
             className={`tabular-nums rounded-full px-2 py-0.5 text-xs font-semibold ${
               bpiUp
-                ? "bg-rose-500/20 text-rose-300"
-                : "bg-emerald-500/20 text-emerald-300"
+                ? "bg-rose-100/85 text-rose-700"
+                : "bg-emerald-100/85 text-emerald-700"
             }`}
           >
             {bpiUp ? "+" : ""}
             {indexSummary.archsdBpiYoyPct}% YoY
           </span>
         </div>
-        <p className="mt-1.5 text-xs text-slate-400">
+        <p className="mt-1.5 text-xs text-slate-600">
           鋼筋 HK${indexSummary.rebarLatest.toLocaleString("en-HK")}/t
         </p>
       </div>

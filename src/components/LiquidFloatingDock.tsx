@@ -57,21 +57,21 @@ export function LiquidFloatingDock({
               className={cn(
                 "group relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95",
                 active
-                  ? "border border-[#FBBF24]/40 bg-gradient-to-b from-white/20 to-white/5 text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_16px_-6px_rgba(251,191,36,0.45)]"
-                  : "border border-transparent text-slate-300 hover:bg-white/10 hover:text-white"
+                  ? "border border-white bg-white/90 text-[#0F172A] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_6px_18px_-6px_rgba(2,132,199,0.3)]"
+                  : "border border-transparent text-slate-700 hover:bg-white/65 hover:text-[#0F172A]"
               )}
             >
               <Icon
                 className={cn(
                   "h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110",
-                  active ? "text-[#FBBF24]" : "text-sky-300/80 group-hover:text-sky-200"
+                  active ? "text-[#0284C7]" : "text-slate-500 group-hover:text-[#0284C7]"
                 )}
               />
               <span>{item.label}</span>
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-0.5 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full bg-[#FBBF24] shadow-[0_0_8px_#FBBF24]"
+                  className="absolute -bottom-0.5 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#6366F1] shadow-[0_0_8px_rgba(2,132,199,0.55)]"
                 />
               )}
             </Link>
@@ -80,18 +80,18 @@ export function LiquidFloatingDock({
 
         <span
           aria-hidden="true"
-          className="mx-1 h-5 w-px bg-gradient-to-b from-transparent via-white/25 to-transparent"
+          className="mx-1 h-5 w-px bg-gradient-to-b from-transparent via-slate-400/40 to-transparent"
         />
 
         <button
           type="button"
           onClick={onOpenSearch}
           title="開啟全站光學指令欄 (⌘K)"
-          className="group inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-400/15 px-3.5 py-2 text-xs font-semibold text-sky-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/60 hover:bg-sky-400/25 hover:text-white active:scale-95"
+          className="group inline-flex items-center gap-1.5 rounded-full border border-sky-300/75 bg-sky-500/15 px-3.5 py-2 text-xs font-semibold text-[#0369A1] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:bg-sky-500/20 hover:text-[#0F172A] active:scale-95"
         >
-          <Search className="h-3.5 w-3.5 text-[#38BDF8] transition-transform duration-200 group-hover:scale-110" />
+          <Search className="h-3.5 w-3.5 text-[#0284C7] transition-transform duration-200 group-hover:scale-110" />
           <span>快搜</span>
-          <kbd className="rounded bg-black/35 px-1.5 py-0.5 font-mono text-[10px] text-sky-200">
+          <kbd className="rounded border border-sky-200/80 bg-white/80 px-1.5 py-0.5 font-mono text-[10px] text-[#0369A1]">
             ⌘K
           </kbd>
         </button>

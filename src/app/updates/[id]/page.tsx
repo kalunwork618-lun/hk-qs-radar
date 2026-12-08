@@ -99,24 +99,24 @@ export default async function UpdateDetailPage({
         {/* Breadcrumb Navigation: 首頁 > 情報雷達 > 部門 > 編號 */}
         <nav
           aria-label="麵包屑導覽"
-          className="lg-dark-pill inline-flex flex-wrap items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs text-slate-300"
+          className="lg-dark-pill inline-flex flex-wrap items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs text-slate-600"
         >
-          <Link href="/" className="font-medium hover:text-white">
+          <Link href="/" className="font-medium hover:text-[#0F172A]">
             主頁
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <Link href="/radar" className="font-medium hover:text-white">
+          <Link href="/radar" className="font-medium hover:text-[#0F172A]">
             情報雷達
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
           <Link
             href={`/radar?dept=${encodeURIComponent(update.department)}`}
-            className="font-medium hover:text-white"
+            className="font-medium hover:text-[#0F172A]"
           >
             {deptLabel}
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <span className="font-mono font-semibold text-[#FBBF24]">
+          <span className="font-mono font-semibold text-[#B45309]">
             {update.ref_no}
           </span>
         </nav>
@@ -125,14 +125,14 @@ export default async function UpdateDetailPage({
         {update.needs_manual_review && (
           <div
             role="alert"
-            className="lg-card-amber flex items-start gap-3 rounded-2xl px-4 py-3.5 text-amber-100"
+            className="lg-card-amber flex items-start gap-3 rounded-2xl px-4 py-3.5 text-amber-950"
           >
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#FBBF24]" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#D97706]" />
             <div className="space-y-1 text-sm">
-              <p className="font-semibold text-white">
+              <p className="font-semibold text-amber-950">
                 此文件需要人工查閱官方原文（掃描版 PDF 或無法完整抽取文字）
               </p>
-              <p className="text-xs leading-relaxed text-amber-100/90">
+              <p className="text-xs leading-relaxed text-amber-900">
                 系統偵測到此政府文件的 PDF 正文文字量不足（疑似掃描影像檔），為防止 AI
                 產生幻覺或誤讀技術規格數值，已暫停深度自動解析。請直接點擊下方「查看官方原文
                 PDF／網頁」核對原文。
@@ -235,10 +235,10 @@ export default async function UpdateDetailPage({
 
         {/* 4-Card Practical QS Analysis Grid */}
         <section aria-label="香港 QS 實戰分析" className="space-y-4">
-          {/* Card 1: Always Free Plain Summary — Victoria Harbour Accent */}
-          <Card className="overflow-hidden border-[#1E293B]/20 bg-white">
-            <CardHeader className="bg-[#0B1120] py-3.5 text-white">
-              <CardTitle className="flex items-center gap-2 text-base text-white">
+          {/* Card 1: Always Free Plain Summary — Daylight Crystal Accent */}
+          <Card className="overflow-hidden">
+            <CardHeader className="border-b border-white/80 bg-gradient-to-r from-sky-100/80 via-white/80 to-amber-100/70 py-3.5 text-[#0F172A]">
+              <CardTitle className="flex items-center gap-2 text-base text-[#0F172A]">
                 <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#F59E0B] text-[#0B1120]">
                   <Sparkles className="h-4 w-4" />
                 </span>
@@ -382,12 +382,12 @@ export default async function UpdateDetailPage({
         </div>
       </main>
 
-      <footer className="mt-12 border-t border-white/10 bg-[#070D19]/95 text-slate-300 backdrop-blur-xl md:pb-16">
+      <footer className="mt-12 border-t border-white/80 bg-white/50 text-slate-600 backdrop-blur-2xl md:pb-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs sm:flex-row sm:px-6">
-          <span className="font-medium text-slate-200">
-            HKQS <span className="text-[#FBBF24]">Pulse</span>｜港測脈搏 — 香港工程法規與造價情報雷達
+          <span className="font-semibold text-[#0F172A]">
+            HKQS <span className="text-[#D97706]">Pulse</span>｜港測脈搏 — 香港工程法規與造價情報雷達
           </span>
-          <span className="text-slate-400">以上 AI 分析僅供參考，不構成法律或合約意見</span>
+          <span className="text-slate-500">以上 AI 分析僅供參考，不構成法律或合約意見</span>
         </div>
       </footer>
     </div>

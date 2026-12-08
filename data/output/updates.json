@@ -348,59 +348,6 @@
     }
   },
   {
-    "id": "hk-scmphk-20261203-8525c1-20261203",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "SCMP",
-    "ref_no": "SCMPHK-20261203-8525C1",
-    "title": "Hong Kong raises CLP Power’s capital spending to HK$54 billion",
-    "publish_date": "2026-12-03",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3376764/hong-kong-raises-clp-powers-capital-spending-hk54-billion",
-    "content_hash": "7c33e7a2bc7d023be719304fb5bd8e1411795f92e7e8157f5cd2a510ef3534bf",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "SCMP 報道「Hong Kong raises CLP Power’s capital spending to HK$54 billion」。Hong Kong’s biggest electricity utility, CLP Power, has been granted an additional HK$1.3 billion (US$165 million) for its capital expenditure plan between 2024",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "SCMPHK-20261203-8525C1 (2026-12-03)"
-      ]
-    }
-  },
-  {
-    "id": "hk-scmphk-20261203-03aeed-20261203",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "SCMP",
-    "ref_no": "SCMPHK-20261203-03AEED",
-    "title": "After APEC China 2026, OHKF’s Hong Kong forum explores how to advance the energy transition and build low-carbon AI infrastructure",
-    "publish_date": "2026-12-03",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理"
-    ],
-    "original_url": "https://www.scmp.com/presented/news/hong-kong/topics/asia-pacific-energy-transition/article/3376652/after-apec-china-2026-ohkfs-hong-kong-forum-explores-how-advance-energy-transition-and-build-low",
-    "content_hash": "3e7b2065517b2376d54c79a21b0d04e4c141f91f65a1caf542c29851d61ed6e3",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "SCMP 報道「After APEC China 2026, OHKF’s Hong Kong forum explores how to advance the energy transition and build low-carbon AI infrastructure」。[The content of this article has been produced by our advertising partner.] Asia-Pacific economies face two connected challenges: cutting emissions while keepin",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "SCMPHK-20261203-03AEED (2026-12-03)"
-      ]
-    }
-  },
-  {
     "id": "hk-hkgovd-20261203-a409db-20261203",
     "source_type": "news",
     "department": "新聞",
@@ -727,34 +674,6 @@
         "GOOGLE-20261201-7B3E4F (2026-12-01)"
       ]
     }
-  },
-  {
-    "id": "news-scmp-tuenmun-fire-20261130",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "SCMP",
-    "ref_no": "SCMP-20261130-01",
-    "title": "Hong Kong to prosecute contractors over fire at Tuen Mun industrial building（政府檢控屯門工廈火警涉事承建商）",
-    "publish_date": "2026-11-30",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "棚架",
-      "安全",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.scmp.com/news/hong-kong/society/article/3376340/hong-kong-prosecute-contractors-over-fire-tuen-mun-industrial-building",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "《南華早報》報道，特區政府決定就屯門工業大廈火警事故向涉事承建商提出檢控，顯示當局對工廈及維修地盤棚架防火與熱工序（Hot Work）監管的執法力度全面升級。",
-      "tender_impact": "工地安全及防火合規紀錄直接影響承建商於工務工程標書評審中的安全表現評分（Past Performance Score），以及工程全險（CAR Insurance）續保保費率；投標時須充分計入防火裝備與安全督導開支。",
-      "contract_vo_impact": "因承建商或其分判商違反安全法例引發火警、停工檢控或損毀現有樓宇結構，所有修復費用、第三方索償及工期延誤均須由承建商承擔，絕無 VO 或 EOT 索償理據。",
-      "preliminaries_risk": "高風險分判（如外牆棚架、燒焊、防水明火工序）必須嚴格執行熱工序許可證（Hot Work Permit）制度、配備阻燃防火毯及確保分判商購買足額勞保與第三者責任保險，避免大判承擔連帶賠償風險。",
-      "citations": [
-        "South China Morning Post (2026-11-30): Hong Kong to prosecute contractors over fire at Tuen Mun industrial building"
-      ]
-    },
-    "content_hash": "eb7578b32dfd71b6dfe31326c0604c75a1d9016a1c224858df3a002bdfed4215"
   },
   {
     "id": "hk-google-20261130-ef36d9-20261130",

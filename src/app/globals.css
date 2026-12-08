@@ -4,21 +4,21 @@
 
 @layer base {
   :root {
-    --background: 229 55% 10%;
-    --foreground: 210 40% 98%;
-    --card: 229 45% 14%;
-    --card-foreground: 210 40% 98%;
-    --primary: 43 96% 56%;
-    --primary-foreground: 229 55% 10%;
-    --secondary: 225 38% 18%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 225 38% 18%;
-    --muted-foreground: 215 20% 72%;
-    --accent: 188 86% 53%;
-    --accent-foreground: 229 55% 10%;
-    --border: 224 35% 28%;
-    --input: 224 35% 24%;
-    --ring: 188 86% 53%;
+    --background: 215 70% 93%;
+    --foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 199 89% 48%;
     --radius: 1rem;
   }
 
@@ -27,16 +27,16 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
-    @apply bg-[#0B1026] text-slate-100 antialiased;
+    @apply bg-[#DCE8FA] text-slate-900 antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   :focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid #0284c7;
     outline-offset: 2px;
   }
 
@@ -61,47 +61,52 @@
 }
 
 /* ============================================================================
-   HKQS Pulse — Full-Immersion Liquid Glass Optical System
-   Palette: Deep Sapphire #0B1026 · Aurora Violet #7C5CFF · Optical Cyan #22D3EE · Pulse Gold #FBBF24
+   HKQS Pulse — Daylight Crystal Liquid Glass System (iOS 26 / macOS Tahoe Light)
+   High-translucency frosted crystal glass refracting vivid azure/lavender/gold aurora
    ============================================================================ */
 
-/* Primary Translucent Liquid Glass Card */
+/* Primary Translucent Crystal Liquid Glass Card */
 .lg-card {
   position: relative;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(255, 255, 255, 0.06) 52%,
-    rgba(34, 211, 238, 0.08) 100%
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.34) 52%,
+    rgba(224, 242, 254, 0.44) 100%
   );
-  backdrop-filter: blur(28px) saturate(205%);
-  -webkit-backdrop-filter: blur(28px) saturate(205%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #f1f5f9;
+  backdrop-filter: blur(28px) saturate(215%);
+  -webkit-backdrop-filter: blur(28px) saturate(215%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  color: #0f172a;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
-    inset 0 -1px 0 rgba(124, 92, 255, 0.22),
-    inset 1px 0 0 rgba(255, 255, 255, 0.12),
-    0 20px 50px -18px rgba(3, 7, 18, 0.72);
+    inset 0 2px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 1px rgba(148, 163, 184, 0.22),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.72),
+    0 18px 46px -18px rgba(30, 58, 138, 0.2),
+    0 4px 12px -4px rgba(15, 23, 42, 0.06);
 }
 
-/* Subtle glossy Liquid Glass specular sheen on top-left corner */
-.lg-card::after {
+/* Glossy Liquid Glass Diagonal Lens Reflection */
+.lg-card::after,
+.lg-dark-surface::after,
+.lg-obsidian-banner::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   background: linear-gradient(
     125deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.02) 26%,
-    transparent 52%
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.12) 24%,
+    transparent 48%
   );
   pointer-events: none;
   z-index: 0;
 }
 
-.lg-card > * {
+.lg-card > *,
+.lg-dark-surface > *,
+.lg-obsidian-banner > * {
   position: relative;
   z-index: 1;
 }
@@ -116,161 +121,168 @@
 
 .lg-card-interactive:hover {
   transform: translateY(-3px);
-  border-color: rgba(34, 211, 238, 0.55);
+  border-color: rgba(255, 255, 255, 1);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
-    inset 0 -1px 0 rgba(34, 211, 238, 0.32),
-    0 28px 64px -18px rgba(3, 7, 18, 0.85),
-    0 0 28px -8px rgba(34, 211, 238, 0.28);
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 1px rgba(56, 189, 248, 0.3),
+    0 26px 56px -18px rgba(30, 58, 138, 0.26),
+    0 0 28px -8px rgba(56, 189, 248, 0.34);
 }
 
-/* Sticky Liquid Glass Filter Bar */
+/* Sticky Crystal Liquid Glass Filter Bar */
 .lg-bar {
   position: relative;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(15, 23, 56, 0.55) 100%
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(241, 247, 255, 0.44) 100%
   );
-  backdrop-filter: blur(30px) saturate(210%);
-  -webkit-backdrop-filter: blur(30px) saturate(210%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #f1f5f9;
+  backdrop-filter: blur(30px) saturate(220%);
+  -webkit-backdrop-filter: blur(30px) saturate(220%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
-    0 20px 48px -18px rgba(3, 7, 18, 0.78);
+    inset 0 2px 1px rgba(255, 255, 255, 0.98),
+    0 18px 42px -18px rgba(30, 58, 138, 0.2);
 }
 
-/* Recessed Glass Segmented Capsule Track */
+/* Recessed Optical Segmented Capsule Track */
 .lg-segment-track {
-  background: rgba(6, 10, 26, 0.52);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(191, 212, 240, 0.42);
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.38),
-    0 1px 0 rgba(255, 255, 255, 0.14);
+    inset 0 2px 5px rgba(30, 58, 138, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Inner Sub-Card Glass Pill */
+/* Inner Sub-Card Crystal Pill */
 .lg-pill-light {
   background: linear-gradient(
     150deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.05) 100%
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.36) 100%
   );
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #f1f5f9;
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  color: #0f172a;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 8px 20px -10px rgba(3, 7, 18, 0.55);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 8px 20px -10px rgba(30, 58, 138, 0.14);
 }
 
-/* Tinted Translucent Liquid Glass KPI Cards */
+/* Tinted Translucent Daylight Liquid Glass KPI Cards */
 .lg-card-amber {
   position: relative;
   background: linear-gradient(
     145deg,
-    rgba(245, 158, 11, 0.24) 0%,
-    rgba(251, 191, 36, 0.09) 60%,
-    rgba(11, 16, 38, 0.45) 100%
+    rgba(254, 243, 199, 0.64) 0%,
+    rgba(255, 251, 235, 0.38) 55%,
+    rgba(253, 230, 138, 0.34) 100%
   );
-  backdrop-filter: blur(26px) saturate(200%);
-  -webkit-backdrop-filter: blur(26px) saturate(200%);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  color: #fef3c7;
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  color: #78350f;
   box-shadow:
-    inset 0 1.5px 0 rgba(254, 243, 199, 0.48),
-    0 18px 44px -16px rgba(245, 158, 11, 0.32);
+    inset 0 2px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(245, 158, 11, 0.25),
+    0 18px 42px -16px rgba(217, 119, 6, 0.22);
 }
 
 .lg-card-sky {
   position: relative;
   background: linear-gradient(
     145deg,
-    rgba(34, 211, 238, 0.22) 0%,
-    rgba(56, 189, 248, 0.08) 60%,
-    rgba(11, 16, 38, 0.45) 100%
+    rgba(224, 242, 254, 0.66) 0%,
+    rgba(240, 249, 255, 0.4) 55%,
+    rgba(186, 230, 253, 0.36) 100%
   );
-  backdrop-filter: blur(26px) saturate(200%);
-  -webkit-backdrop-filter: blur(26px) saturate(200%);
-  border: 1px solid rgba(34, 211, 238, 0.45);
-  color: #e0f2fe;
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  color: #0c4a6e;
   box-shadow:
-    inset 0 1.5px 0 rgba(207, 250, 254, 0.48),
-    0 18px 44px -16px rgba(34, 211, 238, 0.3);
+    inset 0 2px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(14, 165, 233, 0.25),
+    0 18px 42px -16px rgba(2, 132, 199, 0.22);
 }
 
 .lg-card-emerald {
   position: relative;
   background: linear-gradient(
     145deg,
-    rgba(16, 185, 129, 0.22) 0%,
-    rgba(52, 211, 153, 0.08) 60%,
-    rgba(11, 16, 38, 0.45) 100%
+    rgba(209, 250, 229, 0.64) 0%,
+    rgba(236, 253, 245, 0.38) 55%,
+    rgba(167, 243, 208, 0.34) 100%
   );
-  backdrop-filter: blur(26px) saturate(200%);
-  -webkit-backdrop-filter: blur(26px) saturate(200%);
-  border: 1px solid rgba(52, 211, 153, 0.45);
-  color: #d1fae5;
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  color: #064e3b;
   box-shadow:
-    inset 0 1.5px 0 rgba(209, 250, 229, 0.45),
-    0 18px 44px -16px rgba(16, 185, 129, 0.28);
+    inset 0 2px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(16, 185, 129, 0.25),
+    0 18px 42px -16px rgba(16, 185, 129, 0.2);
 }
 
-/* Deep Crystal Liquid Glass (Hero cards, Command Palette, Dock, Modals) */
+/* Elevated Light Crystal Glass (Hero Card, Banners, Floating Dock, Command Bar) */
 .lg-dark-surface {
   position: relative;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(17, 24, 58, 0.62) 48%,
-    rgba(124, 92, 255, 0.14) 100%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(241, 247, 255, 0.46) 52%,
+    rgba(224, 237, 255, 0.56) 100%
   );
-  backdrop-filter: blur(32px) saturate(215%);
-  -webkit-backdrop-filter: blur(32px) saturate(215%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #f8fafc;
+  backdrop-filter: blur(32px) saturate(220%);
+  -webkit-backdrop-filter: blur(32px) saturate(220%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  color: #0f172a;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(34, 211, 238, 0.25),
-    0 28px 70px -18px rgba(2, 6, 23, 0.82);
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 1px rgba(56, 189, 248, 0.22),
+    0 24px 60px -18px rgba(30, 58, 138, 0.24),
+    0 4px 14px -4px rgba(15, 23, 42, 0.08);
 }
 
 .lg-dark-pill {
   background: linear-gradient(
     150deg,
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(11, 16, 38, 0.48) 100%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(240, 247, 255, 0.44) 100%
   );
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(22px) saturate(200%);
+  -webkit-backdrop-filter: blur(22px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 10px 26px -10px rgba(2, 6, 23, 0.65);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -10px rgba(30, 58, 138, 0.18);
 }
 
+/* Luminous Iridescent Sapphire-Pearl Hero Banner */
 .lg-obsidian-banner {
   position: relative;
   background: linear-gradient(
     135deg,
-    rgba(124, 92, 255, 0.2) 0%,
-    rgba(11, 16, 38, 0.68) 46%,
-    rgba(34, 211, 238, 0.18) 100%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(224, 242, 254, 0.48) 46%,
+    rgba(237, 233, 254, 0.54) 100%
   );
-  backdrop-filter: blur(28px) saturate(205%);
-  -webkit-backdrop-filter: blur(28px) saturate(205%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(30px) saturate(220%);
+  -webkit-backdrop-filter: blur(30px) saturate(220%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  color: #0f172a;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(34, 211, 238, 0.22),
-    0 24px 60px -20px rgba(3, 7, 18, 0.78);
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 1px rgba(99, 102, 241, 0.22),
+    0 22px 54px -20px rgba(30, 58, 138, 0.22);
 }
 
-/* Luminous Chromatic Specular Edge Beam */
+/* Iridescent Chromatic Specular Edge Beam */
 .lg-specular-edge {
   position: relative;
 }
@@ -278,13 +290,13 @@
   content: "";
   position: absolute;
   inset: 0 8% auto 8%;
-  height: 1.5px;
+  height: 2px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(124, 92, 255, 0.75) 22%,
-    rgba(255, 255, 255, 0.9) 50%,
-    rgba(34, 211, 238, 0.85) 78%,
+    rgba(129, 140, 248, 0.65) 22%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(56, 189, 248, 0.78) 78%,
     transparent 100%
   );
   pointer-events: none;
@@ -292,130 +304,89 @@
 }
 
 /* ============================================================================
-   High-Contrast Dark Liquid Glass Adaptation for Nested Content
-   Ensures tables, charts, cards, and inputs inside .lg-card/.lg-bar/.lg-card-*
-   maintain crisp >= 4.5:1 legibility over the deep sapphire aurora backdrop.
+   High-Contrast Light Liquid Glass Adaptation for Banner / Dark-Surface Children
+   Ensures all headings, labels, pills, and captions inside elevated light glass
+   banners/cards have razor-sharp deep navy ink contrast (>= 7:1).
    ============================================================================ */
-.lg-card .text-slate-900,
-.lg-card .text-\[\#0B1120\],
-.lg-bar .text-slate-900,
-.lg-bar .text-\[\#0B1120\],
-.lg-card-amber .text-amber-950,
-.lg-card-amber .text-amber-900,
-.lg-card-sky .text-\[\#0B1120\],
-.lg-card-sky .text-sky-900,
-.lg-card-emerald .text-\[\#0B1120\],
-.lg-card-emerald .text-emerald-900 {
-  color: #f8fafc !important;
+.lg-obsidian-banner,
+.lg-dark-surface {
+  color: #0f172a !important;
 }
 
-.lg-card .text-slate-800,
-.lg-card .text-slate-700,
-.lg-bar .text-slate-800,
-.lg-bar .text-slate-700,
-.lg-card-amber .text-amber-800,
-.lg-card-sky .text-sky-800,
-.lg-card-emerald .text-emerald-800\/80 {
-  color: #e2e8f0 !important;
+.lg-obsidian-banner .text-white,
+.lg-obsidian-banner .text-\[\#F8FAFC\],
+.lg-dark-surface .text-white,
+.lg-dark-surface .text-\[\#F8FAFC\] {
+  color: #0f172a !important;
 }
 
-.lg-card .text-slate-600,
-.lg-card .text-slate-500,
-.lg-bar .text-slate-600,
-.lg-bar .text-slate-500 {
-  color: #cbd5e1 !important;
+.lg-obsidian-banner .text-slate-100,
+.lg-obsidian-banner .text-slate-200,
+.lg-dark-surface .text-slate-100,
+.lg-dark-surface .text-slate-200 {
+  color: #1e293b !important;
 }
 
-.lg-card .text-slate-400,
-.lg-bar .text-slate-400 {
-  color: #94a3b8 !important;
+.lg-obsidian-banner .text-slate-300,
+.lg-dark-surface .text-slate-300 {
+  color: #334155 !important;
 }
 
-.lg-card .text-\[\#0284C7\],
-.lg-card-sky .text-\[\#0284C7\] {
-  color: #38bdf8 !important;
+.lg-obsidian-banner .text-slate-400,
+.lg-dark-surface .text-slate-400 {
+  color: #475569 !important;
 }
 
-.lg-card .text-\[\#D97706\],
-.lg-card-amber .text-\[\#D97706\] {
-  color: #fbbf24 !important;
+.lg-obsidian-banner .text-\[\#FBBF24\],
+.lg-obsidian-banner .text-\[\#FDE68A\],
+.lg-dark-surface .text-\[\#FBBF24\],
+.lg-dark-surface .text-\[\#FDE68A\] {
+  color: #b45309 !important;
 }
 
-.lg-card .text-indigo-700 {
-  color: #c4b5fd !important;
+.lg-obsidian-banner .text-\[\#38BDF8\],
+.lg-obsidian-banner .text-\[\#7DD3FC\],
+.lg-obsidian-banner .text-sky-300,
+.lg-dark-surface .text-\[\#38BDF8\],
+.lg-dark-surface .text-\[\#7DD3FC\],
+.lg-dark-surface .text-sky-200,
+.lg-dark-surface .text-sky-300 {
+  color: #0369a1 !important;
 }
 
-.lg-card .text-emerald-700 {
-  color: #34d399 !important;
+.lg-obsidian-banner .text-emerald-300,
+.lg-dark-surface .text-emerald-300 {
+  color: #047857 !important;
 }
 
-/* Convert nested legacy light fills/borders inside glass cards into recessed glass */
-.lg-card .bg-white,
-.lg-card .bg-white\/40,
-.lg-card .bg-white\/80,
+.lg-obsidian-banner .text-rose-300,
+.lg-dark-surface .text-rose-300 {
+  color: #be123c !important;
+}
+
+.lg-obsidian-banner .bg-white\/\[0\.04\],
+.lg-obsidian-banner .bg-white\/\[0\.06\],
+.lg-dark-surface .bg-white\/\[0\.04\],
+.lg-dark-surface .bg-white\/\[0\.05\],
+.lg-dark-surface .bg-white\/\[0\.06\] {
+  background-color: rgba(255, 255, 255, 0.56) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Keep solid dark buttons or gold buttons inside banners super crisp */
+.lg-obsidian-banner .bg-gradient-to-r,
+.lg-dark-surface .bg-gradient-to-r {
+  color: #0f172a !important;
+}
+
+/* Soft translucent tables & inner containers inside .lg-card */
+.lg-card .bg-white {
+  background-color: rgba(255, 255, 255, 0.58);
+}
+
 .lg-card .bg-slate-50,
-.lg-card .bg-slate-50\/70,
-.lg-card .bg-slate-50\/75,
-.lg-card .bg-slate-50\/80,
-.lg-card .bg-slate-100,
-.lg-card .bg-\[\#F1F5F9\],
-.lg-card .bg-\[\#F8FAFC\],
-.lg-bar .bg-white,
-.lg-bar .bg-white\/75 {
-  background-color: rgba(11, 16, 38, 0.45) !important;
-  backdrop-filter: blur(12px);
-}
-
-.lg-card .bg-sky-50,
-.lg-card .bg-sky-50\/50,
-.lg-card .bg-sky-50\/80 {
-  background-color: rgba(34, 211, 238, 0.14) !important;
-}
-
-.lg-card .bg-amber-50,
-.lg-card .bg-amber-50\/80 {
-  background-color: rgba(245, 158, 11, 0.16) !important;
-}
-
-.lg-card .bg-emerald-50,
-.lg-card .bg-emerald-50\/80 {
-  background-color: rgba(16, 185, 129, 0.16) !important;
-}
-
-.lg-card .bg-rose-50 {
-  background-color: rgba(244, 63, 94, 0.18) !important;
-  color: #fda4af !important;
-}
-
-.lg-card .border-slate-100,
-.lg-card .border-slate-200,
-.lg-card .border-slate-200\/80,
-.lg-card .border-slate-200\/90,
-.lg-card .border-white\/60,
-.lg-card .border-white\/70,
-.lg-bar .border-white\/80,
-.lg-bar .border-slate-200 {
-  border-color: rgba(255, 255, 255, 0.14) !important;
-}
-
-.lg-card .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-.lg-card .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-.lg-card select,
-.lg-card input,
-.lg-bar select,
-.lg-bar input {
-  color: #f8fafc !important;
-  background-color: rgba(8, 13, 32, 0.58) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-}
-
-.lg-card select option,
-.lg-bar select option {
-  background-color: #0b1026;
-  color: #f8fafc;
+.lg-card .bg-slate-50\/70 {
+  background-color: rgba(241, 245, 249, 0.45);
 }
 
 /* Subtle aurora drift animation */
@@ -514,22 +485,18 @@
 .maplibregl-popup-content {
   border-radius: 1rem !important;
   padding: 0.85rem 0.95rem !important;
-  background: rgba(11, 16, 38, 0.85) !important;
-  color: #f8fafc !important;
-  backdrop-filter: blur(22px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #0f172a !important;
+  backdrop-filter: blur(22px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(210%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 20px 44px -10px rgba(2, 6, 23, 0.7) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-}
-
-.maplibregl-popup-content * {
-  color: #e2e8f0;
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 18px 40px -10px rgba(30, 58, 138, 0.22) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
 }
 
 .maplibregl-popup-close-button {
   font-size: 16px;
   padding: 2px 6px;
-  color: #cbd5e1;
+  color: #475569;
 }

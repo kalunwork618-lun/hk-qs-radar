@@ -293,8 +293,8 @@ export function TendersDashboardClient({
         <div className="lg-obsidian-banner lg-specular-edge relative overflow-hidden rounded-3xl px-5 py-6 text-[#0F172A] sm:px-7">
           <HarmonicWaveBackdrop density="banner" className="opacity-55" />
 
-          <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
+          <div className="relative z-10 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0 flex-1">
               <h1 className="text-lg font-bold tracking-tight text-[#0F172A] sm:text-2xl">
                 公務工程招標與 3D 地圖雷達
               </h1>
@@ -303,15 +303,15 @@ export function TendersDashboardClient({
               </p>
             </div>
 
-            <div className="flex items-center gap-3 self-start sm:self-auto">
-              <span className="lg-dark-pill rounded-full px-3 py-1 text-xs font-medium text-slate-700 tabular-nums">
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5 self-start lg:self-auto">
+              <span className="lg-dark-pill whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-slate-700 tabular-nums">
                 更新：{formatDateTimeHK(lastSyncAt)}
               </span>
               <button
                 type="button"
                 disabled={isSyncing}
                 onClick={() => handleTriggerSync("live")}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-60"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-60"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
                 {isSyncing ? "同步中..." : "即時同步招標與預報"}

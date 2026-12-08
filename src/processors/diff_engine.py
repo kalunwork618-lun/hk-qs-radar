@@ -3,13 +3,18 @@ Baseline Diff Engine & Idempotency Hash Generator.
 
 Generates deterministic SHA-256 `content_hash` from (ref_no + publish_date + original_url)
 so only genuinely new or revised items trigger PDF downloads and LLM API calls.
+
+For undated HTML rows (`publish_date == ""`), reuses the existing baseline's
+`publish_date` for the same `original_url` so unchanged documents are never
+re-emitted as fake daily updates.
 """
 
 from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 
 from src.scrapers.base_scraper import RawItem
@@ -57,30 +62,53 @@ class DiffEngine:
           - next_baseline: updated baseline snapshot records
         """
         existing_hashes = {str(rec.get("content_hash", "")) for rec in baseline_records}
+        existing_by_url: Dict[str, Dict[str, Any]] = {
+            str(rec.get("original_url", "")).strip(): rec
+            for rec in baseline_records
+            if rec.get("original_url")
+        }
         existing_refs_by_dept = {
             (str(rec.get("department", "")).upper(), str(rec.get("ref_no", "")).upper())
             for rec in baseline_records
             if rec.get("ref_no")
         }
 
+        today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         candidates: List[DiffCandidate] = []
         next_baseline: List[Dict[str, Any]] = []
         seen_hashes_in_batch = set()
 
         for item in latest_items:
+            norm_url = item.original_url.strip()
+            existing_url_rec = existing_by_url.get(norm_url)
+
+            # Stabilize undated rows against baseline so unchanged pages never re-trigger daily
+            effective_date = item.publish_date.strip()
+            if not effective_date:
+                if existing_url_rec and existing_url_rec.get("publish_date"):
+                    effective_date = str(existing_url_rec["publish_date"]).strip()
+                else:
+                    effective_date = today_utc
+
+            resolved_item = (
+                replace(item, publish_date=effective_date)
+                if effective_date != item.publish_date
+                else item
+            )
+
             content_hash = compute_content_hash(
-                item.ref_no, item.publish_date, item.original_url
+                resolved_item.ref_no, resolved_item.publish_date, resolved_item.original_url
             )
             if content_hash in seen_hashes_in_batch:
                 continue
             seen_hashes_in_batch.add(content_hash)
 
             snapshot = {
-                "ref_no": item.ref_no,
-                "department": item.department,
-                "title": item.title,
-                "publish_date": item.publish_date,
-                "original_url": item.original_url,
+                "ref_no": resolved_item.ref_no,
+                "department": resolved_item.department,
+                "title": resolved_item.title,
+                "publish_date": resolved_item.publish_date,
+                "original_url": resolved_item.original_url,
                 "content_hash": content_hash,
             }
             next_baseline.append(snapshot)
@@ -88,9 +116,17 @@ class DiffEngine:
             if content_hash in existing_hashes:
                 continue
 
-            ref_key = (item.department.upper(), item.ref_no.upper())
+            # If exact URL & title already existed and item had no explicit date, skip duplicate
+            if (
+                not item.publish_date.strip()
+                and existing_url_rec is not None
+                and str(existing_url_rec.get("title", "")).strip() == resolved_item.title.strip()
+            ):
+                continue
+
+            ref_key = (resolved_item.department.upper(), resolved_item.ref_no.upper())
             is_revised_title = any(
-                kw in item.title.lower()
+                kw in resolved_item.title.lower()
                 for kw in ("修訂", "更新", "revised", "revision", "amendment", "addendum")
             )
             change_type = (
@@ -99,12 +135,15 @@ class DiffEngine:
                 else "new"
             )
             update_id = build_update_id(
-                item.department, item.ref_no, item.publish_date, content_hash
+                resolved_item.department,
+                resolved_item.ref_no,
+                resolved_item.publish_date,
+                content_hash,
             )
 
             candidates.append(
                 DiffCandidate(
-                    raw_item=item,
+                    raw_item=resolved_item,
                     content_hash=content_hash,
                     change_type=change_type,
                     update_id=update_id,

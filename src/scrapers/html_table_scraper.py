@@ -41,9 +41,19 @@ DATE_PATTERNS = [
     re.compile(r"((?:19|20)\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"),
 ]
 
+MONTH_YEAR_PATTERNS = [
+    re.compile(r"((?:19|20)\d{2})\s*年\s*(\d{1,2})\s*月"),
+    re.compile(r"(?<!\d)(\d{1,2})[/.]((?:19|20)\d{2})(?!\d)"),
+]
 
-def extract_iso_date(text: str, fallback: Optional[str] = None) -> str:
-    """Extract YYYY-MM-DD from English or Chinese date strings."""
+URL_DATE_PATTERNS = [
+    re.compile(r"/((?:19|20)\d{2})/(\d{2})(\d{2})[-_/]"),
+    re.compile(r"[_-]((?:19|20)\d{2})(\d{2})(\d{2})(?:[a-z]?\.pdf|/|$)", re.IGNORECASE),
+]
+
+
+def extract_optional_iso_date(text: str, url: str = "") -> Optional[str]:
+    """Extract YYYY-MM-DD from English/Chinese date strings or URLs; return None if undated."""
     for idx, pattern in enumerate(DATE_PATTERNS):
         match = pattern.search(text)
         if not match:
@@ -56,6 +66,39 @@ def extract_iso_date(text: str, fallback: Optional[str] = None) -> str:
             return datetime(year, month, day).strftime("%Y-%m-%d")
         except ValueError:
             continue
+
+    if url:
+        for pattern in URL_DATE_PATTERNS:
+            match = pattern.search(url)
+            if not match:
+                continue
+            year, month, day = int(match.group(1)), int(match.group(2)), int(match.group(3))
+            try:
+                return datetime(year, month, day).strftime("%Y-%m-%d")
+            except ValueError:
+                continue
+
+    for idx, pattern in enumerate(MONTH_YEAR_PATTERNS):
+        match = pattern.search(text)
+        if not match:
+            continue
+        if idx == 0:
+            year, month = int(match.group(1)), int(match.group(2))
+        else:
+            month, year = int(match.group(1)), int(match.group(2))
+        try:
+            return datetime(year, month, 1).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+
+    return None
+
+
+def extract_iso_date(text: str, fallback: Optional[str] = None) -> str:
+    """Extract YYYY-MM-DD from English or Chinese date strings."""
+    found = extract_optional_iso_date(text)
+    if found:
+        return found
     return fallback or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
@@ -209,6 +252,8 @@ class HtmlTableScraper(BaseScraper):
         items: List[RawItem] = []
         seen_urls = set()
 
+        skip_undated_archive = bool(source_config.get("skip_undated_archive", False))
+
         for row_text, anchors in rows:
             # Prefer PDF link or substantive announcement link
             chosen_href, chosen_title = self._select_primary_anchor(anchors)
@@ -229,9 +274,13 @@ class HtmlTableScraper(BaseScraper):
             if not self._looks_like_gov_update(row_text, chosen_title, full_url):
                 continue
 
+            detected_date = extract_optional_iso_date(row_text, full_url)
+            if skip_undated_archive and not detected_date:
+                continue
+
             seen_urls.add(full_url)
             ref_no = extract_ref_no(f"{row_text} {chosen_title}", department)
-            publish_date = extract_iso_date(row_text)
+            publish_date = detected_date or ""
             doc_type = classify_doc_type(ref_no, chosen_title, default_doc_type)
             pdf_url = full_url if full_url.lower().endswith(".pdf") else self._find_pdf_link(anchors, base_url)
 

@@ -14,6 +14,7 @@ departments:
     doc_type: "PNAP/PNRC"
     url: "https://www.bd.gov.hk/tc/resources/codes-and-references/practice-notes-and-circular-letters/index_pnrc.html"
     scraper_type: "html_table"
+    skip_undated_archive: true
     schedule: "daily"
     enabled: true
 

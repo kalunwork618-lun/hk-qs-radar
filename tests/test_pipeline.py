@@ -222,6 +222,80 @@ class TestPartAPipeline(unittest.TestCase):
         )
         self.assertEqual(outcome, {"telegram": False, "github_issue": False})
 
+    def test_undated_rows_do_not_duplicate_and_skip_archive(self) -> None:
+        scraper = HtmlTableScraper()
+        archive_html = """
+        <html><body><table>
+          <tr><td><a href="/pnrc/Pnrc01_c.pdf">PNRC 1 歷史文件</a></td></tr>
+          <tr><td>2026年11月</td><td><a href="/pnrc/Pnrc88_c.pdf">PNRC 88 新修訂棚架指引</a></td></tr>
+        </table></body></html>
+        """
+        # With skip_undated_archive=True, undated historical row is skipped
+        items = scraper.parse_html(
+            archive_html,
+            {
+                "id": "bd_pnap_pnrc",
+                "department_code": "BD",
+                "doc_type": "PNRC",
+                "url": "https://www.bd.gov.hk/tc/resources/index_pnrc.html",
+                "skip_undated_archive": True,
+            },
+        )
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].ref_no, "PNRC 88")
+        self.assertEqual(items[0].publish_date, "2026-11-01")
+
+        # Without skip_undated_archive, undated row stays idempotent in DiffEngine
+        undated_item = RawItem(
+            source_id="bd_whats_new",
+            source_type="government",
+            department="BD",
+            doc_type="通告",
+            ref_no="BD Notice",
+            title="提交標準化格式的電子測試報告",
+            publish_date="",
+            original_url="https://www.bd.gov.hk/doc/etrf.pdf",
+        )
+        engine = DiffEngine()
+        cands1, baseline1 = engine.diff([undated_item], [])
+        self.assertEqual(len(cands1), 1)
+        # Re-running with undated item against existing baseline yields 0 duplicates
+        cands2, _ = engine.diff([undated_item], baseline1)
+        self.assertEqual(len(cands2), 0)
+
+    def test_gemini_provider_and_clean_zero_key_fallback(self) -> None:
+        import os
+
+        old_key = os.environ.get("GEMINI_API_KEY")
+        try:
+            os.environ["GEMINI_API_KEY"] = "test-gemini-key"
+            gemini_analyzer = AIAnalyzer()
+            self.assertEqual(gemini_analyzer.provider, "gemini")
+            self.assertEqual(gemini_analyzer.gemini_model, "gemini-2.5-flash")
+        finally:
+            if old_key is None:
+                os.environ.pop("GEMINI_API_KEY", None)
+            else:
+                os.environ["GEMINI_API_KEY"] = old_key
+
+        engine = DiffEngine()
+        raw = RawItem(
+            source_id="bd_whats_new",
+            source_type="government",
+            department="BD",
+            doc_type="PNRC",
+            ref_no="PNRC 85",
+            title="棚架防火網及相關安全要求",
+            publish_date="2026-12-03",
+            original_url="https://www.bd.gov.hk/pnrc85.pdf",
+        )
+        cands, _ = engine.diff([raw], [])
+        fallback_rec = AIAnalyzer(provider="none").analyze(cands[0], "棚架安全及防火測試要求")
+        self.assertFalse(fallback_rec["needs_manual_review"])
+        blob = str(fallback_rec["qs_analysis"])
+        self.assertNotIn("請配置", blob)
+        self.assertNotIn("未設定 LLM API Key", blob)
+
 
 if __name__ == "__main__":
     unittest.main()

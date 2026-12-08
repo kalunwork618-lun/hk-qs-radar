@@ -106,6 +106,7 @@ export function TendersDashboardClient({
   const [bookmarkPendingId, setBookmarkPendingId] = useState<string | null>(null);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [isAdminDebug, setIsAdminDebug] = useState<boolean>(false);
   const didAutoSyncRef = useRef(false);
 
   const handleLocateOnMap = (tender: TenderItem) => {
@@ -210,9 +211,9 @@ export function TendersDashboardClient({
     }
   };
 
-  const handleTriggerSync = useCallback(async (mode: DataSourceMode) => {
+  const handleTriggerSync = useCallback(async (mode: DataSourceMode, silent = false) => {
     setIsSyncing(true);
-    setNotice(null);
+    if (!silent) setNotice(null);
 
     try {
       const syncRes = await fetch("/api/sync", {
@@ -251,7 +252,7 @@ export function TendersDashboardClient({
       setLastSyncAt(syncPayload.lastSyncAt);
 
       const latest = syncPayload.latestRun;
-      if (latest) {
+      if (!silent && latest) {
         setNotice(
           `同步完成 (${latest.runId})：更新 ${latest.tendersSynced} 份現正招標及 ${
             latest.forecastsSynced ?? 0
@@ -261,15 +262,20 @@ export function TendersDashboardClient({
         );
       }
     } catch {
-      setNotice("觸發同步時發生錯誤，請檢查網路或 API 狀態。");
+      if (!silent) {
+        setNotice("觸發同步時發生錯誤，請檢查網路或 API 狀態。");
+      }
     } finally {
       setIsSyncing(false);
     }
   }, []);
 
-  // Support deep link ?tab=forecast & auto-sync live data once on cold bootstrap
+  // Support deep link ?tab=forecast, admin ?debug=1, & silent auto-sync on cold bootstrap
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    if (params.get("debug") === "1") {
+      setIsAdminDebug(true);
+    }
     const tabParam = params.get("tab") ?? params.get("noticeType");
     if (tabParam === "forecast") {
       setActiveTab("forecast");
@@ -280,7 +286,7 @@ export function TendersDashboardClient({
 
     if (!didAutoSyncRef.current && initialSyncLogs[0]?.triggeredBy === "bootstrap") {
       didAutoSyncRef.current = true;
-      void handleTriggerSync("live");
+      void handleTriggerSync("live", true);
     }
   }, [handleTriggerSync, initialSyncLogs, initialTenders]);
 
@@ -289,7 +295,7 @@ export function TendersDashboardClient({
       <Navbar activeSource="tenders" />
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-        {/* Page Header + Sync Trigger — Daylight Crystal Liquid Glass Banner */}
+        {/* Page Header — Daylight Crystal Liquid Glass Banner */}
         <div className="lg-obsidian-banner lg-specular-edge relative overflow-hidden rounded-3xl px-5 py-6 text-[#0F172A] sm:px-7">
           <HarmonicWaveBackdrop density="banner" className="opacity-55" />
 
@@ -307,15 +313,17 @@ export function TendersDashboardClient({
               <span className="lg-dark-pill whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-slate-700 tabular-nums">
                 更新：{formatDateTimeHK(lastSyncAt)}
               </span>
-              <button
-                type="button"
-                disabled={isSyncing}
-                onClick={() => handleTriggerSync("live")}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-60"
-              >
-                <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-                {isSyncing ? "同步中..." : "即時同步招標與預報"}
-              </button>
+              {isAdminDebug && (
+                <button
+                  type="button"
+                  disabled={isSyncing}
+                  onClick={() => handleTriggerSync("live")}
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-60"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+                  {isSyncing ? "同步中..." : "即時同步招標與預報"}
+                </button>
+              )}
             </div>
           </div>
 
@@ -385,7 +393,7 @@ export function TendersDashboardClient({
           </div>
         </div>
 
-        {notice && (
+        {isAdminDebug && notice && (
           <div
             role="status"
             className="lg-card-sky flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-xs font-medium text-sky-950"
@@ -462,12 +470,14 @@ export function TendersDashboardClient({
           exportUrlJson={exportUrlJson}
         />
 
-        <SyncLogPanel
-          logs={syncLogs}
-          lastSyncAt={lastSyncAt}
-          isSyncing={isSyncing}
-          onTriggerSync={handleTriggerSync}
-        />
+        {isAdminDebug && (
+          <SyncLogPanel
+            logs={syncLogs}
+            lastSyncAt={lastSyncAt}
+            isSyncing={isSyncing}
+            onTriggerSync={handleTriggerSync}
+          />
+        )}
       </main>
 
       <footer className="mt-12 border-t border-white/80 bg-white/50 text-slate-600 backdrop-blur-2xl md:pb-16">

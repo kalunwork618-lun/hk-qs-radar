@@ -103,6 +103,7 @@ export function IndicesDashboardClient({
     return initialHidden;
   });
   const [tableQuery, setTableQuery] = useState<string>("");
+  const [isAdminDebug, setIsAdminDebug] = useState<boolean>(false);
   const didAutoSyncRef = useRef(false);
 
   const months = useMemo(() => {
@@ -118,9 +119,9 @@ export function IndicesDashboardClient({
     return refSeries?.points.map((p) => p.month) ?? [];
   }, [indices]);
 
-  const handleTriggerSync = useCallback(async () => {
+  const handleTriggerSync = useCallback(async (silent = false) => {
     setIsSyncing(true);
-    setNotice(null);
+    if (!silent) setNotice(null);
     try {
       const res = await fetch("/api/sync", {
         method: "POST",
@@ -139,22 +140,28 @@ export function IndicesDashboardClient({
       }
       setLastSyncAt(payload.lastSyncAt);
       const latest = payload.latestRun;
-      if (latest) {
+      if (!silent && latest) {
         setNotice(
           `官方指數同步完成 (${latest.runId})：已即時更新 ${latest.indicesSynced} 組政府統計處及建築署指數（Live ${latest.liveSuccessCount} / Fallback ${latest.fallbackCount}，耗時 ${latest.durationMs}ms）。`
         );
       }
     } catch {
-      setNotice("即時同步指數時發生錯誤，現顯示最新核驗基準數據。");
+      if (!silent) {
+        setNotice("即時同步指數時發生錯誤，現顯示最新核驗基準數據。");
+      }
     } finally {
       setIsSyncing(false);
     }
   }, []);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("debug") === "1") {
+      setIsAdminDebug(true);
+    }
     if (!didAutoSyncRef.current && initialSyncLogs[0]?.triggeredBy === "bootstrap") {
       didAutoSyncRef.current = true;
-      void handleTriggerSync();
+      void handleTriggerSync(true);
     }
   }, [handleTriggerSync, initialSyncLogs]);
 
@@ -389,15 +396,17 @@ export function IndicesDashboardClient({
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => void handleTriggerSync()}
-                disabled={isSyncing}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-5 py-2.5 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.98] disabled:opacity-60"
-              >
-                <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-                {isSyncing ? "正在同步官方數據..." : "即時同步 C&SD / ArchSD"}
-              </button>
+              {isAdminDebug && (
+                <button
+                  type="button"
+                  onClick={() => void handleTriggerSync(false)}
+                  disabled={isSyncing}
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-5 py-2.5 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(217,119,6,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.98] disabled:opacity-60"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+                  {isSyncing ? "正在同步官方數據..." : "即時同步 C&SD / ArchSD"}
+                </button>
+              )}
 
               <button
                 type="button"
@@ -410,7 +419,7 @@ export function IndicesDashboardClient({
             </div>
           </div>
 
-          {notice && (
+          {isAdminDebug && notice && (
             <div
               role="status"
               className="lg-card-sky mt-4 rounded-2xl px-4 py-2.5 text-xs font-medium text-sky-950"

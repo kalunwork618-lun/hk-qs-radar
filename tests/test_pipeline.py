@@ -115,8 +115,65 @@ class TestPartAPipeline(unittest.TestCase):
             },
         )
         self.assertEqual(len(gitems), 1)
-        self.assertEqual(gitems[0].doc_type, "明報新聞網")
+        self.assertEqual(gitems[0].doc_type, "明報")
         self.assertEqual(gitems[0].title, "北部都會區基建招標加快 業界料帶動建造業需求")
+
+    def test_news_scraper_prioritizes_now_hk01_awards_and_blocks_pr_fluff(self) -> None:
+        sample_rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>河套創科園區12億批出五組創科用地 招商局、華潤及富途等中標 - 香港01</title>
+            <link>https://www.hk01.com/article/60419213</link>
+            <pubDate>Mon, 07 Dec 2026 09:00:00 +0800</pubDate>
+            <description>河套香港園區批出五組創科用地，帶動大樓建築工程。</description>
+            <source url="https://www.hk01.com">香港01</source>
+          </item>
+          <item>
+            <title>發展局：北都累計收回逾520公頃私人土地 發放逾413億特惠補償 - Now 新聞</title>
+            <link>https://news.now.com/home/local/player?newsId=671804</link>
+            <pubDate>Wed, 02 Dec 2026 10:00:00 +0800</pubDate>
+            <description>北部都會區最新收地進度。</description>
+            <source url="https://news.now.com">Now 新聞</source>
+          </item>
+          <item>
+            <title>北都累計收回逾520公頃私地 發逾413億元特惠補償 - 香港文匯報</title>
+            <link>https://www.wenweipo.com/a/202612/02/sample.html</link>
+            <pubDate>Wed, 02 Dec 2026 11:00:00 +0800</pubDate>
+            <description>北部都會區最新收地進度。</description>
+            <source url="https://www.wenweipo.com">香港文匯報</source>
+          </item>
+          <item>
+            <title>領導峰會匯聚全球逾2600基建專家交流北都機遇 - 香港文匯報</title>
+            <link>https://www.wenweipo.com/a/202612/06/fluff.html</link>
+            <pubDate>Sun, 06 Dec 2026 09:00:00 +0800</pubDate>
+            <description>峰會致辭交流活動。</description>
+            <source url="https://www.wenweipo.com">香港文匯報</source>
+          </item>
+          <item>
+            <title>巴菲特慈善午餐以486萬港元中標 - 香港01</title>
+            <link>https://www.hk01.com/article/60417228</link>
+            <pubDate>Wed, 02 Dec 2026 08:00:00 +0800</pubDate>
+            <description>富豪拍賣慈善午餐。</description>
+            <source url="https://www.hk01.com">香港01</source>
+          </item>
+        </channel></rss>
+        """
+        scraper = NewsScraper()
+        items = scraper.parse_rss(
+            sample_rss,
+            {
+                "id": "hk_contract_awards",
+                "department_code": "新聞",
+                "doc_type": "工程中標",
+                "url": "https://news.google.com/rss/search?q=test",
+                "keywords": [],
+            },
+        )
+        # Should keep 1 HK01 contract award + 1 Now 新聞 land resumption (deduping Wen Wei Po & dropping summit/Buffett fluff)
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0].doc_type, "香港01")
+        self.assertTrue(items[0].ref_no.startswith("AWARD-"))
+        self.assertEqual(items[1].doc_type, "Now 新聞")
 
     def test_diff_engine_idempotency_and_revised_detection(self) -> None:
         engine = DiffEngine()

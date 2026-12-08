@@ -25,18 +25,20 @@ from typing import Any, Dict, List, Optional
 
 from config.prompts import SYSTEM_PROMPT, build_user_prompt
 from src.processors.diff_engine import DiffCandidate
+from src.scrapers.news_scraper import is_contract_award_news
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_TRADES_MAP = {
-    "棚架": ["棚架", "scaffold", "竹棚", "金屬棚", "防火網", "棚網"],
-    "地基": ["地基", "樁", "foundation", "piling", "斜坡", "岩土", "基坑"],
+    "工程中標": ["中標", "批出合約", "奪得合約", "獲批合約", "贏得合約", "承建合約", "批出五組創科用地", "批出第二期"],
+    "棚架": ["棚架", "scaffold", "竹棚", "金屬棚", "防火網", "棚網", "吊船"],
+    "地基": ["地基", "樁", "foundation", "piling", "斜坡", "岩土", "基坑", "隧道"],
     "混凝土": ["混凝土", "鋼筋", "concrete", "rebar", "MiC", "組裝合成", "預製"],
     "防水": ["防水", "滲水", "waterproof", "外牆", "幕牆"],
-    "機電": ["機電", "E&M", "消防", "升降機", "電力", "冷氣", "BSI", "MiMEP", "排水", "水務"],
+    "機電": ["機電", "E&M", "消防", "升降機", "電力", "冷氣", "BSI", "MiMEP", "排水", "水務", "污水"],
     "安全": ["安全", "safety", "職安", "智慧工地", "4S", "SSSS", "防火", "拆卸", "危險"],
     "Preliminaries": ["preliminaries", "地盤", "保險", "工期", "監工", "通告", "入伙紙", "表格", "測試報告"],
-    "合約管理": ["NEC", "GCC", "VO", "合約", "招標", "付款", "SOP", "付款保障", "預算案", "基建", "北部都會區"],
+    "合約管理": ["NEC", "GCC", "VO", "合約", "招標", "付款", "SOP", "付款保障", "預算案", "基建", "北部都會區", "圍標", "搶標"],
 }
 
 _CJK_SPACE_RE = re.compile(r"(?<=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])\s+(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])")
@@ -45,12 +47,15 @@ _CJK_SPACE_RE = re.compile(r"(?<=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])\s+(?
 def infer_trades_heuristic(title: str, snippet: str) -> List[str]:
     """Infer relevant HK construction trade tags deterministically when LLM is skipped."""
     combined = f"{title} {snippet}".lower()
-    matched = [
-        trade
-        for trade, keywords in DEFAULT_TRADES_MAP.items()
-        if any(kw.lower() in combined for kw in keywords)
-    ]
-    return matched[:4] if matched else ["合約管理", "Preliminaries"]
+    matched: List[str] = []
+    if is_contract_award_news(title, snippet):
+        matched.append("工程中標")
+    for trade, keywords in DEFAULT_TRADES_MAP.items():
+        if trade == "工程中標" or trade in matched:
+            continue
+        if any(kw.lower() in combined for kw in keywords):
+            matched.append(trade)
+    return matched[:5] if matched else ["合約管理", "Preliminaries"]
 
 
 def clean_summary_snippet(raw_text: str, title: str) -> str:
@@ -104,6 +109,8 @@ def build_rule_based_qs_analysis(
 
     # 1. Tender Impact (標書報價影響)
     tender_points: List[str] = []
+    if "工程中標" in trade_set:
+        tender_points.append("可作為同類公營／基建項目中標造價基準（Benchmark Pricing），並追蹤中標總承建商及聯營體（JV）即將外判的分判工程標段（NSC / Domestic Sub-contracts）。")
     if "棚架" in trade_set or "安全" in trade_set:
         tender_points.append("覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。")
     if "機電" in trade_set:
@@ -116,7 +123,7 @@ def build_rule_based_qs_analysis(
         if source_type == "government":
             tender_points.append("投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。")
         else:
-            tender_points.append("屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。")
+            tender_points.append("屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。")
 
     # 2. Contract / VO Impact (現有合約與 VO 影響)
     if source_type == "government":
@@ -124,13 +131,21 @@ def build_rule_based_qs_analysis(
             "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）"
             "評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。"
         )
+    elif "工程中標" in trade_set:
+        contract_vo_impact = (
+            "批出合約公告屬市場中標參考，對現有合約不構成 VO 或 CE；但有助分判商及顧問掌握主力總承建商手持合約量（Workload）及 NEC／傳統合約採購模式趨勢。"
+        )
     else:
         contract_vo_impact = (
             "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。"
         )
 
     # 3. Preliminaries & Subcontracting Risk
-    if "棚架" in trade_set or "安全" in trade_set:
+    if "工程中標" in trade_set:
+        preliminaries_risk = (
+            "大型項目批出後 1 至 3 個月通常為分判招標及主力材料鎖價高峰期，建議留意同區主力承建商對技術工人、機電／結構分判產能及 Preliminaries 資源的吸納效應。"
+        )
+    elif "棚架" in trade_set or "安全" in trade_set:
         preliminaries_risk = (
             "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。"
         )
@@ -326,6 +341,10 @@ class AIAnalyzer:
         trades = parsed.get("trades")
         if not isinstance(trades, list) or not trades:
             trades = infer_trades_heuristic(raw.title, raw.summary_snippet)
+        else:
+            trades = [str(t).strip() for t in trades if str(t).strip()]
+            if is_contract_award_news(raw.title, raw.summary_snippet) and "工程中標" not in trades:
+                trades = ["工程中標", *trades]
 
         citations = qs.get("citations")
         if not isinstance(citations, list) or not citations:

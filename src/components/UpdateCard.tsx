@@ -9,6 +9,7 @@ import {
   CalendarClock,
   CheckCircle2,
   Eye,
+  Trophy,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,6 +25,15 @@ interface UpdateCardProps {
   onOpenDetail?: (id: string) => void;
 }
 
+export function isContractAwardUpdate(update: UpdateRecord): boolean {
+  return (
+    update.source_type === "news" &&
+    (update.trades.includes("工程中標") ||
+      update.ref_no.startsWith("AWARD-") ||
+      update.doc_type.includes("批出合約"))
+  );
+}
+
 function getDepartmentVariant(
   dept: string,
   sourceType: UpdateRecord["source_type"]
@@ -36,6 +46,7 @@ function getDepartmentVariant(
 
 function getCardAccentClass(update: UpdateRecord): string {
   if (update.needs_manual_review) return "border-l-4 border-l-[#F59E0B]";
+  if (isContractAwardUpdate(update)) return "border-l-4 border-l-[#D97706]";
   if (update.source_type === "news") return "border-l-4 border-l-[#10B981]";
   if (update.department.toUpperCase() === "DEVB")
     return "border-l-4 border-l-indigo-600";
@@ -51,6 +62,7 @@ export function UpdateCard({
   onOpenDetail,
 }: UpdateCardProps) {
   const effectiveStatus = getEffectiveDateStatus(update.effective_date);
+  const isAward = isContractAwardUpdate(update);
 
   return (
     <Card
@@ -76,6 +88,13 @@ export function UpdateCard({
                 ? `新聞 · ${update.doc_type}`
                 : update.department}
             </Badge>
+
+            {isAward && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/90 bg-amber-100/80 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 shadow-sm">
+                <Trophy className="h-3 w-3 text-[#D97706]" />
+                工程中標
+              </span>
+            )}
 
             <span className="rounded-md border border-slate-200/80 bg-[#F1F5F9] px-2 py-0.5 font-mono text-xs font-bold text-[#0B1120]">
               {update.ref_no}

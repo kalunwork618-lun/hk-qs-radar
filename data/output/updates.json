@@ -1,118 +1,42 @@
 [
   {
-    "id": "hk-google-20261206-6ff97d-20261206",
+    "id": "hk01-hetao-5-sites-award-20261207",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "香港文匯報",
-    "ref_no": "GOOGLE-20261206-6FF97D",
-    "title": "領導峰會匯聚全球逾2600基建專家交流北都機遇",
-    "publish_date": "2026-12-06",
+    "doc_type": "香港01",
+    "ref_no": "AWARD-20261207-HK01",
+    "title": "河套創科園區12億批出五組創科用地 招商局、華潤及富途等中標（總投資逾220億）",
+    "publish_date": "2026-12-07",
     "effective_date": null,
     "change_type": "new",
     "trades": [
+      "工程中標",
       "合約管理",
+      "地基",
+      "機電",
       "Preliminaries"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE13b0ZnM1hhSmFseE9PY205UklkSzc3dFhvTkFNVDgxT2dYLWhKVHNLMTZZd3dHZ3JMZHZab3VHajRMQmRDa0FiQ043RDVhcGZxQkgtYWhJZkc0ck1Xa1ZaTUFmM3NnRU9teTNBS1B0WEdLMm5qdkg0?oc=5",
-    "content_hash": "41d2d6257d8401fb6f3d94020f202af2454423e5fe91d61be6cb902d32d74434",
+    "original_url": "https://www.hk01.com/%E5%9C%B0%E7%94%A2%E6%A8%93%E5%B8%82/60419213/%E6%B2%B3%E5%A5%97%E5%89%B5%E7%A7%91%E5%9C%92%E5%8D%8012%E5%84%84%E6%89%B9%E5%87%BA%E4%BA%94%E7%B5%84%E5%89%B5%E7%A7%91%E7%94%A8%E5%9C%B0-%E6%8B%9B%E5%95%86%E5%B1%80-%E8%8F%AF%E6%BD%A4%E5%8F%8A%E5%AF%8C%E9%80%94%E7%AD%89%E4%B8%AD%E6%A8%99",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "香港文匯報 報道「領導峰會匯聚全球逾2600基建專家交流北都機遇」。香港文匯報",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "plain_summary": "河套深港科技創新合作區香港園區批出首兩輪五組創科及人才公寓用地，總中標地價逾 12 億港元，由招商局、華潤及富途等企業聯營或獨立中標，預期帶動逾 220 億港元總投資（當中包括逾 110 億港元科研大樓及上蓋建造工程）。",
+      "tender_impact": "批出五組用地將直接於 2027 年起釋放逾 110 億港元私人及公私營合作建造工程量，涵蓋濕實驗室（Wet Lab）、高規格機電（E&M）冷氣排風、地基及 MiMEP 標段，對總承建商及專項分判屬重大新標源。",
+      "contract_vo_impact": "屬創科用地中標結果公布，不構成現有合約 VO／CE；但顯示河套園區由政府平整基建邁入上蓋大樓批量招標階段，建議顧問及承建商提早建立項目業主名冊聯繫。",
+      "preliminaries_risk": "河套園區屬跨境管制及生態敏感地帶，承建商報價須留意邊境車輛許可、跨境預製構件運輸安排、臨時水電接駁及鄰近多幅地盤同期動工的工地物流協調成本。",
       "citations": [
-        "GOOGLE-20261206-6FF97D (2026-12-06)"
+        "香港01報道 (2026-12-07)",
+        "河套香港園區五組創科用地批出結果"
       ]
-    }
-  },
-  {
-    "id": "hk-google-20261206-1b2b17-20261206",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "地產站",
-    "ref_no": "GOOGLE-20261206-1B2B17",
-    "title": "局長網誌｜國際基建卓越周2026吸引逾3.6萬人參與 發展局與本地及海外機構交換意向書|香港經濟日報",
-    "publish_date": "2026-12-06",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMiggRBVV95cUxOTnhTeXlOUVRXQnVad2NiQlNvOUFOUXpjWDZnZ0xya2I3X3h4NWpSbWpYajViWkhITnZ1c1NwZy1vaHZoYm5NbmJWNHJKeWpqYnJZemxSSmNPblZyMUc4N0R4WGhlZXlCM3lRc1BxMzZyaUxLckI1M0ZQd2wxdXZCazMxc3ltS0pkSGoyYk91emEtd0w2ZExTdm11ZFFhTjJ1Z1k5dWxQOVBxUTBfM0lJZEpEODBfNktfakUxR0FQeHh5VXFaZ2ozc0xEYjIzMWItMXdWWUxGeGNubExfRlJNYzBjeENPWjlwbGVPRjk1czdWbHVCRnVsRk5vRXI5MC14NE5wbXdZZmg2dkotaUotcV9GTVJRV25JM2V4aW90T0VfZjNmQ2c0TE9GUXlNbkVGMUxXZFRJb01MOU83alpmQkJrazI2ejR1blktSjNySFJnSmZPVFRHYWd2R1NnLWJfeEtmaG93c0xkU2g2QjlzVm1CdzY0TnlQb2hRbWtTVTJYamFTSkRXQ0wtcjlNQlJvc1VWQjZvQXNrb2p0eWtUa3JrWXJsXzFzMXZJOVo5cG1sQ2txYjc2MVRQazRTVEZlSWdCTkF2ZjB3RGpuOGZzdW5IVEtTNUZxZHhYU3g3WTlVMkJjdXZPM0kxTTBEaEFQMnRsUXBiaGdvckxMRDEyNElR?oc=5",
-    "content_hash": "045cfae81643b829e838e487d877cb1bf1d2cdf5754b82b3e1e4346111dcbc16",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "地產站 報道「局長網誌｜國際基建卓越周2026吸引逾3.6萬人參與 發展局與本地及海外機構交換意向書|香港經濟日報」。局長網誌｜國際基建卓越周2026吸引逾3.6萬人參與發展局與本地及海外機構交換意向書|香港經濟日報地產站",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261206-1B2B17 (2026-12-06)"
-      ]
-    }
-  },
-  {
-    "id": "hk-hkgovd-20261205-9132cb-20261205",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "政府公報",
-    "ref_no": "HKGOVD-20261205-9132CB",
-    "title": "財政司司長出席中九龍繞道（九龍灣段）通車儀式致辭（只有中文）（附圖／短片）",
-    "publish_date": "2026-12-05",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.info.gov.hk/gia/general/202612/05/P2026120500235.htm",
-    "content_hash": "2c2c401232a201d1a203f8958d30e5b338e6240ae78c4832d928f4e314fa375f",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "政府公報 報道「財政司司長出席中九龍繞道（九龍灣段）通車儀式致辭（只有中文）（附圖／短片）」。以下是財政司司長陳茂波今日（十二月五日）出席中九龍繞道（九龍灣段）通車儀式的致辭： Mable（運輸及物流局局長陳美寶）、Starry（立法會主席李慧琼）、Regina（行政會議非官守議員召集人葉劉淑儀）、Ben（立法會交通事務委員會主席陳恒鑌）、黃仕進教授（交通諮詢委員會主席）、各位來賓、各位朋友：大家早晨！很高興",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "HKGOVD-20261205-9132CB (2026-12-05)"
-      ]
-    }
-  },
-  {
-    "id": "hk-rthklo-20261204-7066c3-20261204",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "RTHK",
-    "ref_no": "RTHKLO-20261204-7066C3",
-    "title": "中電：將為北都園區和企業度身訂造供電",
-    "publish_date": "2026-12-04",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "機電"
-    ],
-    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1880355-20261204.htm",
-    "content_hash": "ee1ce699caf33b6cc42d07c21b22c5841af6a37fcf7c0825bdd47ad30b125253",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "RTHK 報道「中電：將為北都園區和企業度身訂造供電」。中華電力主席阮蘇少湄接受本台電視節目《廣播道會客室》訪問時表示，近年與政府緊密溝通，了解北部都會區的發展大方向，目前整個電網骨幹已經成形，將為各園區或企業度身訂造供電需要。她說，即使香港未來有3至4個，類似沙嶺規模的超算中心，中電的供電也不成問題。編輯：劉景輝",
-      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
-      "citations": [
-        "RTHKLO-20261204-7066C3 (2026-12-04)"
-      ]
-    }
+    },
+    "content_hash": "3b344b0f5c7e6c89"
   },
   {
     "id": "hk-google-20261204-fbf479-20261204",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "地產站",
+    "doc_type": "香港經濟日報",
     "ref_no": "GOOGLE-20261204-FBF479",
-    "title": "建造業三個新增工種落實「一試多證」 包括金屬棚架工、防水工等|香港經濟日報",
+    "title": "建造業三個新增工種落實「一試多證」 包括金屬棚架工、防水工及屋宇裝備監工",
     "publish_date": "2026-12-04",
     "effective_date": null,
     "change_type": "new",
@@ -137,9 +61,9 @@
     "id": "hk-google-20261204-aed257-20261204",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "singtao.ca",
+    "doc_type": "星島日報",
     "ref_no": "GOOGLE-20261204-AED257",
-    "title": "每日雜誌｜工程界蝕本搶標 惡性循環犧牲質素 私人市場萎縮 過江龍南來港搵食 減料削人手",
+    "title": "工程界蝕本搶標成惡性循環：私人市場萎縮、低價競爭掀減料削人手隱憂",
     "publish_date": "2026-12-04",
     "effective_date": null,
     "change_type": "new",
@@ -161,108 +85,32 @@
     }
   },
   {
-    "id": "hk-google-20261204-8ae71b-20261204",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "大公文匯網",
-    "ref_no": "GOOGLE-20261204-8AE71B",
-    "title": "第二屆國際基建項目領導峰會舉行開創發展新格局- 資訊",
-    "publish_date": "2026-12-04",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1fMm92dnNHQ3I2SDF4cUhaamtIbldBSk1wajEzbzhjcFR3OVZFTUEtVXFFb2M5MkdDVkZ0OUU2cGdSYm1QSFZuaGtsd2VBQzdlOW96dXQ1c2RfLUdBcVdyR2JPamRaV2E4S2FiX0FUcHU?oc=5",
-    "content_hash": "1326d7236684e006bce7aa2df4e4f7499b5d9a4d68cf0562321845f3aa50d675",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "大公文匯網 報道「第二屆國際基建項目領導峰會舉行開創發展新格局- 資訊」。大公文匯網",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261204-8AE71B (2026-12-04)"
-      ]
-    }
-  },
-  {
-    "id": "hk-google-20261204-34c7ca-20261204",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "香港文匯報",
-    "ref_no": "GOOGLE-20261204-34C7CA",
-    "title": "專訪︱洪水橋產業園主席林健鋒：唯一擔心「地不夠分」",
-    "publish_date": "2026-12-04",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5HMkNlSUJJUHNhWGZnNmlGX2VValFqNDNwNWF0NjRxWXJaa0g1NWRoUXdvTTdDcC0zLS01Mk83TExKTFdYb0F2aklTQ2tnXzVMeVZtcnlOUk5haHZtS3BYZi1pdTlEN2pKYkxobnk3SU1KRmlYd0dz?oc=5",
-    "content_hash": "b443f023a6da16959c339ddba453354987389b8c2f8652c5930ebed8c2270e9e",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "香港文匯報 報道「專訪︱洪水橋產業園主席林健鋒：唯一擔心「地不夠分」」。」。專訪︱洪水橋產業園主席林健鋒：唯一擔心「地不夠分」香港文匯報",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261204-34C7CA (2026-12-04)"
-      ]
-    }
-  },
-  {
     "id": "hk-google-20261204-32f6da-20261204",
     "source_type": "news",
     "department": "新聞",
     "doc_type": "富途牛牛",
-    "ref_no": "GOOGLE-20261204-32F6DA",
+    "ref_no": "AWARD-20261204-JDCR",
     "title": "京東與中國華潤置地聯合體贏得香港北部都會區HK$10.3億合約",
     "publish_date": "2026-12-04",
     "effective_date": null,
     "change_type": "new",
     "trades": [
-      "合約管理"
+      "工程中標",
+      "合約管理",
+      "Preliminaries",
+      "地基"
     ],
     "original_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRURfN2JaU0ljZnoxcHdNbDZKVkViWjNmYVBkVXUtc0FQaEs1WTJLLXlOck1OYkJINnp2MGJBbHc1NUlPN1hGNVROWVRtTTRPcDZ4dzRfLS1GVmNFa250ZGxpZE5iTjc1dEVDaHNEVWlSdnVPM1M4VTNVdFpIbkFBRG9CdWszOXRDZ0RKZFN2SWlnWHRGLVA3UHc5OWxKQVJQ?oc=5",
     "content_hash": "2080f0a2c7956662fc715eec50f8237f40ce9884ec046b3b9b5f80c19412b7bf",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "富途牛牛 報道「京東與中國華潤置地聯合體贏得香港北部都會區HK$10.3億合約」。富途牛牛",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "plain_summary": "京東與華潤置地聯合體成功投得香港北部都會區項目合約，中標總額約 10.3 億港元，成為北都商住及物流創科開發的最新大型批出合約。",
+      "tender_impact": "反映中資及大型聯合體在北部都會區積極投標佈局；投標部可參考是次 10.3 億港元中標基準，追蹤聯營體隨後釋出的地基、上蓋及機電分判標段（Sub-contracts）。",
+      "contract_vo_impact": "屬批出合約市場情報，對現有合約不構成 VO 或 CE，但有助分判商掌握北都私營／半公營發展項目的合約批出節奏及總承建商採購動向。",
+      "preliminaries_risk": "隨著北都多幅商業及創科用地陸續批出動工，新界北地盤臨時設施、物流運輸及熟練技工供應將轉趨緊張，建議報價時預留 Preliminaries 調整空間。",
       "citations": [
-        "GOOGLE-20261204-32F6DA (2026-12-04)"
-      ]
-    }
-  },
-  {
-    "id": "hk-google-20261204-2eec75-20261204",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "香港文匯報",
-    "ref_no": "GOOGLE-20261204-2EEC75",
-    "title": "屋宇裝備監工來了！建造業新增三工種 推行「一試多證」安排",
-    "publish_date": "2026-12-04",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8yc0ZJTHVjdXdYT3VWM1o1SWI0V2MxYjgwQUx5ZEJHYWR4OWJ3RnlEZmQzZGN3WWdGV0VtOHExN3BBZWRCUWs0dXQxa1duSkx6ejlaTWYxVXpwSXQ4alhzLV9YbUhnbU9FclFJby05Z3dKUzZfUUZN?oc=5",
-    "content_hash": "af84506602a36d8c3a9dd7eca268be8fd76980eeb368ef8ed177f4193ffec15c",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "香港文匯報 報道「屋宇裝備監工來了！建造業新增三工種 推行「一試多證」安排」。安排」。屋宇裝備監工來了！建造業新增三工種推行「一試多證」安排香港文匯報",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261204-2EEC75 (2026-12-04)"
+        "富途牛牛報道 (2026-12-04)",
+        "北部都會區 10.3 億港元中標公告"
       ]
     }
   },
@@ -321,136 +169,61 @@
     "content_hash": "eac38fa8227d119536761cf31a975e319fc91ffab7ee33f5cf8502c01e7a6bdb"
   },
   {
-    "id": "hk-yahooh-20261203-c17763-20261203",
+    "id": "hk01-asia-allied-ai-robots-20261203",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "Yahoo 香港",
-    "ref_no": "YAHOOH-20261203-C17763",
-    "title": "港鐵引新工程車及換軌枕機 換短軌省三成人手",
+    "doc_type": "香港01",
+    "ref_no": "HK01-20261203-60417495",
+    "title": "亞洲聯合基建4款地盤AI機械人明年登場 專攻渠務署蓄洪池及高危土木工序",
     "publish_date": "2026-12-03",
     "effective_date": null,
     "change_type": "new",
     "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://hk.news.yahoo.com/%E6%B8%AF%E9%90%B5%E5%BC%95%E6%96%B0%E5%B7%A5%E7%A8%8B%E8%BB%8A%E5%8F%8A%E6%8F%9B%E8%BB%8C%E6%9E%95%E6%A9%9F-%E6%8F%9B%E7%9F%AD%E8%BB%8C%E7%9C%81%E4%B8%89%E6%88%90%E4%BA%BA%E6%89%8B-200000123.html",
-    "content_hash": "befb11e74b9b4bdf118336e857c09dcb752a899532012e3c6901787d3fe7a0ab",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "Yahoo 香港 報道「港鐵引新工程車及換軌枕機 換短軌省三成人手」。港鐵每晚收車後利用俗稱「黃金兩小時」的維修時段，平均進行約200項保養維修及資產更新等工作。為提升維修效率，港鐵引入全新流動軌道維修工程車及4部更換軌枕機，其中工程車可節省約三成人手，並已率先於東鐵綫投入服務；每部更換軌枕機每晚則可更換逾30條軌枕，效率為傳統人手施工的3倍。",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "YAHOOH-20261203-C17763 (2026-12-03)"
-      ]
-    }
-  },
-  {
-    "id": "hk-hkgovd-20261203-a409db-20261203",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "政府公報",
-    "ref_no": "HKGOVD-20261203-A409DB",
-    "title": "政府批准中華電力有限公司與青山發電有限公司調高其二○二四至二八年發展計劃的總資本開支估算",
-    "publish_date": "2026-12-03",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "機電"
-    ],
-    "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300410.htm",
-    "content_hash": "620c0f6c2f05828f31356b6f8e7a706caf616685fd9151449fa2e1de9c0c1f6b",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "政府公報 報道「政府批准中華電力有限公司與青山發電有限公司調高其二○二四至二八年發展計劃的總資本開支估算」。政府今日（十二月三日）公布，行政長官會同行政會議已批准中華電力有限公司與青山發電有限公司（中電）調高其二○二四至二八年發展計劃的總資本開支估算上限，由現時529.32億元修訂為542.47億元，增加13.15億元。為配合北部都會區的提速發展、新數據中心和其他政府項目的電力需求，以及就長遠輸入零碳能源而進行的籌備工程，",
-      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
-      "citations": [
-        "HKGOVD-20261203-A409DB (2026-12-03)"
-      ]
-    }
-  },
-  {
-    "id": "hk-hkgovd-20261203-0869eb-20261203",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "政府公報",
-    "ref_no": "HKGOVD-20261203-0869EB",
-    "title": "地政總署公布渣甸山用地作電動車充電站招標結果",
-    "publish_date": "2026-12-03",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
+      "安全",
       "Preliminaries",
+      "機電",
       "合約管理"
     ],
-    "original_url": "https://www.info.gov.hk/gia/general/202612/03/P2026120300555.htm",
-    "content_hash": "59c045cb93ef98f8e6c40bc7be9771748f8f056142d3e2d823e57eccb2d4cbdb",
+    "original_url": "https://www.hk01.com/%E5%9C%B0%E7%94%A2%E6%A8%93%E5%B8%82/60417495/%E4%BA%9E%E6%B4%B2%E8%81%AF%E5%90%88%E5%9F%BA%E5%BB%BA4%E6%AC%BE%E5%9C%B0%E7%9B%A4ai%E6%A9%9F%E6%A2%B0%E4%BA%BA%E6%98%8E%E5%B9%B4%E7%99%BB%E5%A0%B4-%E5%8B%B8%E5%96%BB%E9%81%95%E8%A6%8F%E5%90%B8%E7%85%99-%E8%AD%98%E5%97%8C%E6%95%91%E5%91%BD",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "政府公報 報道「地政總署公布渣甸山用地作電動車充電站招標結果」。地政總署今日（十二月三日）公布，一幅位於香港渣甸山大坑道137號的內地段第9105號用地，以七百零二萬元批予BYD (H.K.) Co., Limited（母公司：比亞迪股份有限公司），批租期為十二年。該幅土地的地盤面積約為901.3平方米，指定作電動車充電站用途。內地段第9105號的招標收到一份標書。",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "plain_summary": "亞洲聯合基建（俊和）宣布明年推出四款自研地盤 AI 機械人，針對渠務署地下蓄洪池及土木工程中極難招聘熟練工人的高危與重複工序，同時具備違規吸煙巡查及緊急求救識別功能。",
+      "tender_impact": "工務工程「評分制」對 4S 安全智慧工地及建造機械人應用佔分比重持續上升；投標部評估土木及渠務標書時，宜對比租賃／購置建築機械人與高薪技工人工的成本效益，並善用建造業創科基金（CITF）資助。",
+      "contract_vo_impact": "屬承建商自發創新應用，不會對現有合約產生強制 VO；惟於 NEC4 目標價（Option C）合約下，如機械人應用能縮短工期或減低安全事故風險，有助改善 Pain/Gain 結算表現。",
+      "preliminaries_risk": "引入地盤 AI 巡查及禁煙監測機械人可直接回應近期勞工處嚴打地盤吸煙執法，降低被勒令停工（Suspension Notice）的 Preliminaries 延期風險，但需預留設備維護與無線網絡覆蓋開支。",
       "citations": [
-        "HKGOVD-20261203-0869EB (2026-12-03)"
+        "香港01報道 (2026-12-03)"
       ]
-    }
+    },
+    "content_hash": "f8ea81fe94cc35f9"
   },
   {
     "id": "hk-google-20261203-f1f380-20261203",
     "source_type": "news",
     "department": "新聞",
     "doc_type": "TradingView",
-    "ref_no": "GOOGLE-20261203-F1F380",
-    "title": "華營建築(01582.HK)中標香港房屋署15億港元長沙灣公屋項目 10月動工",
+    "ref_no": "AWARD-20250419-CRCC",
+    "title": "華營建築(01582.HK)中標房屋署14.73億港元長沙灣宏昌工廠大廈公屋項目",
     "publish_date": "2026-12-03",
     "effective_date": null,
     "change_type": "new",
     "trades": [
-      "合約管理",
-      "Preliminaries"
+      "工程中標",
+      "混凝土",
+      "MiC",
+      "合約管理"
     ],
     "original_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE84MzFPdHNlYWE3ZEpZd3FLRTU4SExtSFlQUUc3ZHF1RkxtbmVGc3pkQ0RnNGFmM3F5R2hxeTBtaVpkaW1IT1d0MVdWa2JfQjlhWVoyNzRqWC1yS3JDdUpWVUh1bVpOQkFVbFE?oc=5",
     "content_hash": "93d3ccf64b544a8cbe7e980ce78181338d6ddab19b06a506121be58bcd0e7463",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "TradingView 報道「華營建築(01582.HK)中標香港房屋署15億港元長沙灣公屋項目 10月動工」。TradingView",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "plain_summary": "華營建築（01582.HK）公布獲香港房屋署授出長沙灣宏昌工廠大廈公營房屋發展計劃主要建築工程合約（合約編號 20250419），合約金額約 14.73 億港元（約 15 億港元），已於 2026 年 10 月中動工。",
+      "tender_impact": "房委會市區重建公屋主合約中標價（約 14.73 億港元）為同類組裝合成（MiC）及預製構件公屋標書提供最新造價基準；分判商可留意華營建築陸續批出的裝修、防水及屋宇裝備（BSI）分判包。",
+      "contract_vo_impact": "屬上市承建商中標公告，不對其他現有合約構成 VO／CE，但顯示房委會公營房屋建築合約批出保持穩定，總承建商投標競爭依然激烈。",
+      "preliminaries_risk": "長沙灣市區地盤鄰近現有道路及商住樓宇，需額外關注交通改道、噪音許可（CNP）、預製組件吊運時段及地盤場地狹窄引致的 Preliminaries 物流成本。",
       "citations": [
-        "GOOGLE-20261203-F1F380 (2026-12-03)"
-      ]
-    }
-  },
-  {
-    "id": "hk-google-20261203-172b36-20261203",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "觀點網",
-    "ref_no": "GOOGLE-20261203-172B36",
-    "title": "港發展局：北都其中 4個新發展區已收回逾520公頃私人土地",
-    "publish_date": "2026-12-03",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1PNVhBd3JpTWQweFpYQzg4dEdZM0lHQTF2bnQ1dFMtU3VwdHpVQlltN2pPZVB1QlRHaFNHNnVtU1dURWEzZnBuamhxT2lkZ0szNUJfU2I3aVpLZmk4WUk0Z1dqRGM?oc=5",
-    "content_hash": "995d5b2c5e440ef0db37e5afc7b748ecdd6e0baf888effe33e4e494c88769104",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "觀點網 報道「港發展局：北都其中 4個新發展區已收回逾520公頃私人土地」。觀點網",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261203-172B36 (2026-12-03)"
+        "房委會合約編號 20250419 (HK$1,473M)",
+        "華營建築 01582.HK 中標公告 (2026-12-03)"
       ]
     }
   },
@@ -541,65 +314,38 @@
     "content_hash": "4162d3607bcd9d7ea40c777b202054b401b64eb42f45117a6d7233f2da4af941"
   },
   {
-    "id": "news-nm-land-resumption-20261202",
+    "id": "now-nm-land-resumption-520ha-20261202",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "觀點網",
-    "ref_no": "GNEWS-20261202-01",
-    "title": "北部都會區累計收回逾 520 公頃私人土地 發放特惠補償超 413 億港元",
-    "publish_date": "2026-12-02",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "地基",
-      "混凝土",
-      "合約管理"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1WOWlLcFBlMlQ3TGU1aGhybnozSklQcmZLZ3pEYjFxZ251aTF6dTdmZFNqTnJyZzhfYlB5ZEd5bHhUTWt3Y21wcUMwWC1LXzBhTGp5RFdZRFNHeDJDZ3VZZUYwang?oc=5",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "據港媒綜合報道，北部都會區多個新發展區至今累計已收回逾 520 公頃私人土地並發放逾 413 億港元補償，標誌着大規模地盤平整、主幹道、渠務及公營房屋上蓋工程將陸續進入密集招標與動工期。",
-      "tender_impact": "北都大規模土地平整與基建招標將持續推高新界北區的土方機械、打樁分判、預拌混凝土及熟手建築工人需求；投標部在報價未來 2–3 年北都工務合約時應審慎評估區域人力與泥頭傾倒通脹風險。",
-      "contract_vo_impact": "大型基建合約多採用 NEC4 ECC Option C 或設價格調整條款（Contract Price Fluctuations），收地移交分期（Sectional Access）若出現局部延遲，QS 須及時發出 Early Warning 並跟進 Access Date 相關之 Compensation Event。",
-      "preliminaries_risk": "北都地盤面積廣闊且多鄰近鄉郊及生態敏感區，臨時工地道路、排水沉澱池、環境監測（EM&A）及工人接駁車開支在 Preliminaries 佔比顯著高於市區地盤。",
-      "citations": [
-        "港媒綜合報道（2026-12-02）：北部都會區收地及補償進度"
-      ]
-    },
-    "content_hash": "2a01163060f821e8d063695aec266b65121ebb851579eaa7d10f16c51094933e"
-  },
-  {
-    "id": "hk-google-20261202-9dfeed-20261202",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "香港文匯報",
-    "ref_no": "GOOGLE-20261202-9DFEED",
-    "title": "北都累計收回逾520公頃私地 發逾413億元特惠補償",
+    "doc_type": "Now 新聞",
+    "ref_no": "NOW-20261202-671804",
+    "title": "發展局：北都累計收回逾520公頃私人土地 發放逾413億元特惠補償",
     "publish_date": "2026-12-02",
     "effective_date": null,
     "change_type": "new",
     "trades": [
       "合約管理",
+      "地基",
       "Preliminaries"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE00VnM2TDFVZWlpZmQyOUFjSmV1bl9sODdBdzhwaVd6Zmc3MExiNUZoVG1PVjY1T1dqM2VyVmRCQ2pUZWRodzhnM0hjT0Y1dXFPTTFWY1QzOFAtOUp3SHh1b3ZPYnM5cURxc2dwSkhaS21lTWsxVnpF?oc=5",
-    "content_hash": "5ff6cd45647bec3e365804b728c3041bb7517cde5071215f0209d5ce5297b617",
+    "original_url": "https://news.now.com/home/local/player?newsId=671804",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "香港文匯報 報道「北都累計收回逾520公頃私地 發逾413億元特惠補償」。北都累計收回逾520公頃私地發逾413億元特惠補償香港文匯報",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "plain_summary": "發展局公布北部都會區四個新發展區（包括古洞北／粉嶺北、洪水橋／厦村、元朗南及新田科技城）已累計收回逾 520 公頃私人土地，發放特惠補償超逾 413 億港元，標誌收地清拆進入交地施工高峰期。",
+      "tender_impact": "大面積熟地交收將加速 2027 至 2028 年土木平整（Site Formation）、道路渠務基建及公營房屋地基標書推出，有助穩定土木及地基界承建商的中期訂單管道。",
+      "contract_vo_impact": "對進行中北都工務合約而言，收地交地進度直接關乎業主能否按合約「工地交收日期（Access Date）」交場；若分區交地延誤，總承建商須按 NEC4 Clause 60.1(2) 及時發出早期預警及 CE 通知。",
+      "preliminaries_risk": "收地後常見地下未明構築物、棕地污染泥土修復及臨時排水改道風險，投標 QS 檢視北都平整標書時應仔細覆核地質勘探報告及污染土處置 BQ 項目。",
       "citations": [
-        "GOOGLE-20261202-9DFEED (2026-12-02)"
+        "Now 新聞報道 newsId=671804 (2026-12-02)"
       ]
-    }
+    },
+    "content_hash": "014d5e6e5147fc5a"
   },
   {
     "id": "news-devb-nec-qianhai-20261201",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "香港政府資訊中心",
+    "doc_type": "政府公報",
     "ref_no": "GNEWS-20261201-01",
     "title": "發展局推動「新工程合約」（NEC）在前海試行 拓展本地公私營及大灣區應用",
     "publish_date": "2026-12-01",
@@ -623,39 +369,40 @@
     "content_hash": "cd87853eb4ef4772bc1ca754aebd7f59b9c869c5734d19c8fdfa28f709cecb06"
   },
   {
-    "id": "hk-google-20261201-fdac5f-20261201",
+    "id": "hk01-wah-fu-gondola-incident-20261201",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "香港文匯報",
-    "ref_no": "GOOGLE-20261201-FDAC5F",
-    "title": "金門建築揚威建造業議會可持續建築大獎奪18項獎項嘉許冠同行- 財經",
+    "doc_type": "香港01",
+    "ref_no": "HK01-20261201-60416783",
+    "title": "香港仔華富邨重建地盤吊船傾側撞跌工人 業界關注高空吊船安全及停工風險",
     "publish_date": "2026-12-01",
     "effective_date": null,
     "change_type": "new",
     "trades": [
-      "合約管理",
+      "安全",
+      "棚架",
       "Preliminaries"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1nVElEMGFENDdkTmVNNTh0MHZlTjRSLUp0MzRiWE1nWEYzQXFHclJBd19CNnNCOU1ESzZ6d0U4U0FwMlNtZ1lnSm03dXoxdmNNOE01RU5BWndVQUdsUzVsSm9sZWFTd05ndzQ0VXJyc3lIUUF2OUJF?oc=5",
-    "content_hash": "105d059aac09ec1b397c6c8c38e6a0f31044770ea1a26816054b861eab5dc9cb",
+    "original_url": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60416783/%E9%A6%99%E6%B8%AF%E4%BB%94%E8%8F%AF%E5%AF%8C%E9%82%A8%E9%87%8D%E5%BB%BA%E5%9C%B0%E7%9B%A4-%E5%90%8A%E8%88%B9%E5%82%BE%E5%81%B4%E6%92%9E%E8%B7%8C%E5%B7%A5%E4%BA%BA-%E5%BE%A9%E9%81%AD%E9%90%B5%E6%9E%9D%E6%8F%92%E5%82%B7%E8%85%B3%E9%80%81%E9%99%A2",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "香港文匯報 報道「金門建築揚威建造業議會可持續建築大獎奪18項獎項嘉許冠同行- 財經」。香港文匯報",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "plain_summary": "香港仔華富邨重建地盤發生吊船（Suspended Working Platform）傾側意外，撞跌工人並遭鐵枝插傷送院；事件令公營房屋重建項目的高空作業吊船檢驗及地盤安全管理再度受關注。",
+      "tender_impact": "勞工處及房委會勢必收緊高空吊船操作證書、負載鎖定裝置及獨立安全繩檢查要求；外牆裝修、批盪及幕牆分判標書須充裕預留合資格檢查員（Form 1/2/3）及安全督導成本。",
+      "contract_vo_impact": "地盤意外引致的勞工處暫時停工通知書（Suspension Notice）通常不構成承建商可獲批 EOT 或金錢補償的理據；總承建商須透過背靠背分判條款釐清分判商安全違規的損害賠償責任。",
+      "preliminaries_risk": "公營工程若發生嚴重安全事故，除直接造成停工與保險（EC / CAR）保費續保上升外，亦會影響承建商在房委會及發展局安全表現評分（PASS / Contractor Performance Report），直接打擊未來中標率。",
       "citations": [
-        "GOOGLE-20261201-FDAC5F (2026-12-01)"
+        "香港01報道 (2026-12-01)"
       ]
-    }
+    },
+    "content_hash": "4a0b831f33c7bcbc"
   },
   {
     "id": "hk-google-20261201-7b3e4f-20261201",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "大公文匯網",
+    "doc_type": "大公文匯",
     "ref_no": "GOOGLE-20261201-7B3E4F",
-    "title": "房委會：創新科技融入設計建造及驗收 組裝合成法2.0建公營屋 提速17%",
+    "title": "房委會：創新科技融入設計建造及驗收 組裝合成法（MiC 2.0）建公營房屋提速17%",
     "publish_date": "2026-12-01",
     "effective_date": null,
     "change_type": "new",
@@ -676,63 +423,39 @@
     }
   },
   {
-    "id": "hk-google-20261130-ef36d9-20261130",
+    "id": "hk01-airport-t2-qs-icac-20261130",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "香港文匯報",
-    "ref_no": "GOOGLE-20261130-EF36D9",
-    "title": "屯門地盤火疑有人吸煙 勞工處擬檢控承建商",
-    "publish_date": "2026-11-30",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4wem5PMmZBNFBvdUdFUVE2SVNZWFRBamFYem1WdlFhbGFnRFRVVlRhT25MWklXX1Mtem81OGpjb3JxWUI3ZUVXaVpYbkFBN3JRMzF5aDB0M2hsSms0ZFJCb0h2UUFGSjUyeG14d0tRSzhpZlZKdFUw?oc=5",
-    "content_hash": "2b1183ae91b62b2584fb81e92b5baaefe8cf479135605b6f037003cf4fd93e3d",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "香港文匯報 報道「屯門地盤火疑有人吸煙 勞工處擬檢控承建商」。屯門地盤火疑有人吸煙勞工處擬檢控承建商香港文匯報",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261130-EF36D9 (2026-11-30)"
-      ]
-    }
-  },
-  {
-    "id": "hk-google-20261130-d46538-20261130",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "星島頭條",
-    "ref_no": "GOOGLE-20261130-D46538",
-    "title": "智能建造與職專教育並進 香港建造學院深化人才培訓",
+    "doc_type": "香港01",
+    "ref_no": "HK01-20261130-60416530",
+    "title": "機場T2擴建涉收賄200萬 金門建築前測量師與兩分判商東主遭廉署起訴",
     "publish_date": "2026-11-30",
     "effective_date": null,
     "change_type": "new",
     "trades": [
       "合約管理",
-      "Preliminaries"
+      "Preliminaries",
+      "安全"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMi8wJBVV95cUxQNlJmb1k0OGJtR3FCUWV3elgtQXM2ZUVwRkZoOGRTR3R2TFd2NjY2cEkyamoyendJRV9vY05GWXNUcG5ULVJ3MlhaaFVkUFpHTmNjR1NDTXNFSUdZZHhjeGJnZDhjZ1RvVnhFMXNBQ1ljc2tua1lSMXpqdEo2eGF4SkdQTkJVYXVGcjJhQ0kwRjVfeFNFaVZRLUxKY0R6eXJfYzRRVm5KbDBBWVJfSjlybVRaOTlla0puYW9yNlZlOVk4dS1BT01yZmNxQnU2YXlZTGlXYkNVTHNGWDZpMnIyYllPbGwtQ1ZXNnZBOGxjRmlnQ0hGcUh2MUJlc004RE1NbEU4RU5XNVZLRTgwMVQwenk0NFZ1V25ROGZDOWVHVlhBV1RDdTNWWk4tSURINTJUNHpwR3lSN3VscnlTbEhhN3VRWVEyOUh0dzQyR1RDc000c0REMFlsMVBZYVh5ZWtYOGhCUUF0QVFnUGlDNkJsWTlUYw?oc=5",
-    "content_hash": "81ba4db04f3df296382654d157fd79e2e49597e029114bc1743663766e8e51ab",
+    "original_url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60416530/%E6%A9%9F%E5%A0%B4t2%E6%93%B4%E5%BB%BA%E6%B6%89%E6%94%B6%E8%B3%84200%E8%90%AC-%E9%87%91%E9%96%80%E5%BB%BA%E7%AF%89%E5%89%8D%E6%B8%AC%E9%87%8F%E5%B8%AB%E8%88%87%E5%85%A9%E5%88%86%E5%88%A4%E5%95%86%E6%9D%B1%E4%B8%BB%E9%81%AD%E8%B5%B7%E8%A8%B4",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "星島頭條 報道「智能建造與職專教育並進 香港建造學院深化人才培訓」。智能建造與職專教育並進香港建造學院深化人才培訓星島頭條",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "plain_summary": "廉政公署就香港國際機場二號客運大樓（T2）擴建項目落案起訴金門建築一名高級前測量師及兩名分判商東主，指其涉嫌收受約 200 萬港元賄款以協助批出多個裝修及分判工程合約。",
+      "tender_impact": "事件為香港工程界及 QS 商務採購團隊敲響警鐘；機管局及大型總承建商預期將進一步收緊分判招標審批流程、利益衝突申報及多層獨立覆核（Tender Board Audit）制度。",
+      "contract_vo_impact": "涉案分判合約將面臨業主及總承建商根據反貪污條款（Prevention of Bribery Clause）終止合約、扣留保留金（Retention）及覆核過往 VO／中期糧單（Interim Payment）的法律風險。",
+      "preliminaries_risk": "總承建商及顧問行宜即時審視分判評標權限分工、數碼化招標審計追蹤（Audit Trail）及供應商盡職審查，避免因合規漏洞影響公營機構投標資格。",
       "citations": [
-        "GOOGLE-20261130-D46538 (2026-11-30)"
+        "香港01報道 (2026-11-30)",
+        "廉政公署機場T2擴建起訴個案"
       ]
-    }
+    },
+    "content_hash": "9747db10faf24682"
   },
   {
     "id": "hk-google-20261130-83027d-20261130",
     "source_type": "news",
     "department": "新聞",
-    "doc_type": "香港電台新聞網",
+    "doc_type": "RTHK",
     "ref_no": "GOOGLE-20261130-83027D",
     "title": "發展局：預審名單審批仍在進行 有公司聲稱已具資格似有誤導之嫌",
     "publish_date": "2026-11-30",
@@ -752,112 +475,6 @@
       "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
       "citations": [
         "GOOGLE-20261130-83027D (2026-11-30)"
-      ]
-    }
-  },
-  {
-    "id": "hk-google-20261130-6652e3-20261130",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "www.hkcna.hk",
-    "ref_no": "GOOGLE-20261130-6652E3",
-    "title": "首屆“香港鐵路新發展”技術論壇成功舉辦",
-    "publish_date": "2026-11-30",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE56NzhtZm82TC1DekkzZTFUZnRiNG91V3dJSGlaczZaTzk0UkFSX1ZJM1dTS1BsZTlfUkN2MUZYYjZZLXRjSEVWeFdkUWxVdXhBeS1RQ0lseEVreTRSeTRyQ19zVE1HcU5yLUxCbkJaSQ?oc=5",
-    "content_hash": "20b458c7db6c42c203055561ad506a54600c1489fa134a1175b6f34d3c279447",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "www.hkcna.hk 報道「首屆“香港鐵路新發展”技術論壇成功舉辦」。www.hkcna.hk",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261130-6652E3 (2026-11-30)"
-      ]
-    }
-  },
-  {
-    "id": "hk-google-20261130-1c5667-20261130",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "香港文匯報",
-    "ref_no": "GOOGLE-20261130-1C5667",
-    "title": "屯門工廈火│未確保地盤內無人吸煙 勞工處擬檢控承建商",
-    "publish_date": "2026-11-30",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9UalM4d3IxbzgtTExGa25xLTB0TDBUZzNhVEhFaTIxWGRJLTVCelU4aFR6UDZFazkzT1MxcHJsUk9ONndjQ2xlZ0dzN0UwOTBMc1NQblpkU2NPaDhFSGgyZWViM0ZUVGV1c0pLZWFvcVJxOTJ2cThr?oc=5",
-    "content_hash": "5b9aa607b6d9f6d329bfa3a683547f512a0de6a83f651a56b1d9f5be82b7b4e9",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "香港文匯報 報道「屯門工廈火│未確保地盤內無人吸煙 勞工處擬檢控承建商」。屯門工廈火│未確保地盤內無人吸煙勞工處擬檢控承建商香港文匯報",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261130-1C5667 (2026-11-30)"
-      ]
-    }
-  },
-  {
-    "id": "hk-google-20261129-eed8c0-20261129",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "UDN",
-    "ref_no": "GOOGLE-20261129-EED8C0",
-    "title": "香港屯門棚架大火、濃煙捲半空逾200洗衣工急撤：警鈴沒響| 大陸傳真| 兩岸",
-    "publish_date": "2026-11-29",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "棚架"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSnJKNE9xWjVKNDZlWFotRUw4b1dnc2VoMDBObzlXbkQ4UVJpNXRjaml4UDI1Y2IteENORmhnZkQtdmZXSU9CeVpUYkFQT042eExQd3owaS1FUExFTnZoMDFMWm1kZUlvb3hJMlhZdjgtN0RIOGdka19pTGxUcVNSV2ZTT1FjbHR0?oc=5",
-    "content_hash": "23a8aeb57b9471107bbd2221129acb242d249094977e91912872c196ba9fd183",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "UDN 報道「香港屯門棚架大火、濃煙捲半空逾200洗衣工急撤：警鈴沒響| 大陸傳真| 兩岸」。UDN",
-      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
-      "citations": [
-        "GOOGLE-20261129-EED8C0 (2026-11-29)"
-      ]
-    }
-  },
-  {
-    "id": "hk-google-20261128-d023ee-20261128",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "香港電台新聞網",
-    "ref_no": "GOOGLE-20261128-D023EE",
-    "title": "陳國基：重點推進河套香港園區和新田科技城建設",
-    "publish_date": "2026-11-28",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1rZ1ppM1ZtR0pNVHZSV0pfaGFScDgxQjM5SlpKeUdPSTFoU0VlWF95cFF6cjJVX1N3Q0R0VVZkbFN3RVdGZTJRNjRxRlZGVk53MWE3cVFxV0lDUXJGOW5ubWFpcVhQc1hFNlE2QTRPUQ?oc=5",
-    "content_hash": "5b573aaaba7bd07d5123e8f32b8def67d9f7901a2b46f5d233964e4dc654333a",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "香港電台新聞網 報道「陳國基：重點推進河套香港園區和新田科技城建設」。香港電台新聞網",
-      "tender_impact": "屬行業／政策動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "GOOGLE-20261128-D023EE (2026-11-28)"
       ]
     }
   },
@@ -912,6 +529,34 @@
         "BD Notice (2026-11-27)"
       ]
     }
+  },
+  {
+    "id": "now-bo-amendment-plan-change-20261123",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "Now 新聞",
+    "ref_no": "NOW-20261123-670563",
+    "title": "建築物條例草案修訂｜屋宇署何珮玲：考慮為工程展開後圖則改動提供清晰指引",
+    "publish_date": "2026-11-23",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries",
+      "安全"
+    ],
+    "original_url": "https://news.now.com/home/local/player?newsId=670563",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署署長何珮玲就《建築物條例》修訂草案回應業界關注，表示署方正考慮就「工程展開後的圖則改動」制定清晰作業指引，以平衡法定規管與地盤施工靈活性。",
+      "tender_impact": "修例若收緊「先施工、後補入圖則改動（Amendment Plans）」空間，設計連建造（D&B）及私人發展標書必須預留更長法定審批時間及更完整的施工前圖則協調成本。",
+      "contract_vo_impact": "對進行中私人工程合約（HKIS SFBC）影響深遠：任何業主指令改動（AI / VO）若涉及須待屋宇署預先批核圖則方可動工，承建商需清楚界定因法定審批停等引致的 EOT 與 Prolongation Cost 責任。",
+      "preliminaries_risk": "建議顧問團隊（AP / RSE / QS）及總承建商在開工前加密 BIM 碰撞檢查與設計凍結節點，避免地盤開工後頻繁修改圖則觸發法例罰則或拖慢入伙紙（OP）進度。",
+      "citations": [
+        "Now 新聞報道 newsId=670563 (2026-11-23)"
+      ]
+    },
+    "content_hash": "28b423c1fbb39ab5"
   },
   {
     "id": "devb-tcw-06-2026-20261123",
@@ -970,6 +615,37 @@
     "content_hash": "56450f28c13ad1f3747c4cbfc4eeff7a2f0b4e76f956d8294d2c6673ec125eef"
   },
   {
+    "id": "now-bo-amendment-penalty-20261120",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "Now 新聞",
+    "ref_no": "NOW-20261120-670338",
+    "title": "建築物條例擬修訂｜未得許可展開大維修最高罰200萬及囚2年 欠妥物料罰300萬",
+    "publish_date": "2026-11-20",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全",
+      "合約管理",
+      "棚架",
+      "防水",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.now.com/home/local/player?newsId=670338",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "政府公布《建築物條例》修訂建議，大幅提高違規罰則：未獲屋宇署許可展開大型樓宇維修最高可罰款 200 萬港元及監禁 2 年；使用欠妥建築物料最高罰款 300 萬港元及監禁 3 年，並規定地盤監督紀錄須備存至少 6 年。",
+      "tender_impact": "大幅推高樓宇大維修（RMAA）及承建商的質量保證與合規門檻；新標書必須計足第三方物料獨立送檢（HOKLAS Lab Test）、進場驗收紀錄數碼化存檔（6 年）及駐地盤合資格監工（TCP）開支。",
+      "contract_vo_impact": "草案一旦通過刊憲生效，對跨越生效期的大維修及建築合約將構成 Statutory Change；QS 應在合約條款中明確規定物料測試責任、退貨扣款及 6 年紀錄保存義務由總承建商及分判商承擔。",
+      "preliminaries_risk": "「欠妥物料最高罰 300 萬及囚 3 年」令棚架防火網、混凝土、防水料及批盪物料的進場檢驗成為最高優先 Preliminaries 風險項，切忌為低價搶標而採用無認證替代料。",
+      "citations": [
+        "Now 新聞報道 newsId=670338 (2026-11-20)",
+        "《建築物條例》修訂草案建議"
+      ]
+    },
+    "content_hash": "bbc6f146e98574aa"
+  },
+  {
     "id": "bd-bd-notice-20261120",
     "source_type": "government",
     "department": "BD",
@@ -1025,6 +701,66 @@
     }
   },
   {
+    "id": "now-tung-chung-west-non-lowest-bid-20261111",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "Now 新聞",
+    "ref_no": "NOW-20261111-669168",
+    "title": "港鐵東涌西站支柱疑「未到頂」 甯漢豪：加強抽驗、工務工程非最低價中標佔約四成",
+    "publish_date": "2026-11-11",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "混凝土",
+      "合約管理",
+      "安全",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.now.com/home/local/player?newsId=669168",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "就港鐵東涌西站工程出現結構支柱疑「未到頂」事件，發展局局長甯漢豪回應指當局會加強地盤抽查驗收，並披露近年工務工程採用「標書評分制」下，由非最低價投標者中標的項目佔約四成，強調並非價低者得。",
+      "tender_impact": "「非最低價中標佔四成」是極具價值的投標策略訊號：工務投標切勿盲目蝕本壓價，反而應將資源重點投入技術方案（Technical Proposal）、過往安全紀錄及創新施工（MiC / 4S / BIM）以爭取更高綜合技術評分。",
+      "contract_vo_impact": "結構構件施工欠妥（Defective Works）引致的鑿除重做、第三方獨立評估及工期延誤，均由承建商全數承擔且不得申請 VO／EOT；業主亦可援引合約條款扣減表現評分。",
+      "preliminaries_risk": "當局及港鐵勢必在混凝土澆築前檢查（Hold Point Inspection）、鋼筋接駁及非破壞性檢測（NDT）加密抽驗頻率，地盤團隊應預留更充裕的驗收審批緩衝期及駐地盤監督人手。",
+      "citations": [
+        "Now 新聞報道 newsId=669168 (2026-11-11)"
+      ]
+    },
+    "content_hash": "c40fefd9cfb32c7d"
+  },
+  {
+    "id": "now-northern-link-86b-award-20261110",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "Now 新聞",
+    "ref_no": "AWARD-20261110-NOL86B",
+    "title": "政府與港鐵簽訂北環綫全綫項目協議 批出第二期工程合約、預算造價862億元",
+    "publish_date": "2026-11-10",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "工程中標",
+      "地基",
+      "混凝土",
+      "機電",
+      "合約管理"
+    ],
+    "original_url": "https://news.now.com/home/finance/player?newsId=669077",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "特區政府與港鐵公司簽訂北環綫全綫項目協議，正式向港鐵批出北環綫第二期工程合約，全綫（合併主綫及支綫）預算造價約 862 億港元，較原本估算大減 28%，目標不遲於 2034 年同步通車。",
+      "tender_impact": "全港歷來最高造價鐵路項目（862 億港元）正式拍板批出，港鐵將以預製組件、綑綁招標（Bundled Tendering）及引入內地／國際適用鐵路標準陸續拆包招標，為未來 8 年香港隧道、車站土木及鐵路機電（E&M）承建商提供核心業務支柱。",
+      "contract_vo_impact": "港鐵在協議下承擔嚴格封頂成本控制，並預留應急款項（Contingency）應對標價波動與岩土地質風險；預期下游土木及機電合約將大量採用風險分擔機制及嚴格里程碑管制。",
+      "preliminaries_risk": "北環綫採用新鐵路標準及「綑綁招標」模式，將重塑香港大型鐵路標書的規格要求與聯營體（JV）門檻，建議本地與跨境承建商提早籌組 TBM 隧道及鐵路系統聯營團隊。",
+      "citations": [
+        "Now 新聞報道 newsId=669077 (2026-11-10)",
+        "北環綫全綫項目協議 (HK$862億)"
+      ]
+    },
+    "content_hash": "8fbd8481a20aa36c"
+  },
+  {
     "id": "bd-bd-notice-20261106",
     "source_type": "government",
     "department": "BD",
@@ -1050,6 +786,36 @@
         "BD Notice (2026-11-06)"
       ]
     }
+  },
+  {
+    "id": "cedd-yl202501-hetao-award-20261030",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "CEDD 批出合約",
+    "ref_no": "AWARD-YL/2025/01",
+    "title": "河套區發展第一期主體工程合約五（YL/2025/01）：愛銘建築–隧道股份–建信建築聯營以28.63億港元中標",
+    "publish_date": "2026-10-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "工程中標",
+      "地基",
+      "機電",
+      "合約管理"
+    ],
+    "original_url": "https://www.cedd.gov.hk/tc/tender-notices/contracts/contracts-awarded/index.html",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "土木工程拓展署（CEDD）正式批出合約編號 YL/2025/01「河套區發展：第一期主體工程—合約五—污水處理設施和其他基礎設施工程」，由愛銘建築–隧道股份–建信建築聯營以港幣 28.632 億元中標。",
+      "tender_impact": "28.63 億港元中標金額為新界北大型污水處理廠及區域基建（Civil + E&M）提供重要造價參考；聯營體中標後預計於 2026 Q4 至 2027 Q1 密集招標機電工藝設備、樁基及管網分判包。",
+      "contract_vo_impact": "屬 CEDD 正式批出合約公告；反映中港大型基建承建商組成聯營體（JV）競投丙組（Group C）20 億以上工務基建合約已成常態。",
+      "preliminaries_risk": "河套區污水及基建工程涉複雜地質、跨境水文環境保護及與毗鄰創科大樓地盤介面協調（Interface Management），需在 Preliminaries 預足環保監測及介面管理資源。",
+      "citations": [
+        "CEDD 批出合約公告 YL/2025/01 (2026-10-30)",
+        "合約金額 HK$2,863.20M"
+      ]
+    },
+    "content_hash": "b2fd8d59810da28f"
   },
   {
     "id": "bd-bd-notice-20261023",
@@ -1129,6 +895,37 @@
         "官方原文：BD Notice (2026-10-09)"
       ]
     }
+  },
+  {
+    "id": "hkha-20250491-tung-chung-133a-award-20261007",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "房委會批出合約",
+    "ref_no": "AWARD-20250491",
+    "title": "東涌第133A區公營房屋建築工程（20250491）：瑞安承建有限公司以59.98億港元中標",
+    "publish_date": "2026-10-07",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "工程中標",
+      "混凝土",
+      "MiC",
+      "機電",
+      "合約管理"
+    ],
+    "original_url": "https://yolo.com.hk/awards.html",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "香港房屋委員會批出本年度最大型公營房屋主建築合約之一「東涌第133A區公營房屋發展計劃建築工程」（合約編號 20250491），由瑞安承建有限公司以港幣 59.98 億元成功中標。",
+      "tender_impact": "接近 60 億港元的單一公屋建築合約，顯示東涌新市鎮擴展區公屋建設全速推進；預料將釋出龐大的屋宇裝備（電氣、冷氣、消防、升降機）、鋁窗幕牆、防水及精裝修分判商機，亦直接作為東涌區公屋建築單價核心基準。",
+      "contract_vo_impact": "屬房委會正式中標紀錄，不對現有合約構成 VO；連同較早批出的粉嶺北（64.83 億）及荃灣國瑞路（20.28 億），瑞安承建手持公屋訂單充裕，料影響其於後續新標書的報價進取度。",
+      "preliminaries_risk": "東涌東新填海區地盤強風及跨海物流運輸成本較市區高，大型預製組件及混凝土供應鏈排程對 Preliminaries 及工期影響顯著，分判報價宜充分計入大嶼山運輸及人員接駁開支。",
+      "citations": [
+        "房委會合約編號 20250491 (2026-10-07)",
+        "合約金額 HK$5,998.00M"
+      ]
+    },
+    "content_hash": "6be4ff0bf8392245"
   },
   {
     "id": "devb-tcw-05-2026-20260604",

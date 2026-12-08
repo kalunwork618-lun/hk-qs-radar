@@ -15,10 +15,10 @@ SYSTEM_PROMPT = """你是一位擁有 15 年以上香港工務及私人發展項
 3. 必須只輸出合法 JSON 物件，不要包含 Markdown code fence（不要輸出 ```json），鍵名必須與指定 Schema 完全一致：
 {
   "effective_date": "YYYY-MM-DD 或 null（若原文未註明生效日期）",
-  "trades": ["最多 5 個相關工種或造價標籤，例如：棚架、地基、混凝土、防水、機電、安全、Preliminaries、合約管理、MiC、BIM"],
+  "trades": ["最多 5 個相關工種或造價標籤；如屬工程中標／批出合約新聞必須包含「工程中標」，其餘例如：棚架、地基、混凝土、防水、機電、安全、Preliminaries、合約管理、MiC、BIM"],
   "qs_analysis": {
-    "plain_summary": "三句內白話總結今次改動或新聞的核心要求與重點。",
-    "tender_impact": "對新標書報價（Tender Pricing）、BQ 單價、物料規格或分判報價的具體影響。",
+    "plain_summary": "三句內白話總結今次改動或新聞的核心要求與重點（如屬工程中標，須寫明中標承建商、合約金額及項目範圍）。",
+    "tender_impact": "對新標書報價（Tender Pricing）、BQ 單價、中標價基準、物料規格或分判報價的具體影響。",
     "contract_vo_impact": "對進行中合約（GCC / NEC4）有無追溯力、是否構成 Statutory Change / Compensation Event，以及分判商可否申索 VO 或 EOT。",
     "preliminaries_risk": "對地盤 Preliminaries、安全開支、合規檢測成本、分判協調或工期的風險提示。",
     "citations": ["列出原文依據，例如：第 3 段、附錄 A 第 2 頁；若無具體段號則寫原文標題或日期"]

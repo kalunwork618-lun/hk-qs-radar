@@ -22,7 +22,7 @@ from src.processors.diff_engine import DiffEngine
 from src.processors.pdf_extractor import PdfExtractor
 from src.scrapers.base_scraper import ScrapeResult
 from src.scrapers.html_table_scraper import HtmlTableScraper
-from src.scrapers.news_scraper import NewsScraper
+from src.scrapers.news_scraper import NewsScraper, _title_similarity, deduplicate_similar_news
 from src.storage.json_store import JsonStore
 
 try:
@@ -168,6 +168,12 @@ def run_pipeline(
         "manual_review_count": 0,
     }
 
+    existing_news_titles: List[str] = [
+        str(rec.get("title", ""))
+        for rec in store.load_updates()
+        if rec.get("source_type") == "news" and rec.get("title")
+    ]
+
     for src_cfg in sources:
         scraper = html_scraper if src_cfg["_kind"] == "gov" else news_scraper
         result = scraper.run(src_cfg)
@@ -181,16 +187,28 @@ def run_pipeline(
         stats["sources_healthy"] += 1
         source_id = result.source_id
         previous_baseline = store.load_baseline(source_id)
-        candidates, next_baseline = diff_engine.diff(result.items, previous_baseline)
+        items_to_diff = (
+            deduplicate_similar_news(result.items)
+            if src_cfg["_kind"] == "news"
+            else result.items
+        )
+        candidates, next_baseline = diff_engine.diff(items_to_diff, previous_baseline)
 
         logger.info(
             "[%s] Scraped %d items -> %d new/revised candidates",
             source_id,
-            len(result.items),
+            len(items_to_diff),
             len(candidates),
         )
 
         for candidate in candidates:
+            if candidate.raw_item.source_type == "news":
+                cand_title = candidate.raw_item.title
+                if any(_title_similarity(cand_title, seen) >= 0.42 for seen in existing_news_titles):
+                    logger.info("[%s] Skipping duplicate news story across outlets: %s", source_id, cand_title)
+                    continue
+                existing_news_titles.append(cand_title)
+
             extracted_text = candidate.raw_item.summary_snippet
             needs_manual_review = False
             manual_review_reason = None

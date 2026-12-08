@@ -15,6 +15,7 @@ export const SITE_TAGLINE = "香港工程法規與造價情報雷達";
 export const SITE_FULL_TITLE = "HKQS Pulse｜港測脈搏 — 香港工程法規與造價情報雷達";
 
 export const STANDARD_TRADES = [
+  "工程中標",
   "棚架",
   "地基",
   "混凝土",

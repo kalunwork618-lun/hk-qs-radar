@@ -1,9 +1,12 @@
 """
 Hong Kong Construction & Engineering News Scraper (RSS feeds and HTML news lists).
 
-Supports multiple HK mainstream media outlets (RTHK, Yahoo HK, SCMP, Google News HK
-aggregating Ming Pao / HK01 / hket / HKEJ / Sing Tao, HK Gov Press, and CIC),
-with keyword filtering, HTML tag cleanup, publisher extraction, and deduplication.
+Focused exclusively on:
+1. Major HK construction, regulatory, safety, and infrastructure news (重點工程新聞)
+2. HK construction contract award & tender result news (工程中標新聞)
+
+Prioritizes Now 新聞, 香港01, RTHK, 明報, 香港經濟日報, 星島日報, and HK Gov Press,
+with strict PR/ceremony/non-HK filtering and cross-outlet fuzzy deduplication.
 """
 
 from __future__ import annotations
@@ -44,10 +47,55 @@ def _clean_html_text(raw: str) -> str:
     return " ".join(no_tags.split()).strip()
 
 
-def _extract_publisher_and_title(raw_title: str, explicit_source: str, fallback_doc_type: str) -> tuple[str, str]:
+def _canonicalize_publisher(raw_publisher: str, link: str = "", fallback: str = "工程新聞") -> str:
+    """Normalize publisher display names so Now 新聞 / 香港01 / RTHK render consistently."""
+    pub = raw_publisher.strip()
+    lower_pub = pub.lower()
+    lower_link = link.lower()
+
+    if "news.now.com" in lower_link or "now 新聞" in lower_pub or "now新聞" in lower_pub or lower_pub == "now news":
+        return "Now 新聞"
+    if "hk01.com" in lower_link or "香港01" in pub or lower_pub == "hk01":
+        return "香港01"
+    if "rthk.hk" in lower_link or "香港電台" in pub or lower_pub == "rthk":
+        return "RTHK"
+    if "mingpao.com" in lower_link or "明報" in pub:
+        return "明報"
+    if "hket.com" in lower_link or "經濟日報" in pub or "地產站" in pub:
+        return "香港經濟日報"
+    if "stheadline.com" in lower_link or "singtao" in lower_pub or "星島" in pub:
+        return "星島日報"
+    if "info.gov.hk" in lower_link or "政府資訊中心" in pub or "政府公報" in pub:
+        return "政府公報"
+    if "cedd.gov.hk" in lower_link:
+        return "CEDD 批出合約"
+    if "dsd.gov.hk" in lower_link:
+        return "渠務署批出合約"
+    if "archsd.gov.hk" in lower_link:
+        return "建築署批出合約"
+    if "housingauthority.gov.hk" in lower_link:
+        return "房委會批出合約"
+    if "tkww.hk" in lower_link or "大公文匯" in pub:
+        return "大公文匯"
+    if "wenweipo" in lower_link or "文匯報" in pub:
+        return "香港文匯報"
+    if "futunn" in lower_link or "富途" in pub:
+        return "富途牛牛"
+    if "tradingview" in lower_link or "tradingview" in lower_pub:
+        return "TradingView"
+
+    return pub or fallback
+
+
+def _extract_publisher_and_title(
+    raw_title: str,
+    explicit_source: str,
+    fallback_doc_type: str,
+    link: str = "",
+) -> tuple[str, str]:
     """
     Google News RSS formats titles as `Headline - Publisher Name` and includes a <source> tag.
-    Returns (clean_title, publisher_label).
+    Returns (clean_title, canonical_publisher_label).
     """
     title = _clean_html_text(raw_title)
     publisher = _clean_html_text(explicit_source)
@@ -56,18 +104,72 @@ def _extract_publisher_and_title(raw_title: str, explicit_source: str, fallback_
         suffix = f" - {publisher}"
         if title.endswith(suffix) and len(title) > len(suffix) + 6:
             title = title[: -len(suffix)].strip()
-        return title, publisher
+        # Strip trailing pipe media suffixes like `|香港經濟日報`
+        title = re.sub(r"\s*[|｜]\s*(香港經濟日報|Now 新聞|香港01|HK01|明報|星島頭條)$", "", title).strip()
+        return title, _canonicalize_publisher(publisher, link, fallback_doc_type)
 
     # Fallback: split trailing " - 媒體名" if short and clean
     if " - " in title:
         head, tail = title.rsplit(" - ", 1)
         if 2 <= len(tail.strip()) <= 24 and len(head.strip()) >= 10:
-            return head.strip(), tail.strip()
+            return head.strip(), _canonicalize_publisher(tail.strip(), link, fallback_doc_type)
 
-    return title, fallback_doc_type
+    return title, _canonicalize_publisher("", link, fallback_doc_type)
 
 
+# Reject PR fluff, conferences/ceremonies, non-construction news, and non-HK Mainland/Taiwan articles
 DEFAULT_EXCLUDE_KEYWORDS = (
+    # PR / Ceremonies / Conferences / Awards / Interviews / Training
+    "峰會",
+    "論壇",
+    "致辭",
+    "演講辭",
+    "頒獎",
+    "大獎",
+    "嘉許",
+    "揚威",
+    "專訪",
+    "人才培訓",
+    "職專教育",
+    "卓越周",
+    "局長網誌",
+    "通車儀式",
+    "動土禮",
+    "平頂儀式",
+    "開幕禮",
+    "慶典",
+    "研討會",
+    "講座",
+    "博覽會",
+    "時事全方位",
+    "度身訂造供電",
+    "充電站",
+    "資本開支估算",
+    # Non-HK Mainland / Taiwan / Overseas noise
+    "大陸傳真",
+    "兩岸",
+    "udn",
+    "聯合新聞網",
+    "河北",
+    "新疆",
+    "浙江",
+    "江蘇",
+    "四川",
+    "山東",
+    "安徽",
+    "湖南",
+    "湖北",
+    "河南",
+    "福建",
+    "廣東省國企",
+    ".sh",
+    ".sz",
+    "a股",
+    "人民幣",
+    "巴黎聖母院",
+    "羅馬",
+    "考古",
+    # Unrelated local / finance / crime / lifestyle noise
     "可卡因",
     "海關檢獲",
     "留學香港",
@@ -104,6 +206,7 @@ DEFAULT_EXCLUDE_KEYWORDS = (
     "預算案籌備",
     "財政預算案諮詢",
     "反非法勞工",
+    "反黑工",
     "東江水",
     "跨境數據",
     "教育、科技與人才",
@@ -113,54 +216,153 @@ DEFAULT_EXCLUDE_KEYWORDS = (
     "交通大致暢順",
     "交通情況會見傳媒",
     "首個工作天繁忙時段交通",
+    "巴菲特",
+    "慈善午餐",
+    "定期存款",
+    "按揭貸款",
+    "虛報收入",
+    "詐騙房委會",
+    "裝修防伏",
+    "家居裝修",
+    "室內設計",
+    "強姦",
+    "亂倫",
+    "性侵",
+    "非禮",
+    "資料外洩",
+    "暈倒",
+    "唔再係藍圖",
+    "收成期",
 )
 
-CONSTRUCTION_SIGNAL_KEYWORDS = (
+# Contract Award patterns (工程中標新聞)
+CONTRACT_AWARD_PATTERNS = (
+    re.compile(r"中標"),
+    re.compile(r"批出.{0,12}(?:合約|工程|用地|標書|項目)"),
+    re.compile(r"(?:奪得|贏得|獲批|授出|投得|承建).{0,12}(?:合約|工程|項目|標書)"),
+    re.compile(r"簽訂.{0,14}(?:項目協議|工程合約)"),
+    re.compile(r"簽署.{0,12}工程合約"),
+)
+
+# Construction context required alongside contract award matches (blocks e.g. Buffett lunch auctions)
+CONSTRUCTION_CONTEXT_KEYWORDS = (
     "工程",
     "建造",
     "建築",
     "工務",
-    "地盤",
-    "棚架",
+    "公屋",
+    "公營房屋",
+    "居屋",
+    "簡約公屋",
     "承建商",
-    "分判",
-    "招標",
-    "中標",
-    "合約",
+    "地盤",
+    "基建",
+    "北都",
+    "北部都會區",
+    "河套",
+    "北環綫",
+    "北環線",
+    "港鐵",
+    "鐵路",
+    "隧道",
+    "雨水排放",
+    "污水",
+    "避風塘",
+    "斜坡",
+    "醫院",
+    "機場",
+    "房屋署",
+    "房委會",
+    "建築署",
+    "發展局",
+    "渠務署",
+    "土木工程拓展署",
+    "路政署",
+    "水務署",
+    "創科用地",
+    "交匯處",
+    "聯營",
+)
+
+# High-signal major HK construction/engineering headlines (重點工程新聞)
+MAJOR_ENGINEERING_SIGNALS = (
+    "工務工程",
+    "建築物條例",
     "屋宇署",
     "發展局",
     "建築署",
     "房屋署",
     "房委會",
-    "地政總署",
-    "基建",
+    "渠務署",
+    "土木工程拓展署",
+    "路政署",
+    "水務署",
+    "承建商",
+    "分判商",
+    "測量師",
+    "圍標",
+    "搶標",
+    "棚架",
+    "吊船",
+    "地盤",
     "組裝合成",
     "mic",
     "mimep",
+    "新工程合約",
     "nec",
+    "付款保障",
     "一試多證",
     "預審名單",
+    "北環綫",
+    "北環線",
+    "簡約公屋",
+    "建築成本",
+    "造價",
+    "預算造價",
+    "收回逾",
+    "收地",
     "軌枕",
-    "收回",
-    "公頃",
-    "繞道",
-    "科技城",
-    "產業園",
-    "發電",
-    "供電",
-    "鐵路",
-    "construction",
-    "contractor",
-    "infrastructure",
-    "scaffold",
-    "tender",
-    "capital spending",
-    "site safety",
-    "public works",
+    "基建招標",
+    "工務招標",
+    "大維修",
+    "混凝土",
+    "鋼筋",
+    "地基",
+    "樁柱",
+    "建造業",
 )
 
+# Publisher priority when deduplicating multiple outlets covering the same story
+PUBLISHER_PRIORITY = {
+    "Now 新聞": 100,
+    "香港01": 95,
+    "CEDD 批出合約": 92,
+    "房委會批出合約": 92,
+    "渠務署批出合約": 92,
+    "建築署批出合約": 92,
+    "RTHK": 88,
+    "明報": 84,
+    "香港經濟日報": 82,
+    "星島日報": 78,
+    "政府公報": 75,
+    "富途牛牛": 70,
+    "TradingView": 68,
+    "大公文匯": 65,
+    "香港文匯報": 60,
+}
 
 _CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def is_contract_award_news(title: str, summary: str = "") -> bool:
+    """Return True if the article reports a HK construction/engineering contract award or tender win."""
+    combined = f"{title} {summary}"
+    if not any(ctx in combined for ctx in CONSTRUCTION_CONTEXT_KEYWORDS):
+        return False
+    return any(pat.search(title) for pat in CONTRACT_AWARD_PATTERNS) or (
+        any(pat.search(summary) for pat in CONTRACT_AWARD_PATTERNS)
+        and any(tok in title for tok in ("合約", "中標", "批出", "項目協議", "用地"))
+    )
 
 
 def is_construction_relevant(
@@ -170,23 +372,73 @@ def is_construction_relevant(
     exclude_keywords: List[str],
     require_chinese: bool = True,
 ) -> bool:
-    """Ensure scraped news is genuinely about HK construction, QS, tenders, or infrastructure."""
+    """
+    Strict gatekeeper: only accept genuine HK major engineering news (重點工程新聞)
+    OR HK construction contract award news (工程中標新聞).
+    """
     if require_chinese and len(_CJK_CHAR_RE.findall(title)) < 4:
         return False
     combined = f"{title} {summary}".lower()
     title_lower = title.lower()
+
     for bad in exclude_keywords:
-        if bad in combined:
+        if bad and bad in combined:
             return False
+
     if keywords:
         if not any(kw in combined for kw in keywords):
             return False
-    # Also require at least one genuine construction/engineering signal in title
-    return any(sig in title_lower for sig in CONSTRUCTION_SIGNAL_KEYWORDS)
+
+    if is_contract_award_news(title, summary):
+        return True
+
+    return any(sig in title_lower for sig in MAJOR_ENGINEERING_SIGNALS)
+
+
+def _cjk_bigrams(text: str) -> set[str]:
+    chars = _CJK_CHAR_RE.findall(text)
+    if len(chars) < 2:
+        return set(chars)
+    return {chars[i] + chars[i + 1] for i in range(len(chars) - 1)}
+
+
+def _title_similarity(a: str, b: str) -> float:
+    ga = _cjk_bigrams(a)
+    gb = _cjk_bigrams(b)
+    if not ga or not gb:
+        return 0.0
+    union = ga | gb
+    if not union:
+        return 0.0
+    return len(ga & gb) / len(union)
+
+
+def deduplicate_similar_news(items: List[RawItem], threshold: float = 0.42) -> List[RawItem]:
+    """
+    Deduplicate multiple media outlets reporting the exact same HK engineering event,
+    preserving the highest-priority publisher (Now 新聞 > 香港01 > RTHK > 明報 > ...).
+    """
+    ranked = sorted(
+        items,
+        key=lambda item: (
+            PUBLISHER_PRIORITY.get(item.doc_type, 50),
+            item.publish_date,
+        ),
+        reverse=True,
+    )
+    kept: List[RawItem] = []
+    for candidate in ranked:
+        if any(_title_similarity(candidate.title, existing.title) >= threshold for existing in kept):
+            continue
+        kept.append(candidate)
+
+    # Restore chronological order (newest first)
+    kept.sort(key=lambda item: (item.publish_date, PUBLISHER_PRIORITY.get(item.doc_type, 50)), reverse=True)
+    return kept
 
 
 class NewsScraper(BaseScraper):
-    """Scrapes HK engineering news from RSS feeds or HTML news pages."""
+    """Scrapes HK major engineering & contract award news from RSS feeds or HTML news pages."""
 
     def scrape(self, source_config: Dict[str, Any]) -> List[RawItem]:
         scraper_type = str(source_config.get("scraper_type", "rss")).lower()
@@ -242,11 +494,11 @@ class NewsScraper(BaseScraper):
         items: List[RawItem] = []
         seen_keys = set()
 
-        for idx, entry in enumerate(entries, start=1):
-            clean_title, publisher = _extract_publisher_and_title(
-                entry["title"], entry["publisher"], default_doc_type
-            )
+        for entry in entries:
             link = entry["link"]
+            clean_title, publisher = _extract_publisher_and_title(
+                entry["title"], entry["publisher"], default_doc_type, link=link
+            )
             summary = _clean_html_text(entry["summary"])
             if not clean_title or not link:
                 continue
@@ -260,7 +512,12 @@ class NewsScraper(BaseScraper):
             seen_keys.add(dedup_key)
 
             pub_date = _parse_rss_date(entry["published"])
-            source_prefix = re.sub(r"[^A-Z0-9]+", "", source_id.upper())[:6] or "NEWS"
+            is_award = is_contract_award_news(clean_title, summary)
+            source_prefix = (
+                "AWARD"
+                if is_award
+                else (re.sub(r"[^A-Z0-9]+", "", source_id.upper())[:6] or "NEWS")
+            )
             stable_tag = hashlib.sha1(
                 f"{clean_title.lower()}|{link}".encode("utf-8")
             ).hexdigest()[:6].upper()
@@ -280,7 +537,7 @@ class NewsScraper(BaseScraper):
             if len(items) >= 20:
                 break
 
-        return items
+        return deduplicate_similar_news(items)
 
     def parse_html_news(self, html: str, source_config: Dict[str, Any]) -> List[RawItem]:
         table_scraper = HtmlTableScraper(
@@ -297,19 +554,23 @@ class NewsScraper(BaseScraper):
 
         filtered: List[RawItem] = []
         for item in raw_items:
-            # Skip undated static menu/category links (e.g. CIC sidebar labels)
             if not item.publish_date or len(item.title.strip()) < 10:
                 continue
             if not is_construction_relevant(item.title, item.summary_snippet, keywords, exclude_keywords):
                 continue
             item.source_type = "news"
             item.department = str(source_config.get("department_code", "新聞"))
-            item.doc_type = str(source_config.get("doc_type", "工程新聞"))
+            item.doc_type = _canonicalize_publisher(
+                str(source_config.get("doc_type", "工程新聞")),
+                link=urljoin(base_url, item.original_url),
+            )
             item.original_url = urljoin(base_url, item.original_url)
+            is_award = is_contract_award_news(item.title, item.summary_snippet)
+            prefix = "AWARD" if is_award else "NEWS"
             stable_tag = hashlib.sha1(
                 f"{item.title.lower()}|{item.original_url}".encode("utf-8")
             ).hexdigest()[:6].upper()
-            item.ref_no = f"NEWS-{item.publish_date.replace('-', '')}-{stable_tag}"
+            item.ref_no = f"{prefix}-{item.publish_date.replace('-', '')}-{stable_tag}"
             filtered.append(item)
 
-        return filtered
+        return deduplicate_similar_news(filtered)

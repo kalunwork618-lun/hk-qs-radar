@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Noto_Sans_TC } from "next/font/google";
+import { LiquidAuroraBackdrop } from "@/components/LiquidAuroraBackdrop";
 import "./globals.css";
 
 const inter = Inter({
@@ -45,7 +46,8 @@ export default function RootLayout({
       lang="zh-Hant-HK"
       className={`${inter.variable} ${notoSansTc.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen font-sans text-slate-900 antialiased selection:bg-[#0B1120] selection:text-[#FBBF24]">
+      <body className="relative min-h-screen bg-[#0B1026] font-sans text-slate-100 antialiased selection:bg-[#22D3EE]/30 selection:text-white">
+        <LiquidAuroraBackdrop />
         {children}
       </body>
     </html>

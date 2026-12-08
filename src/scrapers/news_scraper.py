@@ -67,6 +67,118 @@ def _extract_publisher_and_title(raw_title: str, explicit_source: str, fallback_
     return title, fallback_doc_type
 
 
+DEFAULT_EXCLUDE_KEYWORDS = (
+    "可卡因",
+    "海關檢獲",
+    "留學香港",
+    "居家安老",
+    "跨境養老",
+    "樂齡友善",
+    "醫美",
+    "憲法日",
+    "憲法精神",
+    "國情認識",
+    "上市制度",
+    "美元資產",
+    "中期選舉",
+    "馬會知多少",
+    "資訊保安事故",
+    "駐港領事",
+    "駐港領團",
+    "開篷巴士",
+    "資訊守護先鋒",
+    "人工草",
+    "artificial turf",
+    "concertgoer",
+    "青年工商界",
+    "總商會論壇",
+    "穗黃埔區",
+    "輕工業",
+    "與泰國",
+    "腿式機械人",
+    "出口管制",
+    "勞顧會",
+    "充電器短路",
+    "ces 2027",
+    "ai智算中心",
+    "預算案籌備",
+    "財政預算案諮詢",
+    "反非法勞工",
+    "東江水",
+    "跨境數據",
+    "教育、科技與人才",
+    "campus bid",
+    "駐港國際商會",
+    "落實“一五”",
+    "交通大致暢順",
+    "交通情況會見傳媒",
+    "首個工作天繁忙時段交通",
+)
+
+CONSTRUCTION_SIGNAL_KEYWORDS = (
+    "工程",
+    "建造",
+    "建築",
+    "工務",
+    "地盤",
+    "棚架",
+    "承建商",
+    "分判",
+    "招標",
+    "中標",
+    "合約",
+    "屋宇署",
+    "發展局",
+    "建築署",
+    "房屋署",
+    "房委會",
+    "地政總署",
+    "基建",
+    "組裝合成",
+    "mic",
+    "mimep",
+    "nec",
+    "一試多證",
+    "預審名單",
+    "軌枕",
+    "收回",
+    "公頃",
+    "繞道",
+    "科技城",
+    "產業園",
+    "發電",
+    "供電",
+    "鐵路",
+    "construction",
+    "contractor",
+    "infrastructure",
+    "scaffold",
+    "tender",
+    "capital spending",
+    "site safety",
+    "public works",
+)
+
+
+def is_construction_relevant(
+    title: str,
+    summary: str,
+    keywords: List[str],
+    exclude_keywords: List[str],
+) -> bool:
+    """Ensure scraped news is genuinely about HK construction, QS, tenders, or infrastructure."""
+    combined = f"{title} {summary}".lower()
+    title_lower = title.lower()
+    for bad in exclude_keywords:
+        if bad in combined:
+            return False
+    if keywords:
+        if not any(kw in combined for kw in keywords):
+            return False
+    # Also require at least one genuine construction/engineering signal in title
+    return any(sig in title_lower for sig in CONSTRUCTION_SIGNAL_KEYWORDS)
+
+
 class NewsScraper(BaseScraper):
     """Scrapes HK engineering news from RSS feeds or HTML news pages."""
 
@@ -84,6 +196,8 @@ class NewsScraper(BaseScraper):
         department = str(source_config.get("department_code", "新聞"))
         default_doc_type = str(source_config.get("doc_type", "工程新聞"))
         keywords: List[str] = [str(k).lower() for k in source_config.get("keywords", []) if str(k).strip()]
+        extra_excludes = [str(k).lower() for k in source_config.get("exclude_keywords", []) if str(k).strip()]
+        exclude_keywords = list(DEFAULT_EXCLUDE_KEYWORDS) + extra_excludes
 
         entries: List[Dict[str, str]] = []
 
@@ -131,8 +245,7 @@ class NewsScraper(BaseScraper):
             if not clean_title or not link:
                 continue
 
-            combined_lower = f"{clean_title} {summary}".lower()
-            if keywords and not any(kw in combined_lower for kw in keywords):
+            if not is_construction_relevant(clean_title, summary, keywords, exclude_keywords):
                 continue
 
             dedup_key = (clean_title.lower(), link)
@@ -172,12 +285,16 @@ class NewsScraper(BaseScraper):
         raw_items = table_scraper.parse_html(html, source_config)
         self._last_raw_count = len(raw_items)
         keywords: List[str] = [str(k).lower() for k in source_config.get("keywords", []) if str(k).strip()]
+        extra_excludes = [str(k).lower() for k in source_config.get("exclude_keywords", []) if str(k).strip()]
+        exclude_keywords = list(DEFAULT_EXCLUDE_KEYWORDS) + extra_excludes
         base_url = str(source_config["url"])
 
         filtered: List[RawItem] = []
         for item in raw_items:
-            combined = f"{item.title} {item.summary_snippet}".lower()
-            if keywords and not any(kw in combined for kw in keywords):
+            # Skip undated static menu/category links (e.g. CIC sidebar labels)
+            if not item.publish_date or len(item.title.strip()) < 10:
+                continue
+            if not is_construction_relevant(item.title, item.summary_snippet, keywords, exclude_keywords):
                 continue
             item.source_type = "news"
             item.department = str(source_config.get("department_code", "新聞"))

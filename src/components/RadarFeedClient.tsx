@@ -68,15 +68,15 @@ export function RadarFeedClient({ updates }: RadarFeedClientProps) {
             id="filter-saved-updates-btn"
             type="button"
             onClick={() => setOnlySaved((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-all active:scale-[0.98] ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-xl transition-all active:scale-[0.98] ${
               onlySaved
-                ? "border-[#F59E0B] bg-[#0B1120] text-[#FBBF24] shadow-sm"
-                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                ? "border-[#FBBF24]/50 bg-[#F59E0B]/20 text-[#FDE68A] shadow-[0_6px_18px_-6px_rgba(245,158,11,0.45)]"
+                : "border-white/20 bg-white/10 text-slate-200 hover:border-white/35 hover:bg-white/15 hover:text-white"
             }`}
           >
             <Bookmark
               className={`h-3.5 w-3.5 ${
-                onlySaved ? "fill-[#FBBF24] text-[#FBBF24]" : "text-[#D97706]"
+                onlySaved ? "fill-[#FBBF24] text-[#FBBF24]" : "text-[#FBBF24]"
               }`}
             />
             僅看收藏
@@ -89,10 +89,10 @@ export function RadarFeedClient({ updates }: RadarFeedClientProps) {
             id="filter-unread-updates-btn"
             type="button"
             onClick={() => setHideRead((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-all active:scale-[0.98] ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-xl transition-all active:scale-[0.98] ${
               hideRead
-                ? "border-[#0284C7] bg-sky-50 text-[#0284C7] shadow-sm"
-                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                ? "border-[#22D3EE]/55 bg-[#22D3EE]/20 text-[#A5F3FC] shadow-[0_6px_18px_-6px_rgba(34,211,238,0.4)]"
+                : "border-white/20 bg-white/10 text-slate-200 hover:border-white/35 hover:bg-white/15 hover:text-white"
             }`}
           >
             <EyeOff className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export function RadarFeedClient({ updates }: RadarFeedClientProps) {
             <button
               type="button"
               onClick={clearReadHistory}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <CheckCheck className="h-3.5 w-3.5" />
               清除已讀標記
@@ -116,7 +116,7 @@ export function RadarFeedClient({ updates }: RadarFeedClientProps) {
           )}
         </div>
 
-        <p className="hidden text-[11px] text-slate-400 sm:block">
+        <p className="hidden text-[11px] text-slate-300 sm:block">
           提示：點擊「快速預覽」可在同頁直接翻閱四格 QS 分析（鍵盤 ← / → 切換）
         </p>
       </div>
@@ -124,18 +124,18 @@ export function RadarFeedClient({ updates }: RadarFeedClientProps) {
       {/* Feed List */}
       <section aria-label="法例與技術更新清單" className="space-y-3.5">
         {visibleUpdates.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+          <div className="lg-card rounded-3xl px-6 py-16 text-center">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-cyan-300">
               <FileSearch className="h-5 w-5" />
             </div>
-            <h2 className="mt-3 text-base font-semibold text-slate-900">
+            <h2 className="mt-3 text-base font-semibold text-white">
               {onlySaved
                 ? "暫時未有已收藏的法規或新聞"
                 : hideRead
                 ? "目前列表所有更新均已閱讀"
                 : "找不到符合條件的更新項目"}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-300">
               {onlySaved
                 ? "點擊卡片右上角的書籤圖示，即可收藏重要通告留待開會或投標跟進。"
                 : hideRead

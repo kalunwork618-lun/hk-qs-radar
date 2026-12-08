@@ -342,11 +342,11 @@ export function IndicesDashboardClient({
   };
 
   return (
-    <div className="min-h-screen text-slate-900 md:pb-20">
+    <div className="min-h-screen text-slate-100 md:pb-20">
       <Navbar activeSource="indices" />
 
-      {/* Victoria Harbour Obsidian Liquid Glass Hero */}
-      <section className="relative isolate overflow-hidden border-b border-white/15 bg-gradient-to-b from-[#060B16] via-[#0B1528] to-[#11223E] text-white">
+      {/* Transparent Liquid Glass Hero over Global Aurora Backdrop */}
+      <section className="relative isolate overflow-hidden border-b border-white/15 text-white">
         <HarmonicWaveBackdrop density="banner" className="opacity-65" />
         <div
           aria-hidden="true"
@@ -840,8 +840,8 @@ export function IndicesDashboardClient({
 
         {/* Search bar for detailed 12-month tables */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <Layers className="h-4 w-4 text-[#F59E0B]" />
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <Layers className="h-4 w-4 text-[#FBBF24]" />
             <span>12 個月詳細數據表（橫向可滑動查看逐月數值）</span>
           </div>
           <div className="relative w-full sm:w-72">
@@ -851,7 +851,7 @@ export function IndicesDashboardClient({
               value={tableQuery}
               onChange={(e) => setTableQuery(e.target.value)}
               placeholder="篩選工種或材料（如 紮鐵、電工、鋼筋）"
-              className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20"
+              className="w-full rounded-full border border-white/20 bg-[#070B1E]/65 py-2 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-400 backdrop-blur-xl focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/25"
             />
           </div>
         </div>

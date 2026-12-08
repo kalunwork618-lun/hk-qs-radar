@@ -99,40 +99,40 @@ export default async function UpdateDetailPage({
         {/* Breadcrumb Navigation: 首頁 > 情報雷達 > 部門 > 編號 */}
         <nav
           aria-label="麵包屑導覽"
-          className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500"
+          className="lg-dark-pill inline-flex flex-wrap items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs text-slate-300"
         >
-          <Link href="/" className="font-medium hover:text-[#0B1120]">
+          <Link href="/" className="font-medium hover:text-white">
             主頁
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <Link href="/radar" className="font-medium hover:text-[#0B1120]">
+          <Link href="/radar" className="font-medium hover:text-white">
             情報雷達
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
           <Link
             href={`/radar?dept=${encodeURIComponent(update.department)}`}
-            className="font-medium hover:text-[#0B1120]"
+            className="font-medium hover:text-white"
           >
             {deptLabel}
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <span className="font-mono font-semibold text-[#0B1120]">
+          <span className="font-mono font-semibold text-[#FBBF24]">
             {update.ref_no}
           </span>
         </nav>
 
-        {/* Manual Review Yellow Warning Banner */}
+        {/* Manual Review Amber Liquid Glass Banner */}
         {update.needs_manual_review && (
           <div
             role="alert"
-            className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3.5 text-amber-950 shadow-sm"
+            className="lg-card-amber flex items-start gap-3 rounded-2xl px-4 py-3.5 text-amber-100"
           >
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#D97706]" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#FBBF24]" />
             <div className="space-y-1 text-sm">
-              <p className="font-semibold">
+              <p className="font-semibold text-white">
                 此文件需要人工查閱官方原文（掃描版 PDF 或無法完整抽取文字）
               </p>
-              <p className="text-xs leading-relaxed text-amber-900/90">
+              <p className="text-xs leading-relaxed text-amber-100/90">
                 系統偵測到此政府文件的 PDF 正文文字量不足（疑似掃描影像檔），為防止 AI
                 產生幻覺或誤讀技術規格數值，已暫停深度自動解析。請直接點擊下方「查看官方原文
                 PDF／網頁」核對原文。

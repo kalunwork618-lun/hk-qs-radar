@@ -45,42 +45,28 @@ export default async function LandingPage() {
     <div className="flex min-h-screen flex-col">
       <Navbar activeSource="home" />
 
-      {/* 1. Hero Section — Victoria Harbour Obsidian + 3D Harmonic Wave + Liquid Glass Preview */}
-      <section className="relative isolate overflow-hidden border-b border-white/15 bg-gradient-to-b from-[#060B16] via-[#0B1528] to-[#11223E] text-white">
-        <HarmonicWaveBackdrop density="hero" className="opacity-75" />
-
-        {/* Subtle luminous optical halos */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-[#38BDF8]/15 blur-[110px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-16 h-80 w-80 rounded-full bg-[#F59E0B]/15 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070D19]/85 via-transparent to-[#060B16]/40"
-        />
+      {/* 1. Hero Section — Transparent over Full-Page Liquid Glass Aurora + 3D Harmonic Wave */}
+      <section className="relative isolate overflow-hidden border-b border-white/15 text-white">
+        <HarmonicWaveBackdrop density="hero" className="opacity-70" />
 
         <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:py-20">
           {/* Left: Brand Value Proposition & Primary CTAs */}
           <div className="lg:col-span-7">
             <div className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1">
-              <span className="h-2 w-2 rounded-full bg-[#10B981] shadow-[0_0_8px_#10B981]" />
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#7DD3FC]">
+              <span className="h-2 w-2 rounded-full bg-[#22D3EE] shadow-[0_0_10px_#22D3EE]" />
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#67E8F9]">
                 HKQS PULSE · 港測脈搏 · FOR HONG KONG QUANTITY SURVEYORS
               </p>
             </div>
 
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#F8FAFC] sm:text-4xl lg:text-[44px] lg:leading-[1.16]">
+            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[44px] lg:leading-[1.16]">
               每日 3 分鐘，掌握影響香港工程造價與合約的
-              <span className="bg-gradient-to-r from-[#FDE68A] via-[#FBBF24] to-[#38BDF8] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#FDE68A] via-[#22D3EE] to-[#A78BFA] bg-clip-text text-transparent">
                 法規脈搏
               </span>
             </h1>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
               自動監測屋宇署（BD）、發展局（DEVB）、七大工務招標及香港多媒體工程新聞。透過香港 QS 視角實戰分析，迅速識別
               <strong className="font-semibold text-white">標書報價影響</strong>、
               <strong className="font-semibold text-white">現有合約 VO／CE 追溯力</strong>與
@@ -91,7 +77,7 @@ export default async function LandingPage() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/radar"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-6 py-3 text-sm font-bold text-[#070D19] shadow-[0_12px_28px_-6px_rgba(245,158,11,0.5)] transition-all hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-6 py-3 text-sm font-bold text-[#070D19] shadow-[0_12px_32px_-6px_rgba(245,158,11,0.6)] transition-all hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98]"
               >
                 <span>免費進入情報雷達</span>
                 <ArrowRight className="h-4 w-4" />
@@ -99,61 +85,61 @@ export default async function LandingPage() {
 
               <Link
                 href="/tenders"
-                className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-[#BAE6FD] transition-all hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-white/15 hover:text-white active:scale-[0.98]"
+                className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-[#BAE6FD] transition-all hover:-translate-y-0.5 hover:border-[#22D3EE]/60 hover:bg-white/15 hover:text-white active:scale-[0.98]"
               >
-                <MapIcon className="h-4 w-4 text-[#38BDF8]" />
+                <MapIcon className="h-4 w-4 text-[#22D3EE]" />
                 <span>開啟公務招標 3D 地圖</span>
               </Link>
 
               <Link
                 href="/indices"
-                className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-slate-200 transition-all hover:-translate-y-0.5 hover:border-[#FBBF24]/50 hover:bg-white/15 hover:text-[#FDE68A] active:scale-[0.98]"
+                className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-[#FBBF24]/50 hover:bg-white/15 hover:text-[#FDE68A] active:scale-[0.98]"
               >
                 <LineChart className="h-4 w-4 text-[#FBBF24]" />
                 <span>造價與日薪指數</span>
               </Link>
             </div>
 
-            {/* Live Key Metrics Row in Frosted Obsidian Glass Capsules */}
+            {/* Live Key Metrics Row in Frosted Liquid Glass Capsules */}
             <div className="mt-8 grid grid-cols-3 gap-3">
-              <div className="lg-dark-pill rounded-2xl px-4 py-3.5">
+              <div className="lg-card rounded-2xl px-4 py-3.5">
                 <div className="font-mono text-xl font-bold text-[#FBBF24] tabular-nums sm:text-2xl">
                   {stats.weeklyGovCount} 份
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-300">
+                <div className="mt-0.5 text-[11px] text-slate-200">
                   本週 BD / DEVB 更新
                 </div>
               </div>
-              <div className="lg-dark-pill rounded-2xl px-4 py-3.5">
-                <div className="font-mono text-xl font-bold text-[#38BDF8] tabular-nums sm:text-2xl">
+              <div className="lg-card rounded-2xl px-4 py-3.5">
+                <div className="font-mono text-xl font-bold text-[#22D3EE] tabular-nums sm:text-2xl">
                   {tenderSummary.openCount} 份
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-300">
+                <div className="mt-0.5 text-[11px] text-slate-200">
                   進行中招標（{tenderSummary.groupCOpenCount} 份 &gt;HK$400M）
                 </div>
               </div>
-              <div className="lg-dark-pill rounded-2xl px-4 py-3.5">
+              <div className="lg-card rounded-2xl px-4 py-3.5">
                 <div className="font-mono text-xl font-bold text-[#34D399] tabular-nums sm:text-2xl">
                   {bpi ? bpi.latestValue.toLocaleString("en-HK") : "2,032"}
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-300">
+                <div className="mt-0.5 text-[11px] text-slate-200">
                   ArchSD BPI 投標指數
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right: Real Live Pulse Preview Card in Frosted Liquid Glass */}
+          {/* Right: Real Live Pulse Preview Card in Translucent Liquid Glass */}
           <div className="lg:col-span-5">
             <div className="lg-dark-surface lg-specular-edge rounded-3xl p-5">
               <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_8px_#10B981]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] shadow-[0_0_10px_#34D399]" />
                   <span className="text-xs font-bold tracking-wide text-white">
                     實時監測脈搏 · 最新更新
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[11px] text-slate-300 tabular-nums">
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-slate-200 tabular-nums">
                   <Clock className="h-3 w-3 text-[#FBBF24]" />
                   {formatHkDateTime(stats.lastUpdatedAt)}
                 </span>
@@ -164,16 +150,16 @@ export default async function LandingPage() {
                   <Link
                     key={item.id}
                     href={`/updates/${encodeURIComponent(item.id)}`}
-                    className="group block rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#38BDF8]/55 hover:bg-white/[0.11]"
+                    className="group block rounded-2xl border border-white/15 bg-white/[0.06] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22D3EE]/60 hover:bg-white/[0.13]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                             item.department === "BD"
-                              ? "bg-sky-400/20 text-[#7DD3FC]"
+                              ? "bg-cyan-400/20 text-[#67E8F9]"
                               : item.department === "DEVB"
-                              ? "bg-indigo-400/20 text-indigo-200"
+                              ? "bg-violet-500/25 text-violet-200"
                               : "bg-emerald-400/20 text-emerald-200"
                           }`}
                         >
@@ -183,14 +169,14 @@ export default async function LandingPage() {
                           {item.ref_no}
                         </span>
                       </div>
-                      <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+                      <span className="font-mono text-[10px] text-slate-300 tabular-nums">
                         {item.publish_date}
                       </span>
                     </div>
-                    <h2 className="mt-1.5 line-clamp-1 text-xs font-semibold text-slate-100 group-hover:text-white sm:text-sm">
+                    <h2 className="mt-1.5 line-clamp-1 text-xs font-semibold text-white group-hover:text-[#67E8F9] sm:text-sm">
                       {item.title}
                     </h2>
-                    <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-300/85">
+                    <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-300">
                       {item.qs_analysis.plain_summary}
                     </p>
                   </Link>
@@ -198,7 +184,7 @@ export default async function LandingPage() {
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-300">
                   每日 HKT 08:00 自動抓取並比對 Baseline
                 </span>
                 <Link
@@ -214,10 +200,10 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      {/* 2. Authoritative Sources Coverage Strip — Frosted Glass Pills */}
+      {/* 2. Authoritative Sources Coverage Strip — Translucent Liquid Glass Pills */}
       <section
         aria-label="涵蓋香港官方與媒體來源"
-        className="border-b border-white/60 bg-white/35 backdrop-blur-md"
+        className="border-b border-white/10 bg-white/[0.03] backdrop-blur-md"
       >
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -226,8 +212,8 @@ export default async function LandingPage() {
                 key={src.label}
                 className="lg-card lg-card-interactive rounded-2xl px-3.5 py-3"
               >
-                <div className="text-xs font-bold text-[#0B1120]">{src.label}</div>
-                <div className="mt-0.5 truncate text-[11px] text-slate-600">
+                <div className="text-xs font-bold text-white">{src.label}</div>
+                <div className="mt-0.5 truncate text-[11px] text-slate-300">
                   {src.sub}
                 </div>
               </div>
@@ -236,16 +222,16 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      {/* 3. Three Practical HK QS Role Scenarios — Luminous Frosted Glass Cards */}
+      {/* 3. Three Practical HK QS Role Scenarios — Luminous Liquid Glass Cards */}
       <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#D97706]">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#22D3EE]">
             BUILT FOR HK QUANTITY SURVEYORS
           </p>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#0B1120] sm:text-3xl">
+          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
             不再逐個政府網頁翻查 PDF，直接對準造價與合約痛點
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-slate-300">
             針對香港顧問行、大判、發展商及分判商 QS 日常最耗時的三個場景度身訂造。
           </p>
         </div>

@@ -4,59 +4,39 @@
 
 @layer base {
   :root {
-    --background: 214 35% 95%;
-    --foreground: 222.2 47.4% 11.2%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 47.4% 11.2%;
-    --radius: 0.875rem;
+    --background: 229 55% 10%;
+    --foreground: 210 40% 98%;
+    --card: 229 45% 14%;
+    --card-foreground: 210 40% 98%;
+    --primary: 43 96% 56%;
+    --primary-foreground: 229 55% 10%;
+    --secondary: 225 38% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 225 38% 18%;
+    --muted-foreground: 215 20% 72%;
+    --accent: 188 86% 53%;
+    --accent-foreground: 229 55% 10%;
+    --border: 224 35% 28%;
+    --input: 224 35% 24%;
+    --ring: 188 86% 53%;
+    --radius: 1rem;
   }
 
   * {
     @apply border-border;
   }
 
+  html {
+    color-scheme: dark;
+  }
+
   body {
-    @apply text-slate-900 antialiased;
-    background-color: #ecf2f9;
-    background-image:
-      radial-gradient(
-        circle at 12% 14%,
-        rgba(56, 189, 248, 0.16) 0%,
-        transparent 38%
-      ),
-      radial-gradient(
-        circle at 86% 18%,
-        rgba(245, 158, 11, 0.11) 0%,
-        transparent 36%
-      ),
-      radial-gradient(
-        circle at 52% 64%,
-        rgba(99, 102, 241, 0.08) 0%,
-        transparent 44%
-      ),
-      radial-gradient(
-        circle at 84% 88%,
-        rgba(14, 165, 233, 0.12) 0%,
-        transparent 40%
-      ),
-      linear-gradient(180deg, #e9f0f8 0%, #f3f6fb 48%, #ebf1f8 100%);
-    background-attachment: fixed;
+    @apply bg-[#0B1026] text-slate-100 antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   :focus-visible {
-    outline: 2px solid #0284c7;
+    outline: 2px solid #22d3ee;
     outline-offset: 2px;
   }
 
@@ -72,7 +52,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Hide scrollbars cleanly for horizontal pill scrollers on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -82,26 +61,49 @@
 }
 
 /* ============================================================================
-   HKQS Pulse — Liquid Glass Architectural Surface System
-   Light Frosted Pearl Glass + Victoria Harbour Obsidian Glass
+   HKQS Pulse — Full-Immersion Liquid Glass Optical System
+   Palette: Deep Sapphire #0B1026 · Aurora Violet #7C5CFF · Optical Cyan #22D3EE · Pulse Gold #FBBF24
    ============================================================================ */
 
-/* Frosted Pearl Liquid Glass Card (for primary data cards, charts, tables) */
+/* Primary Translucent Liquid Glass Card */
 .lg-card {
+  position: relative;
   background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(255, 255, 255, 0.62) 55%,
-    rgba(246, 250, 255, 0.76) 100%
+    145deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(34, 211, 238, 0.08) 100%
   );
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(28px) saturate(205%);
+  -webkit-backdrop-filter: blur(28px) saturate(205%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f1f5f9;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    inset 0 -1px 0 rgba(148, 163, 184, 0.18),
-    0 14px 36px -16px rgba(15, 23, 42, 0.12),
-    0 1px 2px rgba(15, 23, 42, 0.05);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(124, 92, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px -18px rgba(3, 7, 18, 0.72);
+}
+
+/* Subtle glossy Liquid Glass specular sheen on top-left corner */
+.lg-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 26%,
+    transparent 52%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lg-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .lg-card-interactive {
@@ -109,158 +111,344 @@
     transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 220ms ease,
-    background-color 220ms ease;
+    background 220ms ease;
 }
 
 .lg-card-interactive:hover {
-  transform: translateY(-2px);
-  border-color: rgba(56, 189, 248, 0.48);
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.55);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(56, 189, 248, 0.2),
-    0 22px 48px -18px rgba(15, 23, 42, 0.18),
-    0 0 0 1px rgba(255, 255, 255, 0.9);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(34, 211, 238, 0.32),
+    0 28px 64px -18px rgba(3, 7, 18, 0.85),
+    0 0 28px -8px rgba(34, 211, 238, 0.28);
 }
 
-/* Frosted Sticky Glass Bar (FilterBar, toolbars) */
+/* Sticky Liquid Glass Filter Bar */
 .lg-bar {
+  position: relative;
   background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(248, 251, 255, 0.72) 100%
+    145deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(15, 23, 56, 0.55) 100%
   );
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(30px) saturate(210%);
+  -webkit-backdrop-filter: blur(30px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f1f5f9;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    0 14px 32px -18px rgba(15, 23, 42, 0.14),
-    0 1px 2px rgba(15, 23, 42, 0.05);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+    0 20px 48px -18px rgba(3, 7, 18, 0.78);
 }
 
-/* Frosted Glass Segmented Track & Pill */
+/* Recessed Glass Segmented Capsule Track */
 .lg-segment-track {
-  background: rgba(226, 234, 244, 0.62);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(6, 10, 26, 0.52);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    inset 0 1px 3px rgba(15, 23, 42, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.8);
+    inset 0 2px 6px rgba(0, 0, 0, 0.38),
+    0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
+/* Inner Sub-Card Glass Pill */
 .lg-pill-light {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f1f5f9;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 6px rgba(15, 23, 42, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px -10px rgba(3, 7, 18, 0.55);
 }
 
-/* Tinted Optical Glass Cards (Amber, Sky, Emerald KPI accents) */
+/* Tinted Translucent Liquid Glass KPI Cards */
 .lg-card-amber {
+  position: relative;
   background: linear-gradient(
-    155deg,
-    rgba(255, 251, 235, 0.84) 0%,
-    rgba(254, 243, 199, 0.6) 100%
+    145deg,
+    rgba(245, 158, 11, 0.24) 0%,
+    rgba(251, 191, 36, 0.09) 60%,
+    rgba(11, 16, 38, 0.45) 100%
   );
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(252, 211, 77, 0.65);
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fef3c7;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-    0 14px 36px -16px rgba(217, 119, 6, 0.16);
+    inset 0 1.5px 0 rgba(254, 243, 199, 0.48),
+    0 18px 44px -16px rgba(245, 158, 11, 0.32);
 }
 
 .lg-card-sky {
+  position: relative;
   background: linear-gradient(
-    155deg,
-    rgba(240, 249, 255, 0.84) 0%,
-    rgba(224, 242, 254, 0.6) 100%
+    145deg,
+    rgba(34, 211, 238, 0.22) 0%,
+    rgba(56, 189, 248, 0.08) 60%,
+    rgba(11, 16, 38, 0.45) 100%
   );
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(125, 211, 252, 0.65);
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: #e0f2fe;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-    0 14px 36px -16px rgba(2, 132, 199, 0.16);
+    inset 0 1.5px 0 rgba(207, 250, 254, 0.48),
+    0 18px 44px -16px rgba(34, 211, 238, 0.3);
 }
 
 .lg-card-emerald {
-  background: linear-gradient(
-    155deg,
-    rgba(236, 253, 245, 0.84) 0%,
-    rgba(209, 250, 229, 0.56) 100%
-  );
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(110, 231, 183, 0.65);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-    0 14px 36px -16px rgba(16, 185, 129, 0.16);
-}
-
-/* Victoria Harbour Obsidian Liquid Glass (Hero cards, Navbar, Command Bar, Dock) */
-.lg-dark-surface {
+  position: relative;
   background: linear-gradient(
     145deg,
-    rgba(15, 23, 42, 0.78) 0%,
-    rgba(9, 15, 30, 0.68) 55%,
-    rgba(19, 34, 61, 0.74) 100%
+    rgba(16, 185, 129, 0.22) 0%,
+    rgba(52, 211, 153, 0.08) 60%,
+    rgba(11, 16, 38, 0.45) 100%
   );
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #d1fae5;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(56, 189, 248, 0.12),
-    0 24px 60px -18px rgba(2, 6, 23, 0.68);
+    inset 0 1.5px 0 rgba(209, 250, 229, 0.45),
+    0 18px 44px -16px rgba(16, 185, 129, 0.28);
+}
+
+/* Deep Crystal Liquid Glass (Hero cards, Command Palette, Dock, Modals) */
+.lg-dark-surface {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(17, 24, 58, 0.62) 48%,
+    rgba(124, 92, 255, 0.14) 100%
+  );
+  backdrop-filter: blur(32px) saturate(215%);
+  -webkit-backdrop-filter: blur(32px) saturate(215%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(34, 211, 238, 0.25),
+    0 28px 70px -18px rgba(2, 6, 23, 0.82);
 }
 
 .lg-dark-pill {
-  background: rgba(15, 23, 42, 0.58);
-  backdrop-filter: blur(16px) saturate(170%);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(11, 16, 38, 0.48) 100%
+  );
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 8px 24px -8px rgba(2, 6, 23, 0.5);
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 26px -10px rgba(2, 6, 23, 0.65);
 }
 
 .lg-obsidian-banner {
+  position: relative;
   background: linear-gradient(
     135deg,
-    #070d19 0%,
-    #0c1629 48%,
-    #132544 100%
+    rgba(124, 92, 255, 0.2) 0%,
+    rgba(11, 16, 38, 0.68) 46%,
+    rgba(34, 211, 238, 0.18) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(28px) saturate(205%);
+  -webkit-backdrop-filter: blur(28px) saturate(205%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 22px 50px -22px rgba(7, 13, 25, 0.7);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(34, 211, 238, 0.22),
+    0 24px 60px -20px rgba(3, 7, 18, 0.78);
 }
 
-/* Specular beam shimmer line on top edge of premium containers */
+/* Luminous Chromatic Specular Edge Beam */
 .lg-specular-edge {
   position: relative;
 }
 .lg-specular-edge::before {
   content: "";
   position: absolute;
-  inset: 0 12% auto 12%;
-  height: 1px;
+  inset: 0 8% auto 8%;
+  height: 1.5px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.55) 35%,
-    rgba(251, 191, 36, 0.6) 50%,
-    rgba(56, 189, 248, 0.55) 65%,
+    rgba(124, 92, 255, 0.75) 22%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(34, 211, 238, 0.85) 78%,
     transparent 100%
   );
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
+}
+
+/* ============================================================================
+   High-Contrast Dark Liquid Glass Adaptation for Nested Content
+   Ensures tables, charts, cards, and inputs inside .lg-card/.lg-bar/.lg-card-*
+   maintain crisp >= 4.5:1 legibility over the deep sapphire aurora backdrop.
+   ============================================================================ */
+.lg-card .text-slate-900,
+.lg-card .text-\[\#0B1120\],
+.lg-bar .text-slate-900,
+.lg-bar .text-\[\#0B1120\],
+.lg-card-amber .text-amber-950,
+.lg-card-amber .text-amber-900,
+.lg-card-sky .text-\[\#0B1120\],
+.lg-card-sky .text-sky-900,
+.lg-card-emerald .text-\[\#0B1120\],
+.lg-card-emerald .text-emerald-900 {
+  color: #f8fafc !important;
+}
+
+.lg-card .text-slate-800,
+.lg-card .text-slate-700,
+.lg-bar .text-slate-800,
+.lg-bar .text-slate-700,
+.lg-card-amber .text-amber-800,
+.lg-card-sky .text-sky-800,
+.lg-card-emerald .text-emerald-800\/80 {
+  color: #e2e8f0 !important;
+}
+
+.lg-card .text-slate-600,
+.lg-card .text-slate-500,
+.lg-bar .text-slate-600,
+.lg-bar .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+.lg-card .text-slate-400,
+.lg-bar .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.lg-card .text-\[\#0284C7\],
+.lg-card-sky .text-\[\#0284C7\] {
+  color: #38bdf8 !important;
+}
+
+.lg-card .text-\[\#D97706\],
+.lg-card-amber .text-\[\#D97706\] {
+  color: #fbbf24 !important;
+}
+
+.lg-card .text-indigo-700 {
+  color: #c4b5fd !important;
+}
+
+.lg-card .text-emerald-700 {
+  color: #34d399 !important;
+}
+
+/* Convert nested legacy light fills/borders inside glass cards into recessed glass */
+.lg-card .bg-white,
+.lg-card .bg-white\/40,
+.lg-card .bg-white\/80,
+.lg-card .bg-slate-50,
+.lg-card .bg-slate-50\/70,
+.lg-card .bg-slate-50\/75,
+.lg-card .bg-slate-50\/80,
+.lg-card .bg-slate-100,
+.lg-card .bg-\[\#F1F5F9\],
+.lg-card .bg-\[\#F8FAFC\],
+.lg-bar .bg-white,
+.lg-bar .bg-white\/75 {
+  background-color: rgba(11, 16, 38, 0.45) !important;
+  backdrop-filter: blur(12px);
+}
+
+.lg-card .bg-sky-50,
+.lg-card .bg-sky-50\/50,
+.lg-card .bg-sky-50\/80 {
+  background-color: rgba(34, 211, 238, 0.14) !important;
+}
+
+.lg-card .bg-amber-50,
+.lg-card .bg-amber-50\/80 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+.lg-card .bg-emerald-50,
+.lg-card .bg-emerald-50\/80 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+.lg-card .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.18) !important;
+  color: #fda4af !important;
+}
+
+.lg-card .border-slate-100,
+.lg-card .border-slate-200,
+.lg-card .border-slate-200\/80,
+.lg-card .border-slate-200\/90,
+.lg-card .border-white\/60,
+.lg-card .border-white\/70,
+.lg-bar .border-white\/80,
+.lg-bar .border-slate-200 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.lg-card .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.lg-card .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.lg-card select,
+.lg-card input,
+.lg-bar select,
+.lg-bar input {
+  color: #f8fafc !important;
+  background-color: rgba(8, 13, 32, 0.58) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.lg-card select option,
+.lg-bar select option {
+  background-color: #0b1026;
+  color: #f8fafc;
+}
+
+/* Subtle aurora drift animation */
+@keyframes auroraDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, 24px, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, -22px, 0) scale(1.06);
+  }
+}
+
+.lg-aurora-orb-1 {
+  animation: auroraDriftA 18s ease-in-out infinite;
+}
+
+.lg-aurora-orb-2 {
+  animation: auroraDriftB 22s ease-in-out infinite;
+}
+
+.lg-aurora-orb-3 {
+  animation: auroraDriftA 26s ease-in-out infinite reverse;
 }
 
 /* Tactile micro-interaction animations */
@@ -310,7 +498,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-modal-in,
-  .animate-drawer-in {
+  .animate-drawer-in,
+  .lg-aurora-orb-1,
+  .lg-aurora-orb-2,
+  .lg-aurora-orb-3 {
     animation: none;
   }
   .lg-card-interactive,
@@ -323,17 +514,22 @@
 .maplibregl-popup-content {
   border-radius: 1rem !important;
   padding: 0.85rem 0.95rem !important;
-  background: rgba(255, 255, 255, 0.86) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  background: rgba(11, 16, 38, 0.85) !important;
+  color: #f8fafc !important;
+  backdrop-filter: blur(22px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 18px 40px -10px rgba(15, 23, 42, 0.25) !important;
-  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 20px 44px -10px rgba(2, 6, 23, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+.maplibregl-popup-content * {
+  color: #e2e8f0;
 }
 
 .maplibregl-popup-close-button {
   font-size: 16px;
   padding: 2px 6px;
-  color: #475569;
+  color: #cbd5e1;
 }

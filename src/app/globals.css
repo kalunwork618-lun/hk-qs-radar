@@ -104,9 +104,9 @@
   z-index: 0;
 }
 
-.lg-card > *,
-.lg-dark-surface > *,
-.lg-obsidian-banner > * {
+.lg-card > :not(.absolute):not(.fixed):not(.sticky),
+.lg-dark-surface > :not(.absolute):not(.fixed):not(.sticky),
+.lg-obsidian-banner > :not(.absolute):not(.fixed):not(.sticky) {
   position: relative;
   z-index: 1;
 }

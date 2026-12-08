@@ -8,6 +8,7 @@ import {
   TenderItem,
 } from "@/types/radar";
 import { FORECAST_SOURCE_ADAPTERS } from "./forecast-adapters";
+import { enrichTendersWithOfficialGeocoding } from "./hk-geocoder";
 import { INDEX_SOURCE_ADAPTERS } from "./index-adapters";
 import { TENDER_SOURCE_ADAPTERS } from "./tender-adapters";
 import { FetchLike, IndexSourceAdapter, TenderSourceAdapter } from "./types";
@@ -47,7 +48,7 @@ export async function runPartASync(options: RunSyncOptions = {}): Promise<RunSyn
 
   const adapterResults: AdapterSyncResult[] = [];
 
-  const [syncedTenders, syncedForecasts, syncedIndices] = await Promise.all([
+  const [rawSyncedTenders, rawSyncedForecasts, syncedIndices] = await Promise.all([
     targets.includes("tenders")
       ? Promise.all(
           tenderAdapters.map(async (adapter) => {
@@ -133,6 +134,24 @@ export async function runPartASync(options: RunSyncOptions = {}): Promise<RunSyn
             return outcome.items;
           })
         ).then((chunks) => chunks.flat())
+      : Promise.resolve(null),
+  ]);
+
+  // Enrich any unmatched site-specific tenders via official HK OGCIO ALS / LandsD API
+  const [syncedTenders, syncedForecasts] = await Promise.all([
+    rawSyncedTenders
+      ? enrichTendersWithOfficialGeocoding(rawSyncedTenders, {
+          mode: requestedMode,
+          timeoutMs: options.timeoutMs ? Math.min(options.timeoutMs, 2200) : 2200,
+          fetchImpl: options.fetchImpl,
+        })
+      : Promise.resolve(null),
+    rawSyncedForecasts
+      ? enrichTendersWithOfficialGeocoding(rawSyncedForecasts, {
+          mode: requestedMode,
+          timeoutMs: options.timeoutMs ? Math.min(options.timeoutMs, 2200) : 2200,
+          fetchImpl: options.fetchImpl,
+        })
       : Promise.resolve(null),
   ]);
 

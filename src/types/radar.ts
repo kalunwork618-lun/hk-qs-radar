@@ -42,11 +42,24 @@ export type TenderValueBasis =
   | "devb_group_band"
   | "undisclosed";
 
+export type TenderGeoPrecision =
+  | "exact_site"
+  | "corridor"
+  | "district"
+  | "territory";
+
 export interface TenderCoordinates {
   lat: number;
   lng: number;
   districtZh: string;
   isTerritoryWide?: boolean;
+  precision?: TenderGeoPrecision;
+  siteNameZh?: string;
+  /** Closed GeoJSON LinearRing of [lng, lat] vertices representing the highlighted Site Area. */
+  sitePolygon?: Array<[number, number]>;
+  /** Approximate site area in hectares (for QS spatial reference). */
+  siteAreaHa?: number;
+  geocodedBy?: "curated_site" | "landsd_api" | "district_match" | "dept_hq";
 }
 
 export interface TenderItem {

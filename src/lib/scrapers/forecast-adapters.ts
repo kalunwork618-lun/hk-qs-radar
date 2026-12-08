@@ -355,7 +355,9 @@ function toForecastTenderItem(
   const coords = resolveTenderCoordinates(item);
   return {
     ...item,
-    location: coords.isTerritoryWide ? item.location : coords.districtZh,
+    location: coords.isTerritoryWide
+      ? item.location
+      : coords.siteNameZh ?? coords.districtZh,
     coordinates: coords,
   };
 }

@@ -41,11 +41,14 @@ function makeSlug(prefix: string, ref: string, fallbackIdx: number): string {
 
 function finalizeItem(item: TenderItem): TenderItem {
   const coords = resolveTenderCoordinates(item);
+  const isGenericLocation =
+    item.location === "香港特別行政區" ||
+    item.location === "香港房屋委員會地盤／屋邨";
   return {
     ...item,
     location:
-      item.location === "香港特別行政區" && !coords.isTerritoryWide
-        ? coords.districtZh
+      isGenericLocation && !coords.isTerritoryWide
+        ? coords.siteNameZh ?? coords.districtZh
         : item.location,
     coordinates: coords,
   };

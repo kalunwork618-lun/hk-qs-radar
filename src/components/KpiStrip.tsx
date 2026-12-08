@@ -48,7 +48,7 @@ export function KpiStrip({
       aria-label="關鍵績效指標總覽"
       className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
     >
-      <div className="rounded-xl border border-slate-200/90 border-t-4 border-t-[#0B1120] bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+      <div className="lg-card lg-card-interactive rounded-2xl border-t-4 border-t-[#0B1120] p-4">
         <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
           <span>{isForecast ? "未來 4 季招標預報" : "進行中公務招標"}</span>
           <Briefcase className="h-4 w-4 text-[#0284C7]" />
@@ -76,10 +76,10 @@ export function KpiStrip({
           type="button"
           aria-pressed={activeForecastImminent}
           onClick={onQuickFilterForecastImminent}
-          className={`group rounded-xl border border-t-4 border-t-[#F59E0B] p-4 text-left shadow-sm transition-all active:scale-[0.985] ${
+          className={`lg-card-amber lg-card-interactive group rounded-2xl border-t-4 border-t-[#F59E0B] p-4 text-left active:scale-[0.985] ${
             activeForecastImminent
-              ? "border-[#F59E0B] bg-amber-100/80 ring-2 ring-[#F59E0B] ring-offset-2"
-              : "border-amber-300/80 bg-amber-50/70 hover:bg-amber-50 hover:shadow-md"
+              ? "ring-2 ring-[#F59E0B] ring-offset-2"
+              : ""
           }`}
         >
           <div className="flex items-center justify-between gap-1 text-xs font-semibold text-amber-900">
@@ -109,10 +109,10 @@ export function KpiStrip({
           type="button"
           aria-pressed={activeClosingSoon}
           onClick={onQuickFilterClosingSoon}
-          className={`group rounded-xl border border-t-4 border-t-[#F59E0B] p-4 text-left shadow-sm transition-all active:scale-[0.985] ${
+          className={`lg-card-amber lg-card-interactive group rounded-2xl border-t-4 border-t-[#F59E0B] p-4 text-left active:scale-[0.985] ${
             activeClosingSoon
-              ? "border-[#F59E0B] bg-amber-100/80 ring-2 ring-[#F59E0B] ring-offset-2"
-              : "border-amber-300/80 bg-amber-50/70 hover:bg-amber-50 hover:shadow-md"
+              ? "ring-2 ring-[#F59E0B] ring-offset-2"
+              : ""
           }`}
         >
           <div className="flex items-center justify-between gap-1 text-xs font-semibold text-amber-900">
@@ -143,10 +143,10 @@ export function KpiStrip({
         type="button"
         aria-pressed={activeBookmarked}
         onClick={onQuickFilterBookmarked}
-        className={`group rounded-xl border border-t-4 border-t-[#0284C7] p-4 text-left shadow-sm transition-all active:scale-[0.985] ${
+        className={`lg-card-sky lg-card-interactive group rounded-2xl border-t-4 border-t-[#0284C7] p-4 text-left active:scale-[0.985] ${
           activeBookmarked
-            ? "border-[#0284C7] bg-sky-100/75 ring-2 ring-[#0284C7] ring-offset-2"
-            : "border-sky-200/90 bg-sky-50/50 hover:bg-sky-50 hover:shadow-md"
+            ? "ring-2 ring-[#0284C7] ring-offset-2"
+            : ""
         }`}
       >
         <div className="flex items-center justify-between gap-1 text-xs font-semibold text-sky-900">
@@ -171,7 +171,7 @@ export function KpiStrip({
         </p>
       </button>
 
-      <div className="rounded-xl border border-emerald-200/90 border-t-4 border-t-[#10B981] bg-emerald-50/40 p-4 shadow-sm transition-shadow hover:shadow-md">
+      <div className="lg-card-emerald lg-card-interactive rounded-2xl border-t-4 border-t-[#10B981] p-4">
         {isForecast ? (
           <>
             <div className="flex items-center justify-between text-xs font-semibold text-emerald-900">
@@ -226,7 +226,7 @@ export function KpiStrip({
         )}
       </div>
 
-      <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-4 text-white shadow-sm transition-shadow hover:shadow-md">
+      <div className="lg-dark-surface lg-specular-edge lg-card-interactive rounded-2xl p-4 text-white">
         <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
           <span>ArchSD BPI 投標指數</span>
           <TrendingUp className="h-4 w-4 text-[#FBBF24]" />
@@ -236,7 +236,7 @@ export function KpiStrip({
             {indexSummary.archsdBpiLatest.toLocaleString("en-HK")}
           </span>
           <span
-            className={`tabular-nums rounded-md px-1.5 py-0.5 text-xs font-semibold ${
+            className={`tabular-nums rounded-full px-2 py-0.5 text-xs font-semibold ${
               bpiUp
                 ? "bg-rose-500/20 text-rose-300"
                 : "bg-emerald-500/20 text-emerald-300"

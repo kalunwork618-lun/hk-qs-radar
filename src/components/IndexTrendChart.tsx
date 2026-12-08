@@ -118,7 +118,7 @@ export function IndexTrendChart({ series, months }: IndexTrendChartProps) {
     <section
       id="cost-indices"
       aria-label="12 個月建築物料與造價指數走勢"
-      className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6"
+      className="lg-card rounded-3xl p-5 sm:p-6"
     >
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">

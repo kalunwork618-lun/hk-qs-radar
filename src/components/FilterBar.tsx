@@ -95,7 +95,7 @@ export function FilterBar({
   return (
     <section
       aria-label="多維篩選欄"
-      className="rounded-xl border border-slate-200/90 bg-white/95 p-3.5 shadow-sm backdrop-blur-sm lg:sticky lg:top-[68px] lg:z-30"
+      className="lg-bar rounded-2xl p-3.5 lg:sticky lg:top-[76px] lg:z-30"
     >
       {/* Row 1: Search, Source Toggle, Dept Select, Sort */}
       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
@@ -108,7 +108,7 @@ export function FilterBar({
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="搜尋標題、編號 (如 PNRC 85) 或摘要..."
-            className="pl-9 pr-8"
+            className="rounded-xl border-white/80 bg-white/75 pl-9 pr-8 shadow-inner backdrop-blur-md"
           />
           {searchText && (
             <button
@@ -125,11 +125,11 @@ export function FilterBar({
           )}
         </div>
 
-        {/* Source Type Toggle */}
+        {/* Source Type Toggle — Frosted Segmented Capsule */}
         <div
           role="group"
           aria-label="來源類型切換"
-          className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-slate-100/90 p-0.5 md:col-span-3"
+          className="lg-segment-track inline-flex h-9 items-center rounded-full p-0.5 md:col-span-3"
         >
           {SOURCE_OPTIONS.map((opt) => {
             const active = (filters.source ?? "all") === opt.value;
@@ -139,9 +139,9 @@ export function FilterBar({
                 type="button"
                 onClick={() => pushFilters({ source: opt.value })}
                 className={cn(
-                  "flex-1 rounded-md px-2 py-1 text-xs font-semibold transition-all active:scale-[0.98]",
+                  "flex-1 rounded-full px-2 py-1 text-xs font-semibold transition-all active:scale-[0.98]",
                   active
-                    ? "bg-[#0B1120] text-[#FBBF24] shadow-sm"
+                    ? "bg-gradient-to-b from-[#0F172A] to-[#070D19] text-[#FDE68A] shadow-[0_4px_12px_-3px_rgba(7,13,25,0.45)]"
                     : "text-slate-600 hover:text-slate-900"
                 )}
               >
@@ -157,7 +157,7 @@ export function FilterBar({
             aria-label="部門篩選"
             value={filters.dept ?? "ALL"}
             onChange={(e) => pushFilters({ dept: e.target.value })}
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-sm focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
+            className="h-9 w-full rounded-xl border border-white/80 bg-white/75 px-3 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-md focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
           >
             <option value="ALL">所有部門</option>
             {departments.map((d) => (
@@ -181,7 +181,7 @@ export function FilterBar({
             onChange={(e) =>
               pushFilters({ sort: e.target.value as SortOption })
             }
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 text-xs font-medium text-slate-700 shadow-sm focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
+            className="h-9 w-full rounded-xl border border-white/80 bg-white/75 pl-8 pr-3 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-md focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
           >
             <option value="publish_desc">排序：最新發佈日期</option>
             <option value="effective_asc">排序：最近生效日期</option>

@@ -16,6 +16,7 @@ import {
   Search,
   TrendingUp,
 } from "lucide-react";
+import { HarmonicWaveBackdrop } from "@/components/HarmonicWaveBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { formatDateTimeHK } from "@/lib/format";
 import {
@@ -341,32 +342,33 @@ export function IndicesDashboardClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen text-slate-900 md:pb-20">
       <Navbar activeSource="indices" />
 
-      {/* Victoria Harbour Deep Navy + Pulse Gold Hero */}
-      <section className="relative overflow-hidden border-b border-[#1E293B] bg-[#0B1120] text-white">
+      {/* Victoria Harbour Obsidian Liquid Glass Hero */}
+      <section className="relative isolate overflow-hidden border-b border-white/15 bg-gradient-to-b from-[#060B16] via-[#0B1528] to-[#11223E] text-white">
+        <HarmonicWaveBackdrop density="banner" className="opacity-65" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.14),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(56,189,248,0.12),transparent_55%)]"
         />
-        <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <Link
                   href="/tenders"
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-[#0F172A] px-2.5 py-1 font-medium text-slate-300 transition-colors hover:border-[#38BDF8]/60 hover:text-white"
+                  className="lg-dark-pill inline-flex items-center gap-1 rounded-full px-3 py-1 font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/60 hover:text-white"
                 >
                   <ArrowLeft className="h-3 w-3" />
                   招標雷達
                 </Link>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1 font-semibold text-[#FBBF24]">
-                  <TrendingUp className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3 py-1 font-semibold text-[#FDE68A] backdrop-blur-md">
+                  <TrendingUp className="h-3.5 w-3.5 text-[#FBBF24]" />
                   詳細版 · 官方開放數據即時對接
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] text-emerald-200 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34D399]" />
                   {liveCount > 0 ? `Live ${liveCount}/${indices.length} 組` : `核驗基準 ${indices.length} 組`}
                 </span>
               </div>
@@ -391,7 +393,7 @@ export function IndicesDashboardClient({
                 type="button"
                 onClick={() => void handleTriggerSync()}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-xs font-bold text-[#0B1120] shadow-sm transition-all hover:bg-[#FBBF24] active:scale-[0.98] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-5 py-2.5 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(245,158,11,0.5)] transition-all hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
                 {isSyncing ? "正在同步官方數據..." : "即時同步 C&SD / ArchSD"}
@@ -400,7 +402,7 @@ export function IndicesDashboardClient({
               <button
                 type="button"
                 onClick={handleDownloadCsv}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#0F172A] px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-all hover:border-[#38BDF8]/60 hover:text-white active:scale-[0.98]"
+                className="lg-dark-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-slate-200 transition-all hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:text-white active:scale-[0.98]"
               >
                 <Download className="h-3.5 w-3.5 text-[#38BDF8]" />
                 匯出 12 個月 CSV
@@ -411,7 +413,7 @@ export function IndicesDashboardClient({
           {notice && (
             <div
               role="status"
-              className="mt-4 rounded-xl border border-sky-400/30 bg-sky-500/10 px-4 py-2.5 text-xs text-sky-200"
+              className="mt-4 rounded-2xl border border-sky-400/35 bg-sky-500/15 px-4 py-2.5 text-xs text-sky-100 backdrop-blur-md"
             >
               {notice}
             </div>
@@ -471,7 +473,7 @@ export function IndicesDashboardClient({
         <section
           id="what-is-bpi"
           aria-label="BPI 投標價格指數與工料薪金指數解說"
-          className="rounded-2xl border border-[#F59E0B]/30 bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#111C33] p-5 text-white shadow-sm sm:p-6"
+          className="lg-obsidian-banner lg-specular-edge rounded-3xl p-5 text-white sm:p-6"
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
@@ -541,7 +543,7 @@ export function IndicesDashboardClient({
         <section
           id="interactive-chart"
           aria-label="互動式造價與薪金指數走勢圖"
-          className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6"
+          className="lg-card rounded-3xl p-5 sm:p-6"
         >
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
@@ -559,7 +561,7 @@ export function IndicesDashboardClient({
 
               <div className="flex flex-wrap items-center gap-2">
                 {/* Time Window Selector */}
-                <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/90 p-0.5">
+                <div className="lg-segment-track inline-flex rounded-full p-0.5">
                   {([3, 6, 12] as WindowMonths[]).map((w) => (
                     <button
                       key={w}
@@ -568,9 +570,9 @@ export function IndicesDashboardClient({
                         setWindowMonths(w);
                         setHoverIdx(null);
                       }}
-                      className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-all ${
+                      className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
                         windowMonths === w
-                          ? "bg-[#0B1120] text-[#FBBF24] shadow-sm"
+                          ? "bg-gradient-to-b from-[#0F172A] to-[#070D19] text-[#FDE68A] shadow-sm"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
@@ -583,7 +585,7 @@ export function IndicesDashboardClient({
                   <button
                     type="button"
                     onClick={() => setNormalized((prev) => !prev)}
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all hover:bg-slate-50 active:scale-[0.98]"
+                    className="lg-pill-light rounded-full px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all hover:border-[#0284C7]/50 active:scale-[0.98]"
                   >
                     {useNormalized ? "切換為原始數值" : "切換為首月=100"}
                   </button>
@@ -593,15 +595,15 @@ export function IndicesDashboardClient({
 
             {/* Category Tabs */}
             <div className="no-scrollbar overflow-x-auto pb-0.5">
-              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/90 p-1">
+              <div className="lg-segment-track inline-flex rounded-full p-1">
                 {CHART_TABS.map((tab) => (
                   <button
                     key={tab.key}
                     type="button"
                     onClick={() => handleSelectTab(tab.key)}
-                    className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.98] ${
+                    className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all active:scale-[0.98] ${
                       activeTab === tab.key
-                        ? "bg-[#0B1120] text-[#FBBF24] shadow-sm"
+                        ? "bg-gradient-to-b from-[#0F172A] to-[#070D19] text-[#FDE68A] shadow-sm"
                         : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -858,9 +860,9 @@ export function IndicesDashboardClient({
         <section
           id="daily-wages-table"
           aria-label="每月建築工人每日薪金與工資成本指數明細表"
-          className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm"
+          className="lg-card overflow-hidden rounded-3xl"
         >
-          <div className="flex flex-col gap-1 border-b border-slate-200 bg-slate-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1 border-b border-white/60 bg-white/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
                 <HardHat className="h-4 w-4 text-emerald-600" />
@@ -890,9 +892,9 @@ export function IndicesDashboardClient({
         <section
           id="materials-bpi-table"
           aria-label="建築物料成本指數與 ArchSD 投標指數 12 個月明細表"
-          className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm"
+          className="lg-card overflow-hidden rounded-3xl"
         >
-          <div className="flex flex-col gap-1 border-b border-slate-200 bg-slate-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1 border-b border-white/60 bg-white/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-[#D97706]" />
@@ -938,15 +940,15 @@ function KpiHeroCard({
   const isUp = yoyPct >= 0;
   const accentRing =
     accent === "amber"
-      ? "border-[#F59E0B]/35 bg-[#0F172A]/90"
+      ? "border-[#F59E0B]/40"
       : accent === "emerald"
-      ? "border-emerald-400/30 bg-[#0F172A]/90"
+      ? "border-emerald-400/35"
       : accent === "sky"
-      ? "border-sky-400/30 bg-[#0F172A]/90"
-      : "border-blue-400/30 bg-[#0F172A]/90";
+      ? "border-sky-400/35"
+      : "border-blue-400/35";
 
   return (
-    <div className={`rounded-xl border p-4 shadow-sm ${accentRing}`}>
+    <div className={`lg-dark-pill rounded-2xl p-4 ${accentRing}`}>
       <div className="text-[11px] font-medium text-slate-300">{label}</div>
       <div className="mt-2 flex items-baseline justify-between gap-2">
         <span className="font-mono text-xl font-extrabold tracking-tight text-white">

@@ -90,17 +90,17 @@ export function TenderDetailModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#070D19]/60 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tender-modal-title"
       onClick={onClose}
     >
       <div
-        className="animate-modal-in max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="animate-modal-in lg-card max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/70 bg-white/80 px-6 py-4 backdrop-blur-xl">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-xs font-semibold uppercase tracking-wide text-slate-700">

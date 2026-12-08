@@ -45,7 +45,7 @@ export default function RootLayout({
       lang="zh-Hant-HK"
       className={`${inter.variable} ${notoSansTc.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-surface-50 font-sans text-slate-900 antialiased selection:bg-harbour-950 selection:text-gold-400">
+      <body className="min-h-screen font-sans text-slate-900 antialiased selection:bg-[#0B1120] selection:text-[#FBBF24]">
         {children}
       </body>
     </html>

@@ -4,23 +4,17 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { CommandPalette } from "@/components/CommandPalette";
+import { LiquidFloatingDock } from "@/components/LiquidFloatingDock";
 import { SHOW_AUTH_NAV_BUTTONS } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { SourceType } from "@/types/update";
 
 interface NavbarProps {
-  activeSource?:
-    | "home"
-    | "all"
-    | SourceType
-    | "tenders"
-    | "indices"
-    | "liquid"
-    | "detail";
+  activeSource?: "home" | "all" | SourceType | "tenders" | "indices" | "detail";
 }
 
 const NAV_TABS: Array<{
-  key: "home" | "all" | SourceType | "tenders" | "indices" | "liquid";
+  key: "home" | "all" | SourceType | "tenders" | "indices";
   label: string;
   mobileLabel: string;
   href: string;
@@ -47,15 +41,9 @@ const NAV_TABS: Array<{
   },
   {
     key: "indices",
-    label: "造價指數",
-    mobileLabel: "造價",
+    label: "造價與薪金指數",
+    mobileLabel: "造價指數",
     href: "/indices",
-  },
-  {
-    key: "liquid",
-    label: "Liquid Glass",
-    mobileLabel: "動效",
-    href: "/liquid-glass",
   },
 ];
 
@@ -94,7 +82,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B1120]/85 shadow-[0_8px_30px_rgba(2,6,23,0.4)] backdrop-blur-xl">
+      <header className="lg-specular-edge sticky top-0 z-40 border-b border-white/15 bg-[#070D19]/78 shadow-[0_12px_36px_-12px_rgba(2,6,23,0.58)] backdrop-blur-2xl [backdrop-filter:blur(24px)_saturate(185%)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Left: Crisp High-Contrast Logo Icon + Real Webfont Wordmark */}
           <Link
@@ -105,14 +93,14 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
             <img
               src="/favicon.svg?v=2"
               alt="HKQS Pulse｜港測脈搏"
-              className="h-11 w-11 shrink-0 rounded-xl shadow-[0_0_16px_rgba(56,189,248,0.28)] ring-1 ring-sky-300/40 sm:h-12 sm:w-12"
+              className="h-11 w-11 shrink-0 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.34)] ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-[1.03] sm:h-12 sm:w-12"
             />
 
             <div className="leading-none">
               <div className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
                 HKQS <span className="text-[#FBBF24]">Pulse</span>
               </div>
-              <div className="mt-1.5 hidden border-t border-sky-400/30 pt-1 text-[11px] font-medium tracking-wide text-slate-300 sm:block">
+              <div className="mt-1.5 hidden border-t border-white/15 pt-1 text-[11px] font-medium tracking-wide text-slate-300 sm:block">
                 <span className="font-semibold text-white">港測脈搏</span>
                 <span className="mx-1.5 text-slate-500">｜</span>
                 <span>香港工程法規與造價情報雷達</span>
@@ -123,11 +111,11 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
             </div>
           </Link>
 
-          {/* Right: Desktop Navigation Links + Global Cmd+K Search Button */}
+          {/* Right: Frosted Glass Segmented Navigation Capsule + Optical Specular Search Trigger */}
           <div className="flex items-center gap-2">
             <nav
               aria-label="主導覽頁籤"
-              className="hidden items-center gap-1 rounded-xl border border-white/10 bg-[#0F172A]/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] md:flex"
+              className="hidden items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl md:flex"
             >
               {NAV_TABS.map((tab) => {
                 const isActive = activeSource === tab.key;
@@ -137,10 +125,10 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                     href={tab.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all active:scale-[0.98] lg:px-3",
+                      "whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97]",
                       isActive
-                        ? "border border-[#F59E0B]/35 bg-[#1E293B] font-semibold text-[#FBBF24] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
-                        : "border border-transparent text-slate-200 hover:bg-[#1E293B]/60 hover:text-white"
+                        ? "border border-[#FBBF24]/40 bg-gradient-to-b from-white/18 to-white/6 font-semibold text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_-4px_rgba(245,158,11,0.4)]"
+                        : "border border-transparent text-slate-200 hover:bg-white/10 hover:text-white"
                     )}
                   >
                     {tab.label}
@@ -155,11 +143,11 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
               onClick={() => setPaletteOpen(true)}
               aria-label="全站快捷搜尋 (⌘K)"
               title="全站快捷搜尋（快捷鍵 ⌘K 或 /）"
-              className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/10 bg-[#0F172A]/85 px-2.5 text-xs font-medium text-slate-300 transition-all hover:border-[#38BDF8]/60 hover:bg-[#1E293B] hover:text-white active:scale-[0.98] sm:px-3"
+              className="lg-dark-pill inline-flex h-9 items-center gap-2 rounded-full px-3 text-xs font-medium text-slate-200 transition-all hover:border-[#38BDF8]/55 hover:bg-white/12 hover:text-white active:scale-[0.98]"
             >
               <Search className="h-3.5 w-3.5 text-[#38BDF8]" />
-              <span className="hidden xl:inline">快搜法規／標書</span>
-              <kbd className="hidden rounded border border-[#334155] bg-[#0B1120] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-400 sm:inline-block">
+              <span className="hidden lg:inline">快搜法規／標書</span>
+              <kbd className="hidden rounded-md border border-white/15 bg-black/35 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-200 sm:inline-block">
                 ⌘K
               </kbd>
             </button>
@@ -173,7 +161,7 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
         {/* Mobile Navigation Row */}
         <nav
           aria-label="行動版主導覽頁籤"
-          className="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-white/10 bg-[#0F172A]/90 px-2 py-1.5 md:hidden"
+          className="grid grid-cols-6 gap-1 border-t border-white/10 bg-[#0B1222]/85 px-2 py-1.5 backdrop-blur-xl md:hidden"
         >
           {NAV_TABS.map((tab) => {
             const isActive = activeSource === tab.key;
@@ -183,10 +171,10 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
                 href={tab.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "shrink-0 flex-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-center text-[11px] font-medium transition-colors",
+                  "truncate rounded-full px-1 py-1.5 text-center text-[11px] font-medium transition-all",
                   isActive
-                    ? "bg-[#1E293B] font-semibold text-[#FBBF24]"
-                    : "text-slate-200 hover:text-white"
+                    ? "border border-[#FBBF24]/35 bg-white/12 font-semibold text-[#FDE68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                    : "text-slate-300 hover:text-white"
                 )}
               >
                 {tab.mobileLabel}
@@ -195,6 +183,11 @@ export function Navbar({ activeSource = "home" }: NavbarProps) {
           })}
         </nav>
       </header>
+
+      <LiquidFloatingDock
+        activeSource={activeSource}
+        onOpenSearch={() => setPaletteOpen(true)}
+      />
 
       <CommandPalette
         open={paletteOpen}

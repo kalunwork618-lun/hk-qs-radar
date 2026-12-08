@@ -23,7 +23,7 @@ export function SyncLogPanel({
     <section
       id="sync-logs"
       aria-label="Part A 資料擷取同步日誌與手動觸發"
-      className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6"
+      className="lg-card rounded-3xl p-5 sm:p-6"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>

@@ -54,9 +54,9 @@ export function UpdateCard({
 
   return (
     <Card
-      className={`group relative transition-all duration-150 hover:-translate-y-[1px] hover:border-slate-300 hover:bg-[#FCFDFE] hover:shadow-md ${getCardAccentClass(
+      className={`lg-card-interactive group relative ${getCardAccentClass(
         update
-      )} ${isRead ? "bg-slate-50/75" : "bg-white"}`}
+      )} ${isRead ? "opacity-85" : ""}`}
     >
       <CardContent className="p-5">
         {/* Top Metadata Badges */}

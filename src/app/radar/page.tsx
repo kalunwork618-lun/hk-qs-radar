@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Map as MapIcon } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
+import { HarmonicWaveBackdrop } from "@/components/HarmonicWaveBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { RadarFeedClient } from "@/components/RadarFeedClient";
 import { StatsBar } from "@/components/StatsBar";
@@ -38,18 +39,19 @@ export default async function RadarPage({ searchParams }: RadarPageProps) {
   const stats = await getRadarStats(allUpdates);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
+    <div className="flex min-h-screen flex-col">
       <Navbar activeSource={filters.source ?? "all"} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-5 px-4 py-6 sm:px-6">
-        {/* Victoria Harbour Banner */}
-        <div className="rounded-2xl border border-[#1E293B] bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#13223D] px-5 py-5 text-white shadow-md sm:px-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Victoria Harbour Obsidian Liquid Glass Banner */}
+        <div className="lg-obsidian-banner lg-specular-edge relative overflow-hidden rounded-3xl px-5 py-6 text-white sm:px-7">
+          <HarmonicWaveBackdrop density="banner" className="opacity-55" />
+          <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wider text-[#38BDF8]">
+              <div className="lg-dark-pill inline-flex items-center gap-2 rounded-full px-3 py-0.5 text-[11px] font-semibold tracking-wider text-[#7DD3FC]">
                 <span>HKQS PULSE · 每日法規與新聞雷達</span>
               </div>
-              <h1 className="mt-1 text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-xl">
+              <h1 className="mt-2 text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-2xl">
                 香港工程法規、技術通告與建造業新聞
               </h1>
               <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
@@ -58,7 +60,7 @@ export default async function RadarPage({ searchParams }: RadarPageProps) {
             </div>
             <Link
               href="/tenders"
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#0B1120] shadow-sm transition-all hover:bg-[#FBBF24] active:scale-[0.98]"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-5 py-2.5 text-xs font-bold text-[#070D19] shadow-[0_10px_24px_-6px_rgba(245,158,11,0.5)] transition-all hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98]"
             >
               <MapIcon className="h-3.5 w-3.5" />
               前往公務招標 3D 地圖
@@ -72,7 +74,7 @@ export default async function RadarPage({ searchParams }: RadarPageProps) {
         {/* Sticky Multi-Dimensional Filter Bar */}
         <Suspense
           fallback={
-            <div className="h-28 rounded-xl border border-slate-200 bg-white p-4 shadow-sm" />
+            <div className="lg-bar h-28 rounded-2xl p-4" />
           }
         >
           <FilterBar
@@ -88,7 +90,7 @@ export default async function RadarPage({ searchParams }: RadarPageProps) {
         <RadarFeedClient updates={filteredUpdates} />
       </main>
 
-      <footer className="mt-12 border-t border-[#1E293B] bg-[#0F172A] text-slate-300">
+      <footer className="mt-12 border-t border-white/10 bg-[#070D19]/95 text-slate-300 backdrop-blur-xl md:pb-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs sm:flex-row sm:px-6">
           <span className="font-medium text-slate-200">
             HKQS <span className="text-[#FBBF24]">Pulse</span>｜港測脈搏 · 監測屋宇署 (BD)、發展局 (DEVB) 及香港工程新聞

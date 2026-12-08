@@ -97,18 +97,18 @@ export function UpdateQuickDrawer({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-[#0B1120]/60 backdrop-blur-xs"
+      className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-[#070D19]/55 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-drawer-title"
       onClick={onClose}
     >
       <div
-        className="animate-drawer-in flex h-full w-full max-w-2xl flex-col border-l border-[#1E293B] bg-[#F8FAFC] shadow-2xl"
+        className="animate-drawer-in flex h-full w-full max-w-2xl flex-col border-l border-white/60 bg-[#EEF4FB]/88 shadow-2xl backdrop-blur-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Sticky Victoria Harbour Navy Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#1E293B] bg-[#0B1120] px-5 py-3.5 text-white">
+        {/* Sticky Victoria Harbour Obsidian Glass Header */}
+        <div className="lg-specular-edge flex items-center justify-between gap-2 border-b border-white/15 bg-[#070D19]/92 px-5 py-3.5 text-white backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold text-[#FBBF24]">
               {update.ref_no}

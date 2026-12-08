@@ -107,9 +107,9 @@ export function TenderRadarTable({
     <section
       id="tender-radar"
       aria-label={isForecast ? "公務工程招標預報雷達列表" : "公務工程招標雷達列表"}
-      className="rounded-2xl border border-slate-200/90 bg-white shadow-sm"
+      className="lg-card overflow-hidden rounded-3xl"
     >
-      <div className="border-b border-slate-200/80 px-5 py-4 sm:px-6">
+      <div className="border-b border-white/60 px-5 py-4 sm:px-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-base font-semibold text-slate-900">

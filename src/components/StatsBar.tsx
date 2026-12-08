@@ -12,8 +12,8 @@ export function StatsBar({ stats }: StatsBarProps) {
       aria-label="最新監測數據總覽"
       className="grid grid-cols-1 gap-3.5 sm:grid-cols-3"
     >
-      <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 border-l-4 border-l-[#F59E0B] bg-white px-4 py-3.5 shadow-sm">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B1120] text-[#FBBF24] shadow-sm">
+      <div className="lg-card lg-card-interactive flex items-center gap-3.5 rounded-2xl border-l-4 border-l-[#F59E0B] px-4 py-3.5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B1120] to-[#1E293B] text-[#FBBF24] shadow-[0_6px_16px_-6px_rgba(11,17,32,0.5)]">
           <Clock className="h-4 w-4" />
         </div>
         <div className="min-w-0">
@@ -24,8 +24,8 @@ export function StatsBar({ stats }: StatsBarProps) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 border-l-4 border-l-[#0284C7] bg-white px-4 py-3.5 shadow-sm">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#0284C7]">
+      <div className="lg-card lg-card-interactive flex items-center gap-3.5 rounded-2xl border-l-4 border-l-[#0284C7] px-4 py-3.5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-200/80 bg-sky-50/80 text-[#0284C7]">
           <FileText className="h-4 w-4" />
         </div>
         <div>
@@ -37,8 +37,8 @@ export function StatsBar({ stats }: StatsBarProps) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 border-l-4 border-l-[#10B981] bg-white px-4 py-3.5 shadow-sm">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+      <div className="lg-card lg-card-interactive flex items-center gap-3.5 rounded-2xl border-l-4 border-l-[#10B981] px-4 py-3.5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-emerald-50/80 text-emerald-700">
           <Newspaper className="h-4 w-4" />
         </div>
         <div>

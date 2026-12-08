@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 214 35% 95%;
     --foreground: 222.2 47.4% 11.2%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 47.4% 11.2%;
@@ -19,7 +19,7 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 47.4% 11.2%;
-    --radius: 0.625rem;
+    --radius: 0.875rem;
   }
 
   * {
@@ -27,7 +27,31 @@
   }
 
   body {
-    @apply bg-[#F8FAFC] text-slate-900 antialiased;
+    @apply text-slate-900 antialiased;
+    background-color: #ecf2f9;
+    background-image:
+      radial-gradient(
+        circle at 12% 14%,
+        rgba(56, 189, 248, 0.16) 0%,
+        transparent 38%
+      ),
+      radial-gradient(
+        circle at 86% 18%,
+        rgba(245, 158, 11, 0.11) 0%,
+        transparent 36%
+      ),
+      radial-gradient(
+        circle at 52% 64%,
+        rgba(99, 102, 241, 0.08) 0%,
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 84% 88%,
+        rgba(14, 165, 233, 0.12) 0%,
+        transparent 40%
+      ),
+      linear-gradient(180deg, #e9f0f8 0%, #f3f6fb 48%, #ebf1f8 100%);
+    background-attachment: fixed;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -57,7 +81,189 @@
   scrollbar-width: none;
 }
 
-/* Tactile micro-interaction animations (Make Interfaces Feel Better) */
+/* ============================================================================
+   HKQS Pulse — Liquid Glass Architectural Surface System
+   Light Frosted Pearl Glass + Victoria Harbour Obsidian Glass
+   ============================================================================ */
+
+/* Frosted Pearl Liquid Glass Card (for primary data cards, charts, tables) */
+.lg-card {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.62) 55%,
+    rgba(246, 250, 255, 0.76) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.18),
+    0 14px 36px -16px rgba(15, 23, 42, 0.12),
+    0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.lg-card-interactive {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.lg-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.48);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.2),
+    0 22px 48px -18px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Frosted Sticky Glass Bar (FilterBar, toolbars) */
+.lg-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(248, 251, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 14px 32px -18px rgba(15, 23, 42, 0.14),
+    0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+/* Frosted Glass Segmented Track & Pill */
+.lg-segment-track {
+  background: rgba(226, 234, 244, 0.62);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 3px rgba(15, 23, 42, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.lg-pill-light {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* Tinted Optical Glass Cards (Amber, Sky, Emerald KPI accents) */
+.lg-card-amber {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 251, 235, 0.84) 0%,
+    rgba(254, 243, 199, 0.6) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(252, 211, 77, 0.65);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 14px 36px -16px rgba(217, 119, 6, 0.16);
+}
+
+.lg-card-sky {
+  background: linear-gradient(
+    155deg,
+    rgba(240, 249, 255, 0.84) 0%,
+    rgba(224, 242, 254, 0.6) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(125, 211, 252, 0.65);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 14px 36px -16px rgba(2, 132, 199, 0.16);
+}
+
+.lg-card-emerald {
+  background: linear-gradient(
+    155deg,
+    rgba(236, 253, 245, 0.84) 0%,
+    rgba(209, 250, 229, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(110, 231, 183, 0.65);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 14px 36px -16px rgba(16, 185, 129, 0.16);
+}
+
+/* Victoria Harbour Obsidian Liquid Glass (Hero cards, Navbar, Command Bar, Dock) */
+.lg-dark-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.78) 0%,
+    rgba(9, 15, 30, 0.68) 55%,
+    rgba(19, 34, 61, 0.74) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.12),
+    0 24px 60px -18px rgba(2, 6, 23, 0.68);
+}
+
+.lg-dark-pill {
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 24px -8px rgba(2, 6, 23, 0.5);
+}
+
+.lg-obsidian-banner {
+  background: linear-gradient(
+    135deg,
+    #070d19 0%,
+    #0c1629 48%,
+    #132544 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 22px 50px -22px rgba(7, 13, 25, 0.7);
+}
+
+/* Specular beam shimmer line on top edge of premium containers */
+.lg-specular-edge {
+  position: relative;
+}
+.lg-specular-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 35%,
+    rgba(251, 191, 36, 0.6) 50%,
+    rgba(56, 189, 248, 0.55) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Tactile micro-interaction animations */
 @keyframes fadeInBackdrop {
   from {
     opacity: 0;
@@ -101,80 +307,33 @@
   animation: drawerSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Liquid Glass optical surface utilities */
-.liquid-glass-surface {
-  background: linear-gradient(
-    145deg,
-    rgba(15, 23, 42, 0.74) 0%,
-    rgba(11, 17, 32, 0.62) 55%,
-    rgba(19, 34, 61, 0.68) 100%
-  );
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(56, 189, 248, 0.12),
-    0 24px 64px -16px rgba(2, 6, 23, 0.72);
-}
-
-.liquid-glass-card {
-  background: linear-gradient(
-    160deg,
-    rgba(15, 23, 42, 0.82) 0%,
-    rgba(11, 17, 32, 0.72) 100%
-  );
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 20px 44px -20px rgba(2, 6, 23, 0.8);
-  transition:
-    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 260ms ease,
-    box-shadow 260ms ease;
-}
-
-.liquid-glass-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(251, 191, 36, 0.36);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 28px 60px -18px rgba(2, 6, 23, 0.9),
-    0 0 0 1px rgba(56, 189, 248, 0.12);
-}
-
-.liquid-glass-pill {
-  background: rgba(15, 23, 42, 0.58);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-modal-in,
   .animate-drawer-in {
     animation: none;
   }
-  .liquid-glass-card,
-  .liquid-glass-card:hover {
+  .lg-card-interactive,
+  .lg-card-interactive:hover {
     transform: none;
     transition: none;
   }
 }
 
 .maplibregl-popup-content {
-  border-radius: 0.75rem !important;
-  padding: 0.75rem 0.85rem !important;
-  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.22) !important;
-  border: 1px solid #e2e8f0;
+  border-radius: 1rem !important;
+  padding: 0.85rem 0.95rem !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 40px -10px rgba(15, 23, 42, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
 }
 
 .maplibregl-popup-close-button {
   font-size: 16px;
   padding: 2px 6px;
-  color: #64748b;
+  color: #475569;
 }

@@ -527,10 +527,10 @@ export function HongKongTenderMap({
     <section
       id="tender-map"
       aria-label="香港公務招標分佈地圖"
-      className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm"
+      className="lg-card overflow-hidden rounded-3xl"
     >
       {/* Map Header & Controls */}
-      <div className="flex flex-col gap-3 border-b border-slate-200/80 px-5 py-4 lg:flex-row lg:items-center lg:justify-between sm:px-6">
+      <div className="flex flex-col gap-3 border-b border-white/60 px-5 py-4 lg:flex-row lg:items-center lg:justify-between sm:px-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <MapIcon className="h-4 w-4 text-slate-700" />

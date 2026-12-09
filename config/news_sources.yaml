@@ -3,7 +3,7 @@ news_sources:
     name: "Now 新聞（重點工程、基建與法規）"
     department_code: "新聞"
     doc_type: "Now 新聞"
-    url: "https://news.google.com/rss/search?q=site%3Anews.now.com+%28%E5%B7%A5%E7%A8%8B+OR+%E5%9C%B0%E7%9B%A4+OR+%E6%A3%9A%E6%9E%B6+OR+%E5%B1%8B%E5%AE%87%E7%BD%B2+OR+%E7%99%BC%E5%B1%95%E5%B1%80+OR+%E6%89%BF%E5%BB%BA%E5%95%86+OR+%E5%8C%97%E7%92%B0%E7%B6%AB+OR+%E5%8C%97%E9%83%A8%E9%83%BD%E6%9C%83%E5%8D%80+OR+%E5%BB%BA%E7%AF%89%E7%89%A9%E6%A2%9D%E4%BE%8B+OR+%E4%B8%AD%E6%A8%99+OR+%E6%89%B9%E5%87%BA%E5%90%88%E7%B4%84%29+when%3A14d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
+    url: "https://news.google.com/rss/search?q=site%3Anews.now.com+%28%E5%B7%A5%E7%A8%8B+OR+%E5%9C%B0%E7%9B%A4+OR+%E6%A3%9A%E6%9E%B6+OR+%E5%B1%8B%E5%AE%87%E7%BD%B2+OR+%E7%99%BC%E5%B1%95%E5%B1%80+OR+%E6%89%BF%E5%BB%BA%E5%95%86+OR+%E5%8C%97%E7%92%B0%E7%B6%AB+OR+%E5%8C%97%E9%83%A8%E9%83%BD%E6%9C%83%E5%8D%80+OR+%E5%BB%BA%E7%AF%89%E7%89%A9%E6%A2%9D%E4%BE%8B+OR+%E4%B8%AD%E6%A8%99+OR+%E6%89%B9%E5%87%BA%E5%90%88%E7%B4%84%29+when%3A3d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
     scraper_type: "rss"
     allow_empty_after_filter: true
     keywords: []
@@ -14,7 +14,7 @@ news_sources:
     name: "香港01（重點工程、地盤安全與圍標執法）"
     department_code: "新聞"
     doc_type: "香港01"
-    url: "https://news.google.com/rss/search?q=site%3Ahk01.com+%E9%A6%99%E6%B8%AF+%28%E5%B7%A5%E7%A8%8B+OR+%E5%9C%B0%E7%9B%A4+OR+%E6%A3%9A%E6%9E%B6+OR+%E5%B1%8B%E5%AE%87%E7%BD%B2+OR+%E6%89%BF%E5%BB%BA%E5%95%86+OR+%E5%9C%8D%E6%A8%99+OR+%E5%8C%97%E9%83%A8%E9%83%BD%E6%9C%83%E5%8D%80+OR+%E7%B0%A1%E7%B4%84%E5%85%AC%E5%B1%8B+OR+%E5%BB%BA%E7%AF%89%E7%BD%B2+OR+%E4%B8%AD%E6%A8%99+OR+%E6%89%B9%E5%87%BA%E5%90%88%E7%B4%84%29+when%3A14d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
+    url: "https://news.google.com/rss/search?q=site%3Ahk01.com+%E9%A6%99%E6%B8%AF+%28%E5%B7%A5%E7%A8%8B+OR+%E5%9C%B0%E7%9B%A4+OR+%E6%A3%9A%E6%9E%B6+OR+%E5%B1%8B%E5%AE%87%E7%BD%B2+OR+%E6%89%BF%E5%BB%BA%E5%95%86+OR+%E5%9C%8D%E6%A8%99+OR+%E5%8C%97%E9%83%A8%E9%83%BD%E6%9C%83%E5%8D%80+OR+%E7%B0%A1%E7%B4%84%E5%85%AC%E5%B1%8B+OR+%E5%BB%BA%E7%AF%89%E7%BD%B2+OR+%E4%B8%AD%E6%A8%99+OR+%E6%89%B9%E5%87%BA%E5%90%88%E7%B4%84%29+when%3A3d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
     scraper_type: "rss"
     allow_empty_after_filter: true
     keywords: []
@@ -25,7 +25,7 @@ news_sources:
     name: "香港工程中標與批出合約新聞"
     department_code: "新聞"
     doc_type: "工程中標"
-    url: "https://news.google.com/rss/search?q=%E9%A6%99%E6%B8%AF+%28%E4%B8%AD%E6%A8%99+OR+%E6%89%B9%E5%87%BA%E5%90%88%E7%B4%84+OR+%E5%A5%AA%E5%BE%97%E5%90%88%E7%B4%84+OR+%E7%8D%B2%E6%89%B9%E5%90%88%E7%B4%84+OR+%E8%B4%8F%E5%BE%97%E5%90%88%E7%B4%84+OR+%E6%89%BF%E5%BB%BA%E5%90%88%E7%B4%84+OR+%E6%89%B9%E5%87%BA%E7%94%A8%E5%9C%B0%29+%28%E6%88%BF%E5%B1%8B%E7%BD%B2+OR+%E6%88%BF%E5%A7%94%E6%9C%83+OR+%E5%BB%BA%E7%AF%89%E7%BD%B2+OR+%E7%99%BC%E5%B1%95%E5%B1%80+OR+%E6%B8%A0%E5%8B%99%E7%BD%B2+OR+%E5%9C%9F%E6%9C%A8%E5%B7%A5%E7%A8%8B%E6%8B%93%E5%B1%95%E7%BD%B2+OR+%E8%B7%AF%E6%94%BF%E7%BD%B2+OR+%E6%B0%B4%E5%8B%99%E7%BD%B2+OR+%E6%B8%AF%E9%90%B5+OR+%E6%A9%9F%E7%AE%A1%E5%B1%80+OR+%E5%85%AC%E5%B1%8B+OR+%E5%8C%97%E9%83%BD+OR+%E6%B2%B3%E5%A5%97+OR+%E6%B8%AF%E5%85%83%29+when%3A14d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
+    url: "https://news.google.com/rss/search?q=%E9%A6%99%E6%B8%AF+%28%E4%B8%AD%E6%A8%99+OR+%E6%89%B9%E5%87%BA%E5%90%88%E7%B4%84+OR+%E5%A5%AA%E5%BE%97%E5%90%88%E7%B4%84+OR+%E7%8D%B2%E6%89%B9%E5%90%88%E7%B4%84+OR+%E8%B4%8F%E5%BE%97%E5%90%88%E7%B4%84+OR+%E6%89%BF%E5%BB%BA%E5%90%88%E7%B4%84+OR+%E6%89%B9%E5%87%BA%E7%94%A8%E5%9C%B0%29+%28%E6%88%BF%E5%B1%8B%E7%BD%B2+OR+%E6%88%BF%E5%A7%94%E6%9C%83+OR+%E5%BB%BA%E7%AF%89%E7%BD%B2+OR+%E7%99%BC%E5%B1%95%E5%B1%80+OR+%E6%B8%A0%E5%8B%99%E7%BD%B2+OR+%E5%9C%9F%E6%9C%A8%E5%B7%A5%E7%A8%8B%E6%8B%93%E5%B1%95%E7%BD%B2+OR+%E8%B7%AF%E6%94%BF%E7%BD%B2+OR+%E6%B0%B4%E5%8B%99%E7%BD%B2+OR+%E6%B8%AF%E9%90%B5+OR+%E6%A9%9F%E7%AE%A1%E5%B1%80+OR+%E5%85%AC%E5%B1%8B+OR+%E5%8C%97%E9%83%BD+OR+%E6%B2%B3%E5%A5%97+OR+%E6%B8%AF%E5%85%83%29+when%3A3d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
     scraper_type: "rss"
     allow_empty_after_filter: true
     keywords: []
@@ -86,7 +86,7 @@ news_sources:
     name: "香港主流媒體精選（重大工程、招標與承建商）"
     department_code: "新聞"
     doc_type: "港媒精選"
-    url: "https://news.google.com/rss/search?q=%E9%A6%99%E6%B8%AF+%28%E5%BB%BA%E9%80%A0%E6%A5%AD+OR+%E5%B7%A5%E5%8B%99%E5%B7%A5%E7%A8%8B+OR+%E6%89%BF%E5%BB%BA%E5%95%86+OR+%E5%B1%8B%E5%AE%87%E7%BD%B2+OR+%E6%A3%9A%E6%9E%B6+OR+%E5%BB%BA%E7%AF%89%E6%88%90%E6%9C%AC+OR+%E5%9C%8D%E6%A8%99+OR+%E4%B8%AD%E6%A8%99%29+when%3A7d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
+    url: "https://news.google.com/rss/search?q=%E9%A6%99%E6%B8%AF+%28%E5%BB%BA%E9%80%A0%E6%A5%AD+OR+%E5%B7%A5%E5%8B%99%E5%B7%A5%E7%A8%8B+OR+%E6%89%BF%E5%BB%BA%E5%95%86+OR+%E5%B1%8B%E5%AE%87%E7%BD%B2+OR+%E6%A3%9A%E6%9E%B6+OR+%E5%BB%BA%E7%AF%89%E6%88%90%E6%9C%AC+OR+%E5%9C%8D%E6%A8%99+OR+%E4%B8%AD%E6%A8%99%29+when%3A3d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
     scraper_type: "rss"
     allow_empty_after_filter: true
     keywords: []

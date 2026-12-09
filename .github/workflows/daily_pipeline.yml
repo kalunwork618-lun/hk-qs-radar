@@ -2,8 +2,10 @@ name: HK QS Radar Daily Pipeline
 
 on:
   schedule:
-    # Daily at 06:00 HKT (22:00 UTC)
-    - cron: "0 22 * * *"
+    # Daily at 06:07 HKT (22:07 UTC, off-peak minute to avoid GitHub :00 cron drops)
+    - cron: "7 22 * * *"
+    # Idempotent safety retry at 06:37 HKT (22:37 UTC; commits nothing if 06:07 already ran)
+    - cron: "37 22 * * *"
   workflow_dispatch:
     inputs:
       mode:

@@ -22,7 +22,12 @@ from src.processors.diff_engine import DiffEngine
 from src.processors.pdf_extractor import PdfExtractor
 from src.scrapers.base_scraper import ScrapeResult
 from src.scrapers.html_table_scraper import HtmlTableScraper
-from src.scrapers.news_scraper import NewsScraper, _title_similarity, deduplicate_similar_news
+from src.scrapers.news_scraper import (
+    NewsScraper,
+    _title_similarity,
+    deduplicate_similar_news,
+    extract_article_body_from_html,
+)
 from src.storage.json_store import JsonStore
 
 try:
@@ -224,6 +229,19 @@ def run_pipeline(
                 manual_review_reason = extraction.reason
                 if needs_manual_review:
                     stats["manual_review_count"] += 1
+            elif (
+                candidate.raw_item.source_type == "news"
+                and not dry_run
+                and candidate.raw_item.original_url
+                and "news.google.com/rss/articles/" not in candidate.raw_item.original_url
+            ):
+                try:
+                    article_html = scraper.fetch_text(candidate.raw_item.original_url)
+                    body = extract_article_body_from_html(article_html)
+                    if body:
+                        extracted_text = body
+                except Exception as exc:  # noqa: BLE001
+                    logger.debug("Skipped article body fetch for %s: %s", candidate.raw_item.original_url, exc)
 
             record = analyzer.analyze(
                 candidate,

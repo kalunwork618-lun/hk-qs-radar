@@ -534,7 +534,7 @@ class NewsScraper(BaseScraper):
                     summary_snippet=summary[:400],
                 )
             )
-            if len(items) >= 20:
+            if len(items) >= 6:
                 break
 
         return deduplicate_similar_news(items)
@@ -574,3 +574,51 @@ class NewsScraper(BaseScraper):
             filtered.append(item)
 
         return deduplicate_similar_news(filtered)
+
+
+def extract_article_body_from_html(html_text: str, max_paragraphs: int = 3) -> str:
+    """Extract clean lead Chinese paragraphs from a news article HTML page."""
+    if not html_text:
+        return ""
+    cleaned = re.sub(
+        r"(?is)<(?:script|style|noscript|header|footer|nav)[^>]*>.*?</(?:script|style|noscript|header|footer|nav)>",
+        " ",
+        html_text,
+    )
+    paragraphs: List[str] = []
+    skip_phrases = (
+        "版權所有",
+        "私隱政策",
+        "免責聲明",
+        "登入",
+        "註冊",
+        "訂閱",
+        "cookie",
+        "copyright",
+        "請先登入",
+        "相關新聞",
+        "延伸閱讀",
+    )
+    for raw_p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", cleaned):
+        text = _clean_html_text(raw_p)
+        if len(_CJK_CHAR_RE.findall(text)) < 25:
+            continue
+        low = text.lower()
+        if any(bad in low for bad in skip_phrases):
+            continue
+        if text not in paragraphs:
+            paragraphs.append(text)
+        if len(paragraphs) >= max_paragraphs:
+            break
+    if paragraphs:
+        return "\n\n".join(paragraphs)
+
+    meta_match = re.search(
+        r'(?is)<meta[^>]+(?:property=["\']og:description["\']|name=["\']description["\'])[^>]+content=["\']([^"\']+)["\']',
+        html_text,
+    )
+    if meta_match:
+        desc = _clean_html_text(meta_match.group(1))
+        if len(_CJK_CHAR_RE.findall(desc)) >= 20:
+            return desc
+    return ""

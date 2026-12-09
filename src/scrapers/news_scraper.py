@@ -14,7 +14,10 @@ from __future__ import annotations
 import email.utils
 import hashlib
 import html as html_lib
+import json
 import re
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from typing import Any, Dict, List
@@ -233,6 +236,13 @@ DEFAULT_EXCLUDE_KEYWORDS = (
     "暈倒",
     "唔再係藍圖",
     "收成期",
+    "即日焦點",
+    "籲請市民",
+    "呼籲市民",
+    "電台及電視台當值宣布員",
+    "結業",
+    "四大百貨",
+    "百貨",
 )
 
 # Contract Award patterns (工程中標新聞)
@@ -410,10 +420,14 @@ def _title_similarity(a: str, b: str) -> float:
     union = ga | gb
     if not union:
         return 0.0
-    return len(ga & gb) / len(union)
+    inter = len(ga & gb)
+    jaccard = inter / len(union)
+    min_len = min(len(ga), len(gb))
+    overlap = (inter / min_len) if min_len >= 8 else 0.0
+    return max(jaccard, overlap)
 
 
-def deduplicate_similar_news(items: List[RawItem], threshold: float = 0.42) -> List[RawItem]:
+def deduplicate_similar_news(items: List[RawItem], threshold: float = 0.36) -> List[RawItem]:
     """
     Deduplicate multiple media outlets reporting the exact same HK engineering event,
     preserving the highest-priority publisher (Now 新聞 > 香港01 > RTHK > 明報 > ...).
@@ -576,6 +590,90 @@ class NewsScraper(BaseScraper):
         return deduplicate_similar_news(filtered)
 
 
+def resolve_google_news_url(gnews_url: str, timeout: int = 10) -> str:
+    """Resolve an opaque news.google.com/rss/articles/... URL to its direct publisher URL."""
+    if not gnews_url or "news.google.com" not in gnews_url:
+        return gnews_url
+    m = re.search(r"/articles/([^?]+)", gnews_url)
+    if not m:
+        return gnews_url
+    article_id = m.group(1)
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+        ),
+    }
+    try:
+        req = urllib.request.Request(
+            f"https://news.google.com/rss/articles/{article_id}",
+            headers=headers,
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            page_html = resp.read().decode("utf-8", errors="ignore")
+        sg_m = re.search(r'data-n-a-sg="([^"]+)"', page_html)
+        ts_m = re.search(r'data-n-a-ts="([^"]+)"', page_html)
+        if not (sg_m and ts_m):
+            return gnews_url
+        sg, ts = sg_m.group(1), ts_m.group(1)
+        payload = [
+            [
+                [
+                    "Fbv4je",
+                    (
+                        '["garturlreq",[["zh-HK","HK",["FINANCE_TOP_INDICES","WEB_TEST_1_0_0"],'
+                        'null,null,1,1,"HK:zh-Hant",null,180,null,null,null,null,null,0,null,null,'
+                        '[1608992183,723341000]],"zh-HK","HK",1,[2,3,4,8],1,0,"655000234",0,0,null,0],'
+                        f'"{article_id}",{ts},"{sg}"]'
+                    ),
+                    None,
+                    "generic",
+                ]
+            ]
+        ]
+        data = ("f.req=" + urllib.parse.quote(json.dumps(payload))).encode("utf-8")
+        post_req = urllib.request.Request(
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            data=data,
+            headers={
+                **headers,
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                "Referer": "https://news.google.com/",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(post_req, timeout=timeout) as resp:
+            body = resp.read().decode("utf-8", errors="ignore")
+        for line in body.splitlines():
+            if "garturlres" in line:
+                outer = json.loads(line)
+                inner = json.loads(outer[0][2])
+                if (
+                    isinstance(inner, list)
+                    and len(inner) >= 2
+                    and isinstance(inner[1], str)
+                    and inner[1].startswith("http")
+                ):
+                    return inner[1]
+    except Exception:  # noqa: BLE001
+        return gnews_url
+    return gnews_url
+
+
+def _strip_publisher_boilerplate(text: str) -> str:
+    """Remove leading outlet navigation/byline chrome (e.g. HK01, TKWW, Now News prefix)."""
+    cleaned = text.strip()
+    # HK01: "在Google 追蹤《香港01》 ... 撰文：... 更新：... 在Google 追蹤《香港01》 <lead>"
+    if "在Google 追蹤《香港01》" in cleaned:
+        cleaned = cleaned.rsplit("在Google 追蹤《香港01》", 1)[-1].strip()
+    # TKWW: "分享至 今日大公 >> ... 字號 小 標準 大 超大 分享 <lead>"
+    if "字號 小 標準 大 超大 分享" in cleaned:
+        cleaned = cleaned.rsplit("字號 小 標準 大 超大 分享", 1)[-1].strip()
+    # Leading share chrome
+    cleaned = re.sub(r"^(?:分享至|分享)\s+", "", cleaned).strip()
+    return cleaned
+
+
 def extract_article_body_from_html(html_text: str, max_paragraphs: int = 3) -> str:
     """Extract clean lead Chinese paragraphs from a news article HTML page."""
     if not html_text:
@@ -598,9 +696,34 @@ def extract_article_body_from_html(html_text: str, max_paragraphs: int = 3) -> s
         "請先登入",
         "相關新聞",
         "延伸閱讀",
+        "下載香港01",
+        "緊貼新聞資訊",
+        "並不支援你正使用的瀏覽器",
+        "前往我的賬戶",
+        "pccwmedia",
     )
-    for raw_p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", cleaned):
-        text = _clean_html_text(raw_p)
+
+    # Now News embeds article paragraphs inside <div class="newsLeading"> (after a browser-warning header)
+    now_match = re.search(
+        r'(?is)<div[^>]+class=["\'][^"\']*newsLeading[^"\']*["\'][^>]*>(.*?)</div>\s*</div>',
+        cleaned,
+    )
+    search_html = now_match.group(1) if now_match else cleaned
+
+    # First check RTHK's <div class="itemFullText"> where paragraphs are separated by <br>
+    rthk_match = re.search(r'(?is)<div[^>]+class=["\'][^"\']*itemFullText[^"\']*["\'][^>]*>(.*?)</div>', search_html)
+    if rthk_match:
+        for chunk in re.split(r"(?i)<br\s*/?>", rthk_match.group(1)):
+            text = _strip_publisher_boilerplate(_clean_html_text(chunk))
+            if len(_CJK_CHAR_RE.findall(text)) < 20:
+                continue
+            if text not in paragraphs:
+                paragraphs.append(text)
+            if len(paragraphs) >= max_paragraphs:
+                return "\n\n".join(paragraphs)
+
+    for raw_p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", search_html):
+        text = _strip_publisher_boilerplate(_clean_html_text(raw_p))
         if len(_CJK_CHAR_RE.findall(text)) < 25:
             continue
         low = text.lower()
@@ -618,7 +741,7 @@ def extract_article_body_from_html(html_text: str, max_paragraphs: int = 3) -> s
         html_text,
     )
     if meta_match:
-        desc = _clean_html_text(meta_match.group(1))
+        desc = _strip_publisher_boilerplate(_clean_html_text(meta_match.group(1)))
         if len(_CJK_CHAR_RE.findall(desc)) >= 20:
             return desc
     return ""

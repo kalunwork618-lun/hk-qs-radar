@@ -78,6 +78,28 @@ def clean_summary_snippet(raw_text: str, title: str) -> str:
     return text[:320].strip()
 
 
+def clean_news_body(raw_text: str, title: str) -> str:
+    """Clean multi-paragraph article body while preserving paragraph breaks for UI rendering."""
+    if not raw_text:
+        return ""
+    raw_paragraphs = re.split(r"\n{2,}", raw_text.strip())
+    cleaned_paras: List[str] = []
+    clean_title = _CJK_SPACE_RE.sub("", title.strip())
+    for para in raw_paragraphs:
+        p = re.sub(r"\[(?:未設定 LLM API Key|DRY-RUN 預覽)\]\s*", "", para)
+        p = re.sub(r"\s+", " ", p).strip()
+        p = _CJK_SPACE_RE.sub("", p)
+        if clean_title and p.startswith(clean_title):
+            p = p[len(clean_title):].lstrip(" ：:。-—·|｜")
+        if clean_title and p and len(p) <= len(clean_title) + 18 and clean_title[:12] in p:
+            continue
+        if len(p) >= 20:
+            cleaned_paras.append(p)
+    if not cleaned_paras:
+        return clean_summary_snippet(raw_text, title)
+    return "\n\n".join(cleaned_paras[:4])[:1000].strip()
+
+
 def build_rule_based_qs_analysis(
     *,
     source_type: str,
@@ -390,7 +412,7 @@ class AIAnalyzer:
             },
         }
         if raw.source_type == "news":
-            body_text = str(parsed.get("news_body") or "").strip() or clean_summary_snippet(
+            body_text = str(parsed.get("news_body") or "").strip() or clean_news_body(
                 raw.summary_snippet, raw.title
             )
             if body_text:
@@ -464,7 +486,7 @@ class AIAnalyzer:
             "qs_analysis": qs_analysis,
         }
         if raw.source_type == "news":
-            cleaned_body = clean_summary_snippet(snippet, raw.title)
+            cleaned_body = clean_news_body(snippet, raw.title)
             if cleaned_body:
                 record["news_body"] = cleaned_body
         return record

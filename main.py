@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -27,6 +28,7 @@ from src.scrapers.news_scraper import (
     _title_similarity,
     deduplicate_similar_news,
     extract_article_body_from_html,
+    resolve_google_news_url,
 )
 from src.storage.json_store import JsonStore
 
@@ -206,10 +208,20 @@ def run_pipeline(
             len(candidates),
         )
 
+        cutoff_date = (datetime.now(timezone.utc) - timedelta(days=365)).strftime("%Y-%m-%d")
+
         for candidate in candidates:
+            if (
+                candidate.raw_item.source_type == "government"
+                and not previous_baseline
+                and candidate.raw_item.publish_date
+                and candidate.raw_item.publish_date < cutoff_date
+            ):
+                continue
+
             if candidate.raw_item.source_type == "news":
                 cand_title = candidate.raw_item.title
-                if any(_title_similarity(cand_title, seen) >= 0.42 for seen in existing_news_titles):
+                if any(_title_similarity(cand_title, seen) >= 0.36 for seen in existing_news_titles):
                     logger.info("[%s] Skipping duplicate news story across outlets: %s", source_id, cand_title)
                     continue
                 existing_news_titles.append(cand_title)
@@ -229,17 +241,18 @@ def run_pipeline(
                 manual_review_reason = extraction.reason
                 if needs_manual_review:
                     stats["manual_review_count"] += 1
-            elif (
-                candidate.raw_item.source_type == "news"
-                and not dry_run
-                and candidate.raw_item.original_url
-                and "news.google.com/rss/articles/" not in candidate.raw_item.original_url
-            ):
+            elif candidate.raw_item.source_type == "news" and not dry_run and candidate.raw_item.original_url:
                 try:
-                    article_html = scraper.fetch_text(candidate.raw_item.original_url)
-                    body = extract_article_body_from_html(article_html)
-                    if body:
-                        extracted_text = body
+                    resolved_url = candidate.raw_item.original_url
+                    if "news.google.com/rss/articles/" in resolved_url:
+                        resolved_url = resolve_google_news_url(resolved_url)
+                        if resolved_url and "news.google.com" not in resolved_url:
+                            candidate.raw_item.original_url = resolved_url
+                    if "news.google.com/rss/articles/" not in resolved_url:
+                        article_html = scraper.fetch_text(resolved_url)
+                        body = extract_article_body_from_html(article_html)
+                        if body:
+                            extracted_text = body
                 except Exception as exc:  # noqa: BLE001
                     logger.debug("Skipped article body fetch for %s: %s", candidate.raw_item.original_url, exc)
 

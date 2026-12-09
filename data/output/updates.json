@@ -1,33 +1,5 @@
 [
   {
-    "id": "hk-hkgovd-20261209-b48999-20261209",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "政府公報",
-    "ref_no": "HKGOVD-20261209-B48999",
-    "title": "渠務署籲請市民報告水浸",
-    "publish_date": "2026-12-09",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.info.gov.hk/gia/general/202612/09/P2026120900174.htm",
-    "content_hash": "8471966f049bc7e1a75102047884322a82618a07082e7e472ce730923eb85357",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "電台及電視台當值宣布員注意：請盡快播出以下信息，並隔適當時間重播多次：渠務署呼籲市民，若發現街道水浸，請盡快致電二十四小時渠務熱線向該署報告...",
-      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "HKGOVD-20261209-B48999 (2026-12-09)"
-      ]
-    },
-    "news_body": "電台及電視台當值宣布員注意：請盡快播出以下信息，並隔適當時間重播多次：渠務署呼籲市民，若發現街道水浸，請盡快致電二十四小時渠務熱線向該署報告..."
-  },
-  {
     "id": "hk-award-20261209-5626a1-20261209",
     "source_type": "news",
     "department": "新聞",
@@ -41,44 +13,19 @@
       "工程中標",
       "合約管理"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBPdFYyZlNRLVFUWkNreUtpRkw3NWlDLTVTc1dGQ2UwWjE5SjVZa2lHckU4WmhoU0VvOUgzUGpqbm1oeGVncEQybVVzSm5FNHJ4TWlZMmxTXzI3Q3g4dUxzLTRaT0E3YlVSenBybG50Znk?oc=5",
+    "original_url": "https://www.aastocks.com/tc/stocks/news/aafn-news/NOW.1558694/2",
     "content_hash": "70d6ec3ca6d27874fe2d009aa5c6d1a1aaa7aa2368bf47db016f49c0e20315ac",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "焦點工程報道「《港樓》招商蛇口中標北部都會區河套港深創科園項目 總投資26億元」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
+      "plain_summary": "招商蛇口(001979.SZ) -0.310 (-4.047%) 宣布，在招商局集團統籌下，下屬香港公司中標香港北部都會區河套港深創科園P1地塊。該項目為其中一塊首輪公開招標的港深創科園用地，列作科創產業用途。招商蛇口香港公司預計於該地塊總投資額約26億港元，用以建設招商局創新科技中心。招商蛇口表示，此次中標是招商蛇口繼粉嶺北商住項目、錦上路二期發展項目、洪水橋片區開發項目後，再度投資北部都會區發展項目，進一步體現其扎根香港的戰略。招商蛇口至今在香港參與的項目，項目權益投資總額預計約140億港元。相關內容大秦鐵路：8月大秦線貨物運輸量按年增1.4% 是次招標採用「雙信封制」及公私營合作模式，技術建議書佔70%，價格建議書佔30%，旨",
       "tender_impact": "可作為同類公營／基建項目中標造價基準（Benchmark Pricing），並追蹤中標總承建商及聯營體（JV）即將外判的分判工程標段（NSC / Domestic Sub-contracts）。",
       "contract_vo_impact": "批出合約公告屬市場中標參考，對現有合約不構成 VO 或 CE；但有助分判商及顧問掌握主力總承建商手持合約量（Workload）及 NEC／傳統合約採購模式趨勢。",
       "preliminaries_risk": "大型項目批出後 1 至 3 個月通常為分判招標及主力材料鎖價高峰期，建議留意同區主力承建商對技術工人、機電／結構分判產能及 Preliminaries 資源的吸納效應。",
       "citations": [
         "AWARD-20261209-5626A1 (2026-12-09)"
       ]
-    }
-  },
-  {
-    "id": "hk-nownew-20261208-47ab68-20261208",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "Now 新聞",
-    "ref_no": "NOWNEW-20261208-47AB68",
-    "title": "即日焦點：九巴嶼巴城巴明年1月加價7.3%至9%／水務署指錦綉花園失水多年是屋苑內部水管老化滲漏所致",
-    "publish_date": "2026-12-08",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "機電"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9SMU95ZVVOVGhKVVAwVkRwQ1pYcENRNXFYN0NfM0Vvbno2cm5GR0tSSDREVVYtUWJoQXdEbC1mUUtUbHd0TGpWY25pbkZtZElmWWZKN2I3RmhNZEU3d3h1d2hn?oc=5",
-    "content_hash": "f1b9d8d2aba548083507d79a632be0e797858a1a2ff2e365b18c3b8acac345a0",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "焦點工程報道「即日焦點：九巴嶼巴城巴明年1月加價7.3%至9%／水務署指錦綉花園失水多年是屋苑內部水管老化滲漏所致」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
-      "citations": [
-        "NOWNEW-20261208-47AB68 (2026-12-08)"
-      ]
-    }
+    },
+    "news_body": "招商蛇口(001979.SZ) -0.310 (-4.047%) 宣布，在招商局集團統籌下，下屬香港公司中標香港北部都會區河套港深創科園P1地塊。該項目為其中一塊首輪公開招標的港深創科園用地，列作科創產業用途。招商蛇口香港公司預計於該地塊總投資額約26億港元，用以建設招商局創新科技中心。招商蛇口表示，此次中標是招商蛇口繼粉嶺北商住項目、錦上路二期發展項目、洪水橋片區開發項目後，再度投資北部都會區發展項目，進一步體現其扎根香港的戰略。招商蛇口至今在香港參與的項目，項目權益投資總額預計約140億港元。相關內容大秦鐵路：8月大秦線貨物運輸量按年增1.4% 是次招標採用「雙信封制」及公私營合作模式，技術建議書佔70%，價格建議書佔30%，旨在能精準引入專注前沿高端科技，推動園區長遠發展的企業。港深創科園P1地塊佔地約3,100平方米，將建設研發用途的辦公樓及乾實驗室區域和相應配套設施，按容積率計算可建面積約2.6萬平方米。根據規劃，於此地塊建設的招商局創新科技中心將引進產業進行前沿及高端科技研發，聚焦人工智能應用；招商蛇口香港公司將致力促進科研成果轉化，連接河套香港園區上、中、下游產業鏈的全面發展。(gc/da)(A股報價延遲最少十五分鐘。) AASTOCKS新聞"
   },
   {
     "id": "hk-nownew-20261208-4074da-20261208",
@@ -91,46 +38,23 @@
     "effective_date": null,
     "change_type": "new",
     "trades": [
-      "機電"
+      "機電",
+      "合約管理",
+      "Preliminaries"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ISlZaQktRU1lFclZkcFdLUHZHWERZZUR0NEVRYnVjNHZ6Z1JWWms2UDVvUWhHTnV5MHRFc0FNc2xkaGk2R2Y0bmZDUE5DZElQUHBlYS1TR01xbjlmZm1GRkh3?oc=5",
+    "original_url": "https://news.now.com/home/local/player?newsId=672512",
     "content_hash": "d45d7a153cdd6fd7ba8bea14435847b1c3f229686f0f2cec84a7eff42976bea1",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "焦點工程報道「錦綉花園失水多年 水務署指屋苑內部水管老化滲漏 擬發維修通知書」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
+      "plain_summary": "【Now新聞台】元朗錦綉花園多年失水，水務署獨立專家小組發現屋苑內水管老化滲漏，遍布200多個疑似漏水點，署方會根據報告向屋苑發出維修通知書，若逾期未有執行，不排除調低水壓。",
       "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
       "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
       "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
       "citations": [
         "NOWNEW-20261208-4074DA (2026-12-08)"
       ]
-    }
-  },
-  {
-    "id": "hk-hk01hk-20261208-bc53fd-20261208",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "香港01",
-    "ref_no": "HK01HK-20261208-BC53FD",
-    "title": "錦綉花園失水｜專家確認水管老化要更換 水務署：拖延工程或截水",
-    "publish_date": "2026-12-08",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "機電"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMivgNBVV95cUxOSlZpZl9FYmNKYjE5bXpjNDdHUkl5OWdXTWpxWm5iN2phZm8yYWpvRS1oaTBQZHRiTU8xa19QeXRGUUZKdm5lMjR6cWl1U0thSFZYbTVlNHZKMVlfbFJlbW1yX1lZdG5mOWM3QmNBMUM0SWw2U0FILTlZcEg4Q25icnBoMTEwZENxcVloSTVNa29SaThRVkowdkVBb3pmdXA1cElUUnlwamo5OUhZYjROUjNZVG1fMFZsSENuNUZJVnpoTEo2cXNEb194TkdSbUFzUVZFb0pmN0Z5dlphVUNDa3l0cEtMU29DbGRqZGI5N3lZc0RGQldVT0RZdkREQ1ZIVkVBSWMxOFhQeXl1aENicm9IZ3JaeTBhdHozS05GMUtzQldqNE8zdFZDaExhX3hjZUJoWEpQM0JHVm5iQzgyajlrbEFqdllidXA0LS0teDNTZndDaFJuNVdydUZlbjBBWmo0MkpTdk5wRVBmSEtTR1N0VVF6ZnA2U0J6UXFzdV9YbW0wZ0IzUTV6X0FqZkx6LWRnYmRvQ0hJM3RlSEllWWVhUnh5WEQxSWhNVFZvTEIxZWhzZHZnSnBrQlY2dw?oc=5",
-    "content_hash": "114443b23decf5c437a91a8f8e81b6eaa04c21c4cce12b69cec3a35b7e4559b2",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "焦點工程報道「錦綉花園失水｜專家確認水管老化要更換 水務署：拖延工程或截水」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
-      "citations": [
-        "HK01HK-20261208-BC53FD (2026-12-08)"
-      ]
-    }
+    },
+    "news_body": "【Now新聞台】元朗錦綉花園多年失水，水務署獨立專家小組發現屋苑內水管老化滲漏，遍布200多個疑似漏水點，署方會根據報告向屋苑發出維修通知書，若逾期未有執行，不排除調低水壓。"
   },
   {
     "id": "hk-hk01hk-20261208-8f2ee6-20261208",
@@ -146,18 +70,19 @@
       "合約管理",
       "Preliminaries"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMitANBVV95cUxOZzNQa1NNYnAyS05lWUFaZlZPRkJ2WFRWREhqNkU3TEZXWDIwNF8wVjc5WUZ6UGQ5T0daOUxsWXVMR2l1Q3UwbHc3S2tYa0ROb0hnYi1ibFdtTE5DZXNIOUVObXJmX2F5eXFDOHlFSVkyVHF5VHBuUjBlSVpmSURTT2Z1dGk0VEo4RWFNNFVGR3FfdGFuczVHeUh6YjdmcW1MZ3d3RDRpdTlIN0FFRTFoSzBVUDBkZ2dNeTkyT2tpRFRyMU1tbjU1YkhPOUVPeDBocFZVSkJLX0xlOHhYZnhHM0tWWUo3TGNvX0Fxb3VmZVJNUmE3T1FJWHRZR3NfLUFONlpGd0NBVk9vRHE4QjZ1bjVzMkdZZjdHS0VQSExncGNPc2JjdlF0cUN3VTRPbXV6RDFuZlUyb01TZXpDZHdmRDVyVzNEbzNEcU9wZFRmeTVSaDh5VGZiU0dlUDF5ZzRueDVHdGJtdTRudUVQbGZmOWotSWhpakczS0ZTT2ppa2gxUEJZZnFYQ1RvekcxbncxVkVOYjhvN1ktVjFoTjFRbGFKaER2T09VYksyanEyNlR6T3FT?oc=5",
+    "original_url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60419614/%E4%B8%89%E8%B7%91%E5%B7%A5%E7%A8%8B%E5%88%86%E5%88%A4%E5%95%86%E6%B6%89%E4%B8%B2%E8%AC%80%E5%89%9D%E5%89%8A%E5%A4%96%E5%8B%9E-%E6%9C%88%E8%96%AA3%E8%90%AC%E5%8F%AA%E7%B5%A61%E8%87%B32%E8%90%AC-%E4%B8%80%E5%B7%A5%E4%BA%BA%E8%AA%8D%E7%BD%AA",
     "content_hash": "a7fa3dbbcce9d4dcc4eaca5378dc39e8bf2c623aaf4631d0ca2b4eba5c6d0baf",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "焦點工程報道「三跑工程分判商涉串謀剝削外勞 月薪3萬只給1至2萬 一工人認罪」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
+      "plain_summary": "兩名工人涉協助三跑工程分判商剝削外勞，該批外勞原本月薪應不少於3.7萬港元，但兩名涉案工人涉索取或收走多名外勞的本地支薪戶口的提款卡及密碼，並全數取走他們的薪酬再交給分判商，該些外勞每月只能從其內地戶口取得1.2萬至2.1萬元人民幣的薪酬，若拒絕安排將不獲聘用。兩名涉協助分判商的工人，早前被廉署拘捕，事件共涉33名工人及約457萬元。其中一名曾協助分判商的工人，今（8日）在區域法院承認一項串謀使代理人接受利益罪（DCCC734/2025），涉及10名外勞約74萬元，法官練錦鴻把案件押後至明年1月6日判刑，期間須還押。另一23歲的外勞，涉嫌曾帶外勞到銀行開戶，他否認控罪受審。認罪的被告王海東（被起訴時35歲），不認罪的被告王佳強（被起",
       "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
       "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
       "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
       "citations": [
         "HK01HK-20261208-8F2EE6 (2026-12-08)"
       ]
-    }
+    },
+    "news_body": "兩名工人涉協助三跑工程分判商剝削外勞，該批外勞原本月薪應不少於3.7萬港元，但兩名涉案工人涉索取或收走多名外勞的本地支薪戶口的提款卡及密碼，並全數取走他們的薪酬再交給分判商，該些外勞每月只能從其內地戶口取得1.2萬至2.1萬元人民幣的薪酬，若拒絕安排將不獲聘用。兩名涉協助分判商的工人，早前被廉署拘捕，事件共涉33名工人及約457萬元。\n\n其中一名曾協助分判商的工人，今（8日）在區域法院承認一項串謀使代理人接受利益罪（DCCC734/2025），涉及10名外勞約74萬元，法官練錦鴻把案件押後至明年1月6日判刑，期間須還押。另一23歲的外勞，涉嫌曾帶外勞到銀行開戶，他否認控罪受審。\n\n認罪的被告王海東（被起訴時35歲），不認罪的被告王佳強（被起訴時23歲）兩人同被控一項串謀使代理人接受利益罪。"
   },
   {
     "id": "hk-google-20261208-624e89-20261208",
@@ -165,51 +90,28 @@
     "department": "新聞",
     "doc_type": "大公文匯",
     "ref_no": "GOOGLE-20261208-624E89",
-    "title": "圍標攻防戰③/無合約常拖款棚工有汗出無糧出業界倡設大維修託管戶口防承建商走數- 港聞",
+    "title": "圍標攻防戰③/無合約常拖款棚工有汗出無糧出業界倡設大維修託管戶口防承建商走數",
     "publish_date": "2026-12-08",
     "effective_date": null,
     "change_type": "new",
     "trades": [
-      "合約管理"
+      "合約管理",
+      "安全",
+      "Preliminaries"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBoSm1CM1JUSnZMSjFiV3FkUldDS3ZLbngxTFl3OXVIQU43LXVuN1luWGJVRzRJSmxuQ0xJTGxfUW9BdmhCYjRLSE5fOFY2SVNWd3hXeGFCcDFGdDFoSWlDQU5mX2E1b3l3SGVqYW1EQzYyUU5w?oc=5",
+    "original_url": "https://epaper.tkww.hk/a/202612/09/AP6b18687fe4b037d4c0534650.html",
     "content_hash": "cafe2c2458378676e78d544787bead23c78b7e2b3357f7dcff9621784f6dd788",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "焦點工程報道「圍標攻防戰③/無合約常拖款棚工有汗出無糧出業界倡設大維修託管戶口防承建商走數- 港聞」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
+      "plain_summary": "大埔宏福苑大火後，政府全面加強樓宇大維修規管及整頓業界，不少承建商觀望暫緩開工，處於工程最下游的棚商生意急挫，有公司業務較往年同期大減約五成。有搭棚業界人士反映，行內長期存在承建商拖欠工程款項的陋習，市況淡靜下更顯嚴峻，曾有棚商僅憑口頭約定承接工程，最終遭拖欠尾款損失數百萬元。香港建造業總工會理事長周思傑指出，分判商單靠口頭約定接工程的情況普遍，一旦上游資金鏈斷裂便追討無門，呼籲業界提升法律及合約意識。香港棚業商會理事長陳東慶建議，當局可研究設立工程資金託管專戶，統一管理分判商款項，防止承建商拖欠分判商費用。\\大公報記者姚棠「現在超過六、七成工友也開工不足。」港九搭棚同敬工會理事長何炳德表示，以往臨近年尾，業主趕在農曆新年前完成小型",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
       "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
       "citations": [
         "GOOGLE-20261208-624E89 (2026-12-08)"
       ]
-    }
-  },
-  {
-    "id": "hk-award-20261208-12bc33-20261208",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "Yahoo 財經",
-    "ref_no": "AWARD-20261208-12BC33",
-    "title": "北都發展｜河套香港園區首兩輪創科用地批出 5家企業總中標價12億",
-    "publish_date": "2026-12-08",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "工程中標"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMiqANBVV95cUxQRTQ2T0J0Wmo3M2w0WVpjM2dPRzFBeFNBTnh0dDNYLXd1U3g5ZlBRRlFMaUhWX3dNTFg4cEs1VTFHNW1JaV9JajRrWGtXUnJpWTZYY1FNSjJfb3gzcEMtM2RqV3g1WkJBdWhORmNYUFNqcy1sSmNkN0FTd2VUeDRXR2gyOVQ5cUtNejF6TFFYSVVMcmo5S251QndpZTZhbE1ZX0U5RVRhdVl3QXpDYWl6SnR5YXRmcUpMTGt3dk93Z1B3WDdmdUtsSzM1NUVqRmJtNjc3R1JHUTdEbDhKc3FXX25FVzE5ajRmNXVvNDZ4c1RxUUsyd2ZER01oV1ViRlNOZ3p6YUQ4UXlGcTllX1VvZG8yalZZRWU5VU9qc1FVWGJMLU5rWjBqSUtWR0ZsTTM2MDZmYllmMVFBZFNEZWYwOGE0WEVja0RXV0xnaTZhSDlYcVY3NDNRRU52QzVPNGZRUGVvNGU0eG55ald1Vm1jTVpMUFgwNGZEYlhZUEEtcnVydHNTUmxiRlhDMUpJWTNRZDZhVEl5czhmRktNbEVldEQ1b25scWNh?oc=5",
-    "content_hash": "fd0283d7c5befde728f75c12f5d0c8ec1a5b4b0b2ee3b6429c233ccdc21e5bd4",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "焦點工程報道「北都發展｜河套香港園區首兩輪創科用地批出 5家企業總中標價12億」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "可作為同類公營／基建項目中標造價基準（Benchmark Pricing），並追蹤中標總承建商及聯營體（JV）即將外判的分判工程標段（NSC / Domestic Sub-contracts）。",
-      "contract_vo_impact": "批出合約公告屬市場中標參考，對現有合約不構成 VO 或 CE；但有助分判商及顧問掌握主力總承建商手持合約量（Workload）及 NEC／傳統合約採購模式趨勢。",
-      "preliminaries_risk": "大型項目批出後 1 至 3 個月通常為分判招標及主力材料鎖價高峰期，建議留意同區主力承建商對技術工人、機電／結構分判產能及 Preliminaries 資源的吸納效應。",
-      "citations": [
-        "AWARD-20261208-12BC33 (2026-12-08)"
-      ]
-    }
+    },
+    "news_body": "大埔宏福苑大火後，政府全面加強樓宇大維修規管及整頓業界，不少承建商觀望暫緩開工，處於工程最下游的棚商生意急挫，有公司業務較往年同期大減約五成。有搭棚業界人士反映，行內長期存在承建商拖欠工程款項的陋習，市況淡靜下更顯嚴峻，曾有棚商僅憑口頭約定承接工程，最終遭拖欠尾款損失數百萬元。\n\n香港建造業總工會理事長周思傑指出，分判商單靠口頭約定接工程的情況普遍，一旦上游資金鏈斷裂便追討無門，呼籲業界提升法律及合約意識。香港棚業商會理事長陳東慶建議，當局可研究設立工程資金託管專戶，統一管理分判商款項，防止承建商拖欠分判商費用。\\大公報記者姚棠\n\n「現在超過六、七成工友也開工不足。」港九搭棚同敬工會理事長何炳德表示，以往臨近年尾，業主趕在農曆新年前完成小型維修，工程多到接不完，工友每月至少開工20多天，但今年底市況逆轉，不少工友每月開工不足10天。"
   },
   {
     "id": "hk01-hetao-5-sites-award-20261207",
@@ -244,58 +146,6 @@
     "news_body": "河套深港科技創新合作區香港園區公布首兩輪共五組創科及人才公寓用地的招標結果，總中標地價逾 12 億港元，由招商局、華潤及富途等大型企業獨立或合組財團中標。\n\n根據園區估算，五組用地日後連同大樓興建、科研設施及營運投入，預期將帶動逾 220 億港元總投資（當中逾 110 億港元屬科研大樓及上蓋建築工程），營運首三年料可產生約 100 億港元經濟產值及創造超過 7,600 個職位。\n\n隨著第一批用地正式批出，河套香港園區由早期的工地平整與基礎設施工程，正式邁入高密度科研大樓、濕實驗室（Wet Lab）及配套公寓的批量建造階段。"
   },
   {
-    "id": "hk-nownew-20261207-af9a70-20261207",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "Now 新聞",
-    "ref_no": "NOWNEW-20261207-AF9A70",
-    "title": "深水埗地盤發現二戰時期炮彈尾翼及子彈彈頭",
-    "publish_date": "2026-12-07",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9rSlJueFE4NHBVa21lTmUwTE9iLTRwQWpkel8wM2N2b0tCTDZTZkl6d2ZXNUdkMklGZjZkd212bHd5NGNOOExCVmpsUGZfOWY2aGVfdTJSeUk5R0p4bGNTakl3?oc=5",
-    "content_hash": "8bb98ede412a4425b8756d43964b3d4e6fea7107d0708dd6b2dbe33b0d3e469e",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "焦點工程報道「深水埗地盤發現二戰時期炮彈尾翼及子彈彈頭」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "NOWNEW-20261207-AF9A70 (2026-12-07)"
-      ]
-    }
-  },
-  {
-    "id": "hk-hk01hk-20261207-744d79-20261207",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "香港01",
-    "ref_no": "HK01HK-20261207-744D79",
-    "title": "先施中環店結業僅剩旺角 告別發跡百年地盤 揭四大百貨興衰",
-    "publish_date": "2026-12-07",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "Preliminaries"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMisANBVV95cUxOY0RiSXJXR1FpN0J5WEI2eVBMSE0xWmd5ZmZSMVBGWl9Hal9ET1JXZUtxc0lLcm83MXZMWi1lcTdvQ0lLeTJlMEZlZzFmZ2d6T2VDa3JOcUg4Y0U4WXFhOEpfeUtPSXh2ckdRdHBVS2pIdFVaYWliRnptREczYnpBMDF6VktJTV9tSWVGczJvRFlPV0U4UjlUbFE4ZUphM2xRWkJ2WWVGRnJkNmxGc194emNmdGRKcmxoVV91WURvX2ZYTG00VzJFeU91UHpYaWplbVAzVzYzbHlKeUNFcHRoVVJSYTNESHBGdXFILUZ6RmRFNnJ5cDBMeUp5MDBxZVBDVUVBenpfNkh4RERSVTlmc2xGQ0tnY1FkRVVxaFhrT3ZMb2pWWVVGaUJlTUVHUTdzM3ZVUjV2dHRfWm1BRjBUQWtBeGFmMW15akkwMW5Cd2ZBR2dpV1h6MFp4TWhBaTlqQWx6OE5fMEdaSGZhSEtfQ1cwa0d5bmJfRXY4YTIzX1Z3WU41M3ZtaUU3RFpmankwd25lRmM5T3RtaE5MeHk5NF8xWWpyYWhIY2lhWnRmMmc?oc=5",
-    "content_hash": "8d3b6c01a5e4dfa35bed95ab403a4e8e4a27ffa60837645290623b9da9926760",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "焦點工程報道「先施中環店結業僅剩旺角 告別發跡百年地盤 揭四大百貨興衰」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
-      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "HK01HK-20261207-744D79 (2026-12-07)"
-      ]
-    }
-  },
-  {
     "id": "hk-hk01hk-20261207-5de100-20261207",
     "source_type": "news",
     "department": "新聞",
@@ -306,46 +156,22 @@
     "effective_date": null,
     "change_type": "new",
     "trades": [
+      "機電",
       "Preliminaries"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxNMnRuYV9wM2xrb3I3WTl2NjdqdWcwZGlzSG5lblpZdG5yVW9kVEVLdHA4cXNFX3dTZV9ILTlhLUg2Y2FMdWlteWFjeEVHRnBSRzBuVHRxRFoxVmtwd1dTeXF6bEhzTHlJTEo2VG0xald2VHAwTDdjcVRRb3ViTGZpWVdjcy1VUWhlcXpocU8yTWRVVWtTcjhZYUJoNEd5SXJvS3JPeXFnUVNyNTJlaWlDczV0WUJpY2VpVUhVTzBfSVQ2RVdvVWNPMUFLLXhFZzh0bGlRNlA3bElWXzFDQlBSTE5rWV9MQWRZNkl0YW5vVFNWckVuakJBaU9kcHRoV1VSSWFBSnJzV0MwTHhZd19DWmFfUVd6VG9UdE1CcjJrYklfY2VpV1JxbGRQVTNPY0pZa1lURTMza1lEdE5YemxqbTZnX1BYcG5fMnJHUXRHdlBSZ0lvUXNIenhXYlJlSVFnSlZDd2ZpRkwwc2xZRUE0TTAxODlTR3BVUkhVSXhBeF94bHhtUFJ6ajF6Tkx6cWVTTXkyeWd2TEpkLXo4N1BfNVY2akc2OFV2aDdyajg1V01nSWZOQWNKM2s4Yw?oc=5",
+    "original_url": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60419074/%E6%B7%B1%E6%B0%B4%E5%9F%97%E9%81%8B%E5%8B%95%E5%A0%B4%E5%9C%B0%E7%9B%A4%E4%B8%89%E5%91%A8%E5%85%A7%E4%B8%89%E5%BA%A6%E7%8F%BE%E6%88%B0%E6%99%82%E7%82%B8%E5%BD%88-%E8%AD%A6%E7%88%86%E7%82%B8%E5%93%81%E8%99%95%E7%90%86%E8%AA%B2%E5%88%B0%E5%A0%B4%E8%99%95%E7%90%86",
     "content_hash": "0b2237f16bb406adf7bc4f9470a23b6cbfe93a2b27c445880ba3b3928a4d2a7c",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "焦點工程報道「深水埗運動場地盤三周內三度現戰時炸彈 警爆炸品處理課到場處理」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
+      "plain_summary": "深水埗運動場18日內第三次發現戰時炸彈。今日（7日）下午2時36分，據報興華街3號深水埗運動場內地盤發現疑似炸彈。警方封鎖現場調查，消防拖喉戒備，警方爆炸品處理課（EOD）亦奉召到場處理。現場可見，EOD人員用電筒探照地盤泥地。警方指，人員在現場發現兩枚二戰時期炮彈的尾翼及約二十粒子彈彈頭。爆炸品處理課人員已將它們檢走。據了解，事發的是市區重建局一個地盤。市建局表示，因應早前在深水埗運動場地盤先後發現炮彈碎片物件後，承建商在工地進行「3D地下探測」工作，今早於泥堆邊發現兩枚圓筒形物件，與11月27日發現的集束彈殘骸類似，承建商因此在下午約2時30分報警。",
+      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
       "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
       "citations": [
         "HK01HK-20261207-5DE100 (2026-12-07)"
       ]
-    }
-  },
-  {
-    "id": "hk-award-20261207-5bd132-20261207",
-    "source_type": "news",
-    "department": "新聞",
-    "doc_type": "RTHK",
-    "ref_no": "AWARD-20261207-5BD132",
-    "title": "河套香港園區批出五幅創科用地一幅人才公寓用地 總中標價12億",
-    "publish_date": "2026-12-07",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "工程中標"
-    ],
-    "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA5d21BcC1JSXAyZGZGaUNCWDFvNnpnZXBrTTlBQVBHVllYbC1UcDVzQUd0T0ZkajhhX3NnX2M5WE1hRG5LdFVYLUV3ZU9FLXFhTG5NWFlmWGd6cGtqek9sWWwzcFpqNVR0LTB2TEJGTQ?oc=5",
-    "content_hash": "0c13a93b15057ae7efc30021ed8586b2c4b882da0d7b967217be9bf246dbbd3e",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "焦點工程報道「河套香港園區批出五幅創科用地一幅人才公寓用地 總中標價12億」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "可作為同類公營／基建項目中標造價基準（Benchmark Pricing），並追蹤中標總承建商及聯營體（JV）即將外判的分判工程標段（NSC / Domestic Sub-contracts）。",
-      "contract_vo_impact": "批出合約公告屬市場中標參考，對現有合約不構成 VO 或 CE；但有助分判商及顧問掌握主力總承建商手持合約量（Workload）及 NEC／傳統合約採購模式趨勢。",
-      "preliminaries_risk": "大型項目批出後 1 至 3 個月通常為分判招標及主力材料鎖價高峰期，建議留意同區主力承建商對技術工人、機電／結構分判產能及 Preliminaries 資源的吸納效應。",
-      "citations": [
-        "AWARD-20261207-5BD132 (2026-12-07)"
-      ]
-    }
+    },
+    "news_body": "深水埗運動場18日內第三次發現戰時炸彈。今日（7日）下午2時36分，據報興華街3號深水埗運動場內地盤發現疑似炸彈。警方封鎖現場調查，消防拖喉戒備，警方爆炸品處理課（EOD）亦奉召到場處理。\n\n現場可見，EOD人員用電筒探照地盤泥地。警方指，人員在現場發現兩枚二戰時期炮彈的尾翼及約二十粒子彈彈頭。爆炸品處理課人員已將它們檢走。\n\n據了解，事發的是市區重建局一個地盤。市建局表示，因應早前在深水埗運動場地盤先後發現炮彈碎片物件後，承建商在工地進行「3D地下探測」工作，今早於泥堆邊發現兩枚圓筒形物件，與11月27日發現的集束彈殘骸類似，承建商因此在下午約2時30分報警。"
   },
   {
     "id": "hk-hk01hk-20261206-02ec80-20261206",
@@ -358,20 +184,22 @@
     "effective_date": null,
     "change_type": "new",
     "trades": [
+      "安全",
       "Preliminaries"
     ],
-    "original_url": "https://news.google.com/rss/articles/CBMipANBVV95cUxNdjZ0cTRsNVVFc0l6eUF5eGhmWmdwVDlpdHozNVRMX05HSkJucjRySXctWnpaTEZKSU1ackh5blBrQXc4UzRBaG5WWUlsVkRBNXBzNW11QlgtenpMcTgybXpyQlktZkxELUpJNW1BajhwQzhyVENMY1Z3cklxMTlTTThKSTR6VnVmS0o4ZDE2TllTcGZZa01LeXZoVVBKR0dETVppMWhnU0ZKcHc1Q0ZGY0xtN3pGbGVNNGoySzNKOGJIUXl2MC1hLW1RVlM1dVZBZFpQSHVqMXRKR0dETktqS01CWFd3a0VSclBBR0RqNmpXOGdQWEZTQjI4b1FvaTVIcHJGU180ZlFxT1Q4WUhMN2dWMVdvd2Vzc1k4NnhqZldoQWlBR0QyTGkyMGVPd0RBSjE0RG5UUUhvSzMxU3YtckJvNERVTHFKdV9Ia3E2N0dtdHRMZ0VqcXBjTXNRZ0hBOVlYSzRBRVpQcWU5Z0g4VDVIVWtzZVRFY2stdENuSGFaUFU0blU1T2tSdkFsUnlOYUFVNFU0aTdDa2JrYmRLa0NNaTI?oc=5",
+    "original_url": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60418575/%E7%B6%B2%E5%82%B3%E5%9C%9F%E6%9C%A8%E5%B7%A5%E7%A8%8B%E7%BD%B2%E5%9C%B0%E7%9B%A4%E6%8C%96%E6%8E%98%E9%80%A3%E7%92%B0%E7%88%86%E7%82%B8-%E5%B7%A5%E4%BA%BA%E6%8C%96%E6%B3%A5%E6%A9%9F%E6%89%8B%E9%A9%9A%E9%9A%AA%E9%80%83%E7%94%9F-%E6%9C%89%E7%89%87",
     "content_hash": "e068de6bf5ea34d975c87f02d64c9c6a27459d061b2e5a7c8a33f81d681d1847",
     "needs_manual_review": false,
     "qs_analysis": {
-      "plain_summary": "焦點工程報道「網傳土木工程署地盤挖掘連環爆炸 工人挖泥機手驚險逃生｜有片」，涉及香港建造業及工務項目最新動態，建議點擊原文連結查閱完整數據與細節。",
-      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
+      "plain_summary": "網上今日廣傳一條30多秒的閉路電視片段，可見一個相信屬於土木工程拓展署的路邊地盤，有工人用挖泥機進行挖掘期間，突然發生兩次爆炸，冒出火光及大量濃煙，在場工人及挖泥機手匆忙走避。事件中幸無人受傷，《香港01》正向土木工程拓展署查詢事件。現場閉路電視畫面顯示，事發於昨日（12月4日）下午1時53分，惟地點未明。一輛小型挖泥機，正在路邊地盤掘開的坑道內進行挖掘工作；旁邊有一名穿反光衣及安全帽的工人在場協助。地盤外圍則設有水馬及圍欄，掛有「小心路面不平」的警示句，及土木工程拓展署「CEDD」的標誌。挖泥機在挖掘過程中，疑一大件泥石跌落坑道底部，觸發第一次爆炸，瞬間爆出火球並噴出大量濃煙，火光將整輛挖泥機及周邊範圍「吞噬」，煙霧四起，良久不退",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
       "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
       "citations": [
         "HK01HK-20261206-02EC80 (2026-12-06)"
       ]
-    }
+    },
+    "news_body": "網上今日廣傳一條30多秒的閉路電視片段，可見一個相信屬於土木工程拓展署的路邊地盤，有工人用挖泥機進行挖掘期間，突然發生兩次爆炸，冒出火光及大量濃煙，在場工人及挖泥機手匆忙走避。事件中幸無人受傷，《香港01》正向土木工程拓展署查詢事件。\n\n現場閉路電視畫面顯示，事發於昨日（12月4日）下午1時53分，惟地點未明。一輛小型挖泥機，正在路邊地盤掘開的坑道內進行挖掘工作；旁邊有一名穿反光衣及安全帽的工人在場協助。地盤外圍則設有水馬及圍欄，掛有「小心路面不平」的警示句，及土木工程拓展署「CEDD」的標誌。\n\n挖泥機在挖掘過程中，疑一大件泥石跌落坑道底部，觸發第一次爆炸，瞬間爆出火球並噴出大量濃煙，火光將整輛挖泥機及周邊範圍「吞噬」，煙霧四起，良久不退。在旁協助的工人見狀，立即跑離上址躲避，而挖泥機手當時仍留在駕駛室內。"
   },
   {
     "id": "hk-google-20261204-fbf479-20261204",
@@ -1300,7 +1128,7 @@
     "department": "BD",
     "doc_type": "PNRC",
     "ref_no": "PNRC 38",
-    "title": "PNRC 38",
+    "title": "PNRC 38：註冊一般建築承建商及專門承建商註冊規定（2026年9月修訂）",
     "publish_date": "2026-09-01",
     "effective_date": null,
     "change_type": "new",
@@ -1358,7 +1186,7 @@
     "department": "BD",
     "doc_type": "PNRC",
     "ref_no": "PNRC 2",
-    "title": "PNRC 2",
+    "title": "PNRC 2：《建築物條例》(第123章) 指明表格（2026年5月修訂）",
     "publish_date": "2026-05-01",
     "effective_date": null,
     "change_type": "new",
@@ -1386,7 +1214,7 @@
     "department": "BD",
     "doc_type": "PNRC",
     "ref_no": "PNRC 17",
-    "title": "PNRC 17",
+    "title": "PNRC 17：承建商註冊續期及監管要求（2026年3月修訂）",
     "publish_date": "2026-03-01",
     "effective_date": null,
     "change_type": "new",
@@ -1407,729 +1235,6 @@
       "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
       "citations": [
         "PNRC 17 (2026-03-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-4-20250401",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 4",
-    "title": "PNRC 4",
-    "publish_date": "2025-04-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "棚架",
-      "合約管理"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc04.pdf",
-    "content_hash": "a9b9940fc24cbca6a9d6fabe8808c9604ea3fa219662635e8e8218f181b9d1f3",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 4「PNRC 4」。Buildings Department Practice Note for Registered Contractors 4 Hoardings, Covered Walkways and Gantries1 Part IX of Building (Planning) Regulations Hoardings, Covered Walkways and Gantries Hoardings, covered walkways and gantries can be a source of inconvenience and may even become a hazard to the public. Some are not",
-      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
-      "citations": [
-        "PNRC 4 (2025-04-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-11-20240101",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 11",
-    "title": "PNRC 11",
-    "publish_date": "2024-01-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "機電"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc11_c.pdf",
-    "content_hash": "42b32e18314d9bf71e79e2e0911a9815bbefc88c646554a6046bf29568d528a4",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 11「PNRC 11」。屋宇署註冊承建商作業備考 11 排水工程的測試《建築物（衞生設備標準、水管裝置、排水工程及廁所）規例》第 7 3條《建築物（衞生設備標準、水管裝置、排水工程及廁所）規例》（《規例》）第 7 3 ( 1 ) 條規定，註冊承建商須向建築事務監督申請對排水工程進行測試。 2 . 《認可人士、註冊結構工程師及註冊岩土工程師作業備考》A P P - 5 8 訂明，認可人士或其代表須見證測試進行，並批簽測試結果和記錄。無論建築事務監督會否檢查或測試該排水工程，認可人士均須在測試日起計的 7 天內，備妥排水工程測試完成證明書，並向建築事務監督呈交上述所有文件。因此，註冊承建商以載於附錄的標準表格向建築事務監督提出申請前，應先與認可人士作出安排，並",
-      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
-      "citations": [
-        "PNRC 11 (2024-01-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-33-20230501",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 33",
-    "title": "PNRC 33",
-    "publish_date": "2023-05-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc33_c.pdf",
-    "content_hash": "389068100e36e1348230c21572d84678969630cc8ac4a888a317118e33e2ad5c",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 33「PNRC 33」。屋宇署註冊承建商作業備考 33 混凝土鋼筋測試《建築物條例》第 17(1)6條賦予建築事務監督權力，在審批結構圖則或同意展開建築工程時，就測試鋼筋訂定規定。此類測試的目的，在於核實運抵地盤及／或預製組件廠房的鋼筋的列明特質。誠然，製造商已在軋鋼廠為鋼筋進行常規測試；本文所訂的核實測試，為附加測試。認可人士及註冊結構工程師均應確保有關樣本是從運抵地盤及／或預製組件廠房的每一批次的鋼筋中隨機抽取。屋宇署採用建築標準 CS2:20121（以下簡稱 “CS2 ” ）作為符合規定的認可標準。建築標準CS2 : 2012 2. 根據 CS2，鋼筋包括直料、卷材和開卷產品（冷加工鋼筋除外）。CS2訂明 250級別（適用於直徑不多於 12毫米的鋼筋",
-      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "PNRC 33 (2023-05-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-25-20230201",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 25",
-    "title": "PNRC 25",
-    "publish_date": "2023-02-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc25_c.pdf",
-    "content_hash": "45537f4688f8beb3338e90f6d5608a25b2e6c0d3dcfc5fb11f9270cd0c99c162",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 25「PNRC 25」。屋宇署註冊承建商作業備考 25 呈交建築工程竣工證明書及建築物料和產品明細表呈交建築工程竣工證明書建築工程竣工後，應按照《建築物（管理）規例》第 25 條呈交無建成新建築物的建築工程竣工證明書（表格 BA14 ／ BA14A ／ BA14B 1／ BA14C1 及／或表格 MW02 ／ MW04）或建成新建築物的建築工程竣工證明書（表格 BA12／ BA13）。雖然《建築物條例》沒有訂明處理此等證明書的法定時限，屋宇署一般會在 28 天內就表格 BA14／ BA14A，以及按照簡化程序在 14天內（如不屬審查個案）或 28天內（如屬審查個案）就表格 BA14B／ BA14C 作出回覆，告知是否接納已完成的工程，或有哪些事項尚待糾正。",
-      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "PNRC 25 (2023-02-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-14-20221201",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 14",
-    "title": "PNRC 14",
-    "publish_date": "2022-12-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "地基",
-      "安全"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc14_c.pdf",
-    "content_hash": "5943c3b82cb29e228ff223c4801d94b3a782173775acfa0147c30abcdd80f9b3",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 14「PNRC 14」。屋宇署註冊承建商作業備考 14 《鐵路條例》、《地下鐵路（收回土地及有關規定）條例》及《建築物條例》附表 5 附表所列地區第 3 號地區的鐵路防護措施由於地下鐵路公司與九廣鐵路公司於 2 0 0 7 年 1 2 月 2 日合併，香港鐵路有限公司（下稱 “ 港鐵公司 ” ）成為香港境內所有鐵路路線的營運者，其現時營運的鐵路綫載於附錄 A 。 2 . 為保障鐵路構築物及設施 1的安全和穩固，當局已在有關的圖則上劃定並顯示各鐵路保護區，並已制訂一套建築／工程指引。港鐵公司備有顯示鐵路保護區的圖則副本，市民可發送電郵（RPNotify@mtr.com.hk）預約，以前往港鐵公司辦事處查閱，亦可登入港鐵公司網頁 2閱覽及下載。 3 . 一般的",
-      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。 核對地基檢測、鋼筋／混凝土／組裝合成（MiC）規格及相關測試報告合規成本。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
-      "citations": [
-        "PNRC 14 (2022-12-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-6-20220901",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 6",
-    "title": "PNRC 6",
-    "publish_date": "2022-09-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "安全"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc06_c.pdf",
-    "content_hash": "3e6c00c8de5c30594b5acf467af138af1549afd212f33275e90507a42be05311",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 6「PNRC 6」。屋宇署註冊承建商作業備考 6 拆卸工程保障公眾安全的措施不斷監督根據《建築物條例》第 9 ( 6 ) 條及《建築物（管理）規例》第 4 1 條的規定，獲委任進行拆卸工程的註冊專門承建商，均須按照為遵從根據《建築物條例》第 3 9 A 條發出的《2 0 0 9 年監工計劃書的技術備忘錄》而擬備的監工計劃書，不斷監督有關工程。監工計劃書 2 . 除非工程符合《 2 0 0 9 年監工計劃書的技術備忘錄》第 1 1 段所列的全部準則，否則按照《建築物條例》第 2 ( 1 ) 條的定義，認可人士須在申請展開拆卸工程同意書前或同時，向建築事務監督遞交監工計劃書。註冊專門承建商須負責按照建築事務監督發出的《 2 0 09 年地盤監督作業守則 (",
-      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
-      "citations": [
-        "PNRC 6 (2022-09-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-19-20190401",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 19",
-    "title": "PNRC 19",
-    "publish_date": "2019-04-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc19_c.pdf",
-    "content_hash": "f161d6229f4bedc182928082277c7fa41e06ac64636361ca8b492e84a28bf7da",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 19「PNRC 19」。屋宇署註冊承建商作業備考 19 更改地址《建築物（管理）規例》第 45 條規定，所有註冊承建商須於更改營業地址後 14日內，以指定表格通知建築事務監督。 2. 指明作此用途的表格編號為 BA24(比照《註冊承建商作業備考》 2)。屋宇署已經建立電子提交文件系統，相關指明表格可於屋宇署網址（www.bd.gov.hk）作網上提交。有關人士亦可把表格寄往九龍油麻地海庭道 11 號西九龍政府合署北座屋宇署總部註冊小組。建築事務監督張天祥檔號： BD REG/6-35/1 Pt.1 初版： 1992年1月上次修訂版： 1997年3月本修訂版： 2019年4月(助理署長/ 機構事務)(修改第 2 段)",
-      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "PNRC 19 (2019-04-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-7-20151101",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 7",
-    "title": "PNRC 7",
-    "publish_date": "2015-11-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "地基"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc07_c.pdf",
-    "content_hash": "215a3b7bd75f51cc8a3bd409f773dcb47ae7aa85551d6deb69280c7532f88293",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 7「PNRC 7」。屋宇署註冊承建商作業備考 7 《香港機場(障礙管制) 條例》( 第 301 章) 《香港機場( 障礙管制) 條例》限定，任何 “ 建築物 ” 均不得超過訂明的高度。在本條例內，“ 建築物 ”一詞包括任何桅或桿，或任何打樁機、棚架、吊重機或起重機，或其他伸向天空的構築物。 2. 建造工程所使用的塔式起重機，以及任何臨時裝置或設備，皆不得超逾訂明的高度限制。不過，在若干嚴密監管的情況下，民航處處長可批准承建商暫免遵守本條例的規定，俾能豎設超出法定高度限制的建築設備。 3. 申請暫免遵守該項規定，須向民航處機場安全標準部索取標準申請表格，地址是香港大嶼山香港國際機場，東輝路 1 號，民航處總部辦公大樓第五層；或以傳真 (號碼: 2795",
-      "tender_impact": "核對地基檢測、鋼筋／混凝土／組裝合成（MiC）規格及相關測試報告合規成本。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
-      "citations": [
-        "PNRC 7 (2015-11-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-15-20150101",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 15",
-    "title": "PNRC 15",
-    "publish_date": "2015-01-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc15_c.pdf",
-    "content_hash": "6025c7d5e15c2dda3418530a07686ad60f0c0278d06d58a66499a7f4efdf4876",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 15「PNRC 15」。屋宇署註冊承建商作業備考 15 石棉接觸石棉會危害健康。一般 來 說，所有參與樓宇設計、建造及維修保養的人士，必須避免使用含石棉物料，以及確保只會由註冊石棉人士拆除現存樓宇的含石棉物料。禁制 2. 根據《工廠及工業經營（石棉）規 例 》（第 59AD 章）的規定，任何工業或製造工序（包括建築作業）一 律 禁止使用石棉及含石棉物料。由2014年 4月 4日起，《空氣污染管制條 例 》（第 311 章）禁止進口、轉運、使用及供應石棉及含石棉物料，惟尚存於現存樓宇中的含石棉物料不受影響。管制及消減工程 3. 若干建築活動如清拆僭建物、修葺和拆卸現存樓宇，或會涉及在現場處理含石棉物料。這些活動應受管制；如有需要，應進行石棉消減工程。一般來說",
-      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "PNRC 15 (2015-01-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-27-20120901",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 27",
-    "title": "PNRC 27",
-    "publish_date": "2012-09-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc27_c.pdf",
-    "content_hash": "b30c185f874c660cb888c682042beb530658fb8d9e8093b8b32e61321a12f982",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 27「PNRC 27」。屋宇署註冊承建商作業備考 27 懸臂式鋼筋混凝土構築物的設計及建造懸臂式鋼筋混凝土構築物（特別是那些完全屬平板式結構者）的結構穩定性，有賴適當的設計、建造及保養。此外，為外 露 受風雨侵蝕 [1]的懸臂式構件進 行 設計及建造時，承建商亦必須 留 意物 料 的強 度 會有可能因風雨侵蝕而出現過早衰退的現象。這 類 結構構件的常 見 例 子為 樓 宇外部的伸建物， 例 如簷篷、 露 台、窗台、空調機遮簷、空調機平台及花槽等。這些構築物的倒塌會構成嚴重的後果。 2. 本作業備考會就懸臂式鋼筋混凝土構築物的安全設計和建造，向註冊承建商提供一般指引。附 錄 內所載的指引對註冊承建商亦同樣重要，他們須特別 留 意遵守有關地盤監督及在竣工後提交",
-      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "PNRC 27 (2012-09-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-1-20120701",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 1",
-    "title": "PNRC 1",
-    "publish_date": "2012-07-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc01_c.pdf",
-    "content_hash": "7d718135551a23519762a4371adf97333857959ca44abbc6750459b66e4a74ef",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 1「PNRC 1」。屋宇署註冊承建商作業備考 1 有效的作業備考建築事務監督不時發出作業備考，向註冊承建商公布如何應用和執行《建築物條例》及其附屬規例的規定，以及關乎註冊承建商的其他有關施行《建築物條例》的行政和建議事宜。有效的作業備考 2. 為了可即時提供最新資訊，以及基於環保理由，所有註冊承建商作業備考（作業備考）均會經屋宇署網頁發布，有關的印文本則停止出版。因應這項更改，本署已改進作業備考的網頁版面，以增強搜尋功能和方便瀏覽。由於網頁已具備這些內建功能，因此再無須為作業備考加上附註索引，而日後每當修訂現行作業備考時，這些索 引將予刪除。 3. 有效的作業備考目錄已載於屋宇署網頁(http://www.bd.gov.hk)，並會不時更新。 4. 作",
-      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "PNRC 1 (2012-07-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-29-20110201",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 29",
-    "title": "PNRC 29",
-    "publish_date": "2011-02-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "棚架",
-      "地基",
-      "機電",
-      "安全",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc29_c.pdf",
-    "content_hash": "29e8da00e02cebea039b695bf42503048da9808c7e1b2dacae5235051b5ad23d",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 29「PNRC 29」。屋宇署註冊承建商作業備考 29 升降機槽平台升降機槽平台指建於興建中樓宇或建築物的升降機槽內的臨時架牆平台，作為遮雨蓋，建造升降機槽牆壁的板模平台，保護升降機井的中槽平台，碎料接收平台，或防撞層。 2. 有關這些平台的建造，乃受《建築地盤（安全）規例》的條文規管。此外，根據《職業安全及健康條例》（第 509 章）和《工廠及工業經營條例》（第 59 章）的規定，佔用人及僱主有責任確保工作地點安全。 3. 升降機槽平台以往曾因損毀而倒塌，使工人賠上性命。此外，平台損毀亦造成其他嚴重意外，導致建築工人多處受創。這對參與升降機槽平台搭建、保養和拆除的工人的安全有很高風險。 4. 由於涉及風險，承建商若然沒有遵從下列任何一項的安全規定，勞工處",
-      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。 檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
-      "citations": [
-        "PNRC 29 (2011-02-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-31-20101201",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 31",
-    "title": "PNRC 31",
-    "publish_date": "2010-12-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "地基",
-      "安全",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc31_c.pdf",
-    "content_hash": "06998c52b6573e8b939b39f24776d2503022791d146ae163925ba9fc1ef5be77",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 31「PNRC 31」。屋宇署註冊承建商作業備考 31 監察地盤的安全及質素目的及職責屋宇署的地盤監察組旨在透過一項有系統的巡視計劃，促進建築及拆卸地盤內所進 行 的建築工程的安全及質素。該組人員會往地盤巡視，主要眼於對公眾安全及工程質素可能有影響或有關的違規事項。此等令人關注的事項包括： ( a ) 大大偏離核准的圖則； ( b ) 使用欠妥物料； ( c ) 缺乏適當預防措施； ( d ) 負責人監管不力； ( e ) 有違經批准或議定的工序或程序； ( f ) 從事特別危險職務的工人或機器操作員經驗不足； ( g ) 不遵從建築事務監督所訂規定或發出的命令；及 ( h ) 違反《建築物條例》或附屬法例的條文。目的是鼓 勵 地盤工作者採取負責任的態 度",
-      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。 核對地基檢測、鋼筋／混凝土／組裝合成（MiC）規格及相關測試報告合規成本。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
-      "citations": [
-        "PNRC 31 (2010-12-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-32-20050101",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 32",
-    "title": "PNRC 32",
-    "publish_date": "2005-01-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc32_c.pdf",
-    "content_hash": "78e6c68a6cd9c3ad1ed45a8c51f42318d362201d5a08018df63469f87ebb8338",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 32「PNRC 32」。屋宇署註冊承建商作業備考 32 展示地盤資料為了協助市民讓註冊承建商得知任何有關建築地盤有欠妥善或不安全的地方，現請你提供有關資料，以方便聯絡。有關資料宜在地盤當眼地方展示，以供市民參閱： a) 地盤的地址及／或地段編號 ; b) 認可人士、註冊結構工程師、註冊承建商的姓名 ; c) 聯絡電話號碼。 2. 雖然在任何圍板或有蓋人行道上不得展示廣告，但《建築物（規劃）規例》第 66(4)條並不反對有關人士展示發展項目的基本資料，例如擬議進行的工程、用途、高度、座數及工程項目預計的竣工日期。 3. 如要在圍板及有蓋人行道以外其他地點展示資料，請確保這些資料是在地段界線範圍之內展示，並且不會妨礙地盤的工作。 4. 本署已將類似的作業備考發",
-      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "PNRC 32 (2005-01-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-13-20010901",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 13",
-    "title": "PNRC 13",
-    "publish_date": "2001-09-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc13_c.pdf",
-    "content_hash": "17090dc69f6b881d82ecc80b39c68c14a4c2178b6b86768e036522a1cc49bf82",
-    "needs_manual_review": false,
-    "qs_analysis": {
-      "plain_summary": "屋宇署 (BD) 發布 PNRC 13「PNRC 13」。tp U@~ 13 Vg HNqd@Vg AwXN O@q CL ATOi@ AObHN U AoVgj AiPqdV gC C 2. {iHhUcu{vnbVgHN d AXUC G (a) @WuiPqd@_ AB X 1982 ~^ 3892 1 Ww A qh\\A F (b) tVXdX 1985 ~^ 6588 Ww APBwtqoWL 25%CpGw gbVgtVXd AhA[ HNVgd F (c) tqoWLVgX (d[ ) q 35%C `NO AH 25%@N ~ q ` u | q v u { A H t q W L 25%@N~huAXSO~ Ap vjq`Vg Ao~noMa NYaL F (d) {iH",
-      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
-      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
-      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
-      "citations": [
-        "PNRC 13 (2001-09-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-37-19970801",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 37",
-    "title": "PNRC 37",
-    "publish_date": "1997-08-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc37_c.pdf",
-    "content_hash": "522b07eb701a52bf68583519342e7452931f172aeeb728437263b711c6709715",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 37 (1997-08-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-36-19970701",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 36",
-    "title": "PNRC 36",
-    "publish_date": "1997-07-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "機電"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc36_c.pdf",
-    "content_hash": "90f52c99c1f472d9523abd76facaeecc6f1bdc52593a9fed27e779c8de1c3a7e",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 36 (1997-07-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-34-19961101",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 34",
-    "title": "PNRC 34",
-    "publish_date": "1996-11-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "地基"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc34_c.pdf",
-    "content_hash": "88e75810798746e92f3995cb4f7ddd8d38053637bf3f49870ad8cbb6e0dea494",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 34 (1996-11-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-30-19951001",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 30",
-    "title": "PNRC 30",
-    "publish_date": "1995-10-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc30_c.pdf",
-    "content_hash": "34b24c8ab08569282a1c43a637f658bf721803bbfbeace9557a752a2b670bb50",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 30 (1995-10-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-26-19950501",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 26",
-    "title": "PNRC 26",
-    "publish_date": "1995-05-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "棚架"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc26_c.pdf",
-    "content_hash": "a5660fe71e8b4c389f988fe3d113330bce2fd00e7368c23ee8a5a43d9fd4fdbe",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 26 (1995-05-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-22-19950201",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 22",
-    "title": "PNRC 22",
-    "publish_date": "1995-02-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc22_c.pdf",
-    "content_hash": "f50d74142952d51aad09a21f5a66337c4a34f883583465b8a68a64e6b9c0f515",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 22 (1995-02-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-24-19940801",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 24",
-    "title": "PNRC 24",
-    "publish_date": "1994-08-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc24_c.pdf",
-    "content_hash": "fedfd3b54fe15656cf25e55bba17cb26d4f79fbd6a10fc012ad44f215d3ac59e",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 24 (1994-08-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-5-19940501",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 5",
-    "title": "PNRC 5",
-    "publish_date": "1994-05-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "混凝土"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc05_c.pdf",
-    "content_hash": "87ad50fa2e9e40593b69d78dffed8a8c609967c6fd95ba5c65cfc17d530d96ca",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 5 (1994-05-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-23-19940201",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 23",
-    "title": "PNRC 23",
-    "publish_date": "1994-02-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc23_c.pdf",
-    "content_hash": "493d57cae6dc37b6eb60f7c43406006201579059485ce1c6759249389f73e9d1",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 23 (1994-02-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-21-19920701",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 21",
-    "title": "PNRC 21",
-    "publish_date": "1992-07-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc21_c.pdf",
-    "content_hash": "21129d95af6ec270a256d19cee9acd221b6870fbe8ef3684417440e176dd2512",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 21 (1992-07-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-3-19900101",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 3",
-    "title": "PNRC 3",
-    "publish_date": "1990-01-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc03_c.pdf",
-    "content_hash": "7f5b3d572724ca7d144d5c3006772c8860da9fdd00cd50ed06c18267db4eb797",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 3 (1990-01-01)"
-      ]
-    }
-  },
-  {
-    "id": "bd-pnrc-12-19900101",
-    "source_type": "government",
-    "department": "BD",
-    "doc_type": "PNRC",
-    "ref_no": "PNRC 12",
-    "title": "PNRC 12",
-    "publish_date": "1990-01-01",
-    "effective_date": null,
-    "change_type": "new",
-    "trades": [
-      "合約管理",
-      "Preliminaries"
-    ],
-    "original_url": "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc12_c.pdf",
-    "content_hash": "f8300ba14776491ca8376e6f3409c513c4cd3bb8dfe6eece48cce044f2f82c52",
-    "needs_manual_review": true,
-    "qs_analysis": {
-      "plain_summary": "【需人工檢視】偵測到疑似掃描版 PDF（僅抽出 0 字元，低於門檻 100 字），為避免 AI 幻覺已轉交人工檢視。",
-      "tender_impact": "未能自動讀取文件正文，請點擊上方官方原文連結查閱最新規格及報價要求。",
-      "contract_vo_impact": "未能自動判定對現有合約之追溯力或 VO 申索資格，建議 QS 直接核對原文條文。",
-      "preliminaries_risk": "請直接核實原文是否涉及地盤 Preliminaries、安全設施或工期變動。",
-      "citations": [
-        "官方原文：PNRC 12 (1990-01-01)"
       ]
     }
   }

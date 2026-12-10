@@ -1,5 +1,172 @@
 [
   {
+    "id": "hk-hk01hk-20261210-a272b7-20261210",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港01",
+    "ref_no": "HK01HK-20261210-A272B7",
+    "title": "民政總署工程督察與承建商 涉收賄及非法借貸77萬 廉署起訴6人",
+    "publish_date": "2026-12-10",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理"
+    ],
+    "original_url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60420348/%E6%B0%91%E6%94%BF%E7%B8%BD%E7%BD%B2%E5%B7%A5%E7%A8%8B%E7%9D%A3%E5%AF%9F%E8%88%87%E6%89%BF%E5%BB%BA%E5%95%86-%E6%B6%89%E6%94%B6%E8%B3%84%E5%8F%8A%E9%9D%9E%E6%B3%95%E5%80%9F%E8%B2%B877%E8%90%AC-%E5%BB%89%E7%BD%B2%E8%B5%B7%E8%A8%B46%E4%BA%BA",
+    "content_hash": "ce35d394c6a7cec98dd4d12fbb72beef3a9aff540fc264d2e3a4d0c984e15ed6",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "廉政公署今日（10日）落案起訴一名民政事務總署工程督察廖錦昌及三間民政總署認可承建商的東主及職員，指六人涉嫌就離島區的小型工程合約進行貪污賄賂及非法借貸，涉款共約77萬元。當中，廖錦昌已被停職。廉署指六人被控共八項罪名，包括五項串謀使公職人員接受利益、一項串謀向訂明人員提供利益、一項向訂明人員提供利益，以及一項訂明人員接受利益。各被告均獲准保釋，案件下周一（14日）在東區裁判法院提堂。六名被告分別為廖錦昌、耀峰工程公司東主劉灶培、同為綠陽公司營運者的劉換晨及田君妮、益記建築公司東主莊恭益，以及陳律敦，陳為綠陽及多間民政總署認可承建商文員。當中，廖錦昌已被停職。廉署指，廖錦昌自2022年5月起被派駐離島民政事務處工程組，負責協助推行民",
+      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "citations": [
+        "HK01HK-20261210-A272B7 (2026-12-10)"
+      ]
+    },
+    "news_body": "廉政公署今日（10日）落案起訴一名民政事務總署工程督察廖錦昌及三間民政總署認可承建商的東主及職員，指六人涉嫌就離島區的小型工程合約進行貪污賄賂及非法借貸，涉款共約77萬元。當中，廖錦昌已被停職。廉署指六人被控共八項罪名，包括五項串謀使公職人員接受利益、一項串謀向訂明人員提供利益、一項向訂明人員提供利益，以及一項訂明人員接受利益。各被告均獲准保釋，案件下周一（14日）在東區裁判法院提堂。\n\n六名被告分別為廖錦昌、耀峰工程公司東主劉灶培、同為綠陽公司營運者的劉換晨及田君妮、益記建築公司東主莊恭益，以及陳律敦，陳為綠陽及多間民政總署認可承建商文員。當中，廖錦昌已被停職。\n\n廉署指，廖錦昌自2022年5月起被派駐離島民政事務處工程組，負責協助推行民政總署的地區小型工程，以改善區內環境，其職責包括處理工程合約招標事宜、監督承建商工作及巡查工地等。"
+  },
+  {
+    "id": "hk-hk01hk-20261210-61eae9-20261210",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港01",
+    "ref_no": "HK01HK-20261210-61EAE9",
+    "title": "原雅居樂柏架山地盤逾24億完成補地價 落實由會德豐地產購入",
+    "publish_date": "2026-12-10",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "Preliminaries"
+    ],
+    "original_url": "https://www.hk01.com/%E5%9C%B0%E7%94%A2%E6%A8%93%E5%B8%82/60420234/%E5%8E%9F%E9%9B%85%E5%B1%85%E6%A8%82%E6%9F%8F%E6%9E%B6%E5%B1%B1%E5%9C%B0%E7%9B%A4%E9%80%BE24%E5%84%84%E5%AE%8C%E6%88%90%E8%A3%9C%E5%9C%B0%E5%83%B9-%E8%90%BD%E5%AF%A6%E7%94%B1%E6%9C%83%E5%BE%B7%E8%B1%90%E5%9C%B0%E7%94%A2%E8%B3%BC%E5%85%A5",
+    "content_hash": "d6e4838df182cc64196c5413756a548d8a2447171b8c3cc0e807b4b486fba20c",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "原先由內房雅居樂集團（3383）擁有、位於鰂魚涌英皇道992至998號及柏架山道2至16號住宅地盤，再有新進展，有報道指該項目已完成補地價，涉資逾24.65億元，以住宅發展最高可建樓面約44.5萬平方呎計，每方呎樓面補地價約5,539元。此外，該住宅地盤已落實由會德豐地產購入，並回應傳媒指已經完成地契修改及補地價事宜。資料顯示，上述地盤由俊威國際有限公司持有，公司董事包括梁志堅等人。會德豐地產回覆傳媒表示，俊威國際有限公司的母公司為會德豐地產，是鰂魚湧英皇道992至998號，以及柏架山道2至16號地皮之業主，並已完成地契修改及補地價事宜。柏架山道5萬呎住宅地盤傳45億易手雅居樂早年收購及後淪銀主盤",
+      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "citations": [
+        "HK01HK-20261210-61EAE9 (2026-12-10)"
+      ]
+    },
+    "news_body": "原先由內房雅居樂集團（3383）擁有、位於鰂魚涌英皇道992至998號及柏架山道2至16號住宅地盤，再有新進展，有報道指該項目已完成補地價，涉資逾24.65億元，以住宅發展最高可建樓面約44.5萬平方呎計，每方呎樓面補地價約5,539元。此外，該住宅地盤已落實由會德豐地產購入，並回應傳媒指已經完成地契修改及補地價事宜。\n\n資料顯示，上述地盤由俊威國際有限公司持有，公司董事包括梁志堅等人。會德豐地產回覆傳媒表示，俊威國際有限公司的母公司為會德豐地產，是鰂魚湧英皇道992至998號，以及柏架山道2至16號地皮之業主，並已完成地契修改及補地價事宜。\n\n柏架山道5萬呎住宅地盤傳45億易手雅居樂早年收購及後淪銀主盤"
+  },
+  {
+    "id": "bd-pnrc-2-20261210",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 2",
+    "title": "更新 PNRC 2 建築物條例（第123章）- 指明表格",
+    "publish_date": "2026-12-10",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "機電",
+      "安全",
+      "Preliminaries",
+      "合約管理"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc02.pdf",
+    "content_hash": "174f62e84af1e4fbc0645f11c1cf9cdb3457a0bc8334f673fbbb645803a40d1e",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署 (BD) 發布 PNRC 2「更新 PNRC 2 建築物條例（第123章）- 指明表格」。Buildings Department Practice Note for Registered Contractors 2 Buildings Ordinance (Cap. 123) Specified Forms Where a section of the Buildings Ordinance (BO) or a regulation made under the BO requires an application, a notice or a certificate to be submitted in a specified form, the relevant forms specified by me unde",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。 檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
+      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
+      "citations": [
+        "PNRC 2 (2026-12-10)"
+      ]
+    }
+  },
+  {
+    "id": "bd-app-60-20261210",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "APP-60",
+    "title": "更新 APP-60 《建築物條例》(第123章)－指明表格",
+    "publish_date": "2026-12-10",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "機電",
+      "Preliminaries",
+      "合約管理"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP060.pdf",
+    "content_hash": "0e1e022bfa6ec8767083f3ecfd3c97479e0bec37166b18e07c5ff7056950caca",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署 (BD) 發布 APP-60「更新 APP-60 《建築物條例》(第123章)－指明表格」。Practice Note for Authorized Persons, Buildings Department Registered Structural Engineers and APP-60 Registered Geotechnical Engineers Buildings Ordinance (Cap. 123) Specified Forms In exercise of the powers under section 22(4) of the Buildings Ordinance (BO), I have specified the forms listed at Appendix A. 2. Where",
+      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
+      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
+      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
+      "citations": [
+        "APP-60 (2026-12-10)"
+      ]
+    }
+  },
+  {
+    "id": "hk-hk01hk-20261209-a5ca05-20261209",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港01",
+    "ref_no": "HK01HK-20261209-A5CA05",
+    "title": "建造業「工程質量制度檢視專責小組」跨界別共議探討提升工程質量",
+    "publish_date": "2026-12-09",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60419833/%E5%BB%BA%E9%80%A0%E6%A5%AD-%E5%B7%A5%E7%A8%8B%E8%B3%AA%E9%87%8F%E5%88%B6%E5%BA%A6%E6%AA%A2%E8%A6%96%E5%B0%88%E8%B2%AC%E5%B0%8F%E7%B5%84-%E8%B7%A8%E7%95%8C%E5%88%A5%E5%85%B1%E8%AD%B0%E6%8E%A2%E8%A8%8E%E6%8F%90%E5%8D%87%E5%B7%A5%E7%A8%8B%E8%B3%AA%E9%87%8F",
+    "content_hash": "2f125d90d05aa19a93d064c643bd70fd8f4cdd475a62c1ac10fb5bc608663335",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "近年發生的工程質量及工地安全事件，引起社會廣泛關注，公眾對建造業的信心受考驗。作為連繫政府與業界的重要橋樑，建造業議會成立「工程質量制度檢視專責小組」，檢視現行主要結構工程的施工督導及質量控制制度，並提出具體改善建議。小組日前召開首次會議，期望透過跨界別集思廣益，從制度根本對症下藥，共同為提升工程質量及重建公眾信心尋找出路。是次會議匯聚了政府部門、法定機構、發展商、專業學會、工程顧問商會、總承建商、分判商及工會合共27位代表。建造業議會主席何安誠教授工程師表示，各界代表在會上積極建言，展現出共同解決當前困局的決心。為求盡快改善現況，他建議業界應率先落實部分能立竿見影的措施，包括推廣動態風險評估，促使工友在施工前先審視潛在風險；同時引",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
+      "citations": [
+        "HK01HK-20261209-A5CA05 (2026-12-09)"
+      ]
+    },
+    "news_body": "近年發生的工程質量及工地安全事件，引起社會廣泛關注，公眾對建造業的信心受考驗。作為連繫政府與業界的重要橋樑，建造業議會成立「工程質量制度檢視專責小組」，檢視現行主要結構工程的施工督導及質量控制制度，並提出具體改善建議。小組日前召開首次會議，期望透過跨界別集思廣益，從制度根本對症下藥，共同為提升工程質量及重建公眾信心尋找出路。\n\n是次會議匯聚了政府部門、法定機構、發展商、專業學會、工程顧問商會、總承建商、分判商及工會合共27位代表。建造業議會主席何安誠教授工程師表示，各界代表在會上積極建言，展現出共同解決當前困局的決心。\n\n為求盡快改善現況，他建議業界應率先落實部分能立竿見影的措施，包括推廣動態風險評估，促使工友在施工前先審視潛在風險；同時引入科技輔助，推動管工及安全主任佩戴隨身攝錄機，將巡查紀錄即時上傳雲端，確保每個工序的質量均有跡可尋。"
+  },
+  {
+    "id": "hk-google-20261209-00d184-20261209",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港文匯報",
+    "ref_no": "GOOGLE-20261209-00D184",
+    "title": "建造業議會擬工地推隨身攝錄機助監督",
+    "publish_date": "2026-12-09",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全",
+      "Preliminaries",
+      "合約管理"
+    ],
+    "original_url": "https://www.wenweipo.com/a/202612/10/AP6b19be8fe4b028ec01977658.html",
+    "content_hash": "9977807300febb840748985775a0193134a5d26b9bdeaf9357ae35b80d1d5174",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "香港文匯報訊（記者常麗娟）近期接連有公私營工程的施工質量事件引起社會關注，建造業議會於前日（8日）召開工程質量制度檢視專責小組首次會議。議會主席何安誠在會上表示，工程質量是建造業建立公眾信心的重要基石，業界有必要從更全面及具前瞻性角度，即時檢視現行作業模式、工地監督及質量管理機制。專責小組預計明年年中完成議題檢視並諮詢業界，同年內提交最終報告。何安誠表示，議會將於工地推動採用隨身攝錄機，配合數碼工程監督系統，全程記錄關鍵工序並加強遠程監督，提升工地質量的可追溯性。議會執行總監鄭定寕表示，此舉有助強化施工管理及監督，同時希望科技賦能，推動業界引用更多創新技術提升工程質量。專責小組下將設3個工作小組，分別研究「合約、工期、投標及現金流」",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
+      "citations": [
+        "GOOGLE-20261209-00D184 (2026-12-09)"
+      ]
+    },
+    "news_body": "香港文匯報訊（記者常麗娟）近期接連有公私營工程的施工質量事件引起社會關注，建造業議會於前日（8日）召開工程質量制度檢視專責小組首次會議。議會主席何安誠在會上表示，工程質量是建造業建立公眾信心的重要基石，業界有必要從更全面及具前瞻性角度，即時檢視現行作業模式、工地監督及質量管理機制。專責小組預計明年年中完成議題檢視並諮詢業界，同年內提交最終報告。\n\n何安誠表示，議會將於工地推動採用隨身攝錄機，配合數碼工程監督系統，全程記錄關鍵工序並加強遠程監督，提升工地質量的可追溯性。議會執行總監鄭定寕表示，此舉有助強化施工管理及監督，同時希望科技賦能，推動業界引用更多創新技術提升工程質量。\n\n專責小組下將設3個工作小組，分別研究「合約、工期、投標及現金流」、「人才培訓及能力檢測」及「科技賦能質素監管」。談及低價搶標，鄭定寕透露將深入研究非價格評分及「雙信封」招標制度，認為價格及「內卷式」競爭情況嚴重，若過度惡性競爭持續，整個營商環境將難以兼顧安全及質素。"
+  },
+  {
     "id": "hk-award-20261209-5626a1-20261209",
     "source_type": "news",
     "department": "新聞",
@@ -26,6 +193,34 @@
       ]
     },
     "news_body": "招商蛇口(001979.SZ) -0.310 (-4.047%) 宣布，在招商局集團統籌下，下屬香港公司中標香港北部都會區河套港深創科園P1地塊。該項目為其中一塊首輪公開招標的港深創科園用地，列作科創產業用途。招商蛇口香港公司預計於該地塊總投資額約26億港元，用以建設招商局創新科技中心。招商蛇口表示，此次中標是招商蛇口繼粉嶺北商住項目、錦上路二期發展項目、洪水橋片區開發項目後，再度投資北部都會區發展項目，進一步體現其扎根香港的戰略。招商蛇口至今在香港參與的項目，項目權益投資總額預計約140億港元。相關內容大秦鐵路：8月大秦線貨物運輸量按年增1.4% 是次招標採用「雙信封制」及公私營合作模式，技術建議書佔70%，價格建議書佔30%，旨在能精準引入專注前沿高端科技，推動園區長遠發展的企業。港深創科園P1地塊佔地約3,100平方米，將建設研發用途的辦公樓及乾實驗室區域和相應配套設施，按容積率計算可建面積約2.6萬平方米。根據規劃，於此地塊建設的招商局創新科技中心將引進產業進行前沿及高端科技研發，聚焦人工智能應用；招商蛇口香港公司將致力促進科研成果轉化，連接河套香港園區上、中、下游產業鏈的全面發展。(gc/da)(A股報價延遲最少十五分鐘。) AASTOCKS新聞"
+  },
+  {
+    "id": "bd-app-60-20261209",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "APP-60",
+    "title": "認可人士、註冊結構工程師及註冊岩土工程師作業備考",
+    "publish_date": "2026-12-09",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "地基",
+      "機電",
+      "合約管理"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/resources/codes-and-references/practice-notes-and-circular-letters/index_pnap.html",
+    "content_hash": "a17821bfb213fe5236cd9abd351f84d8138fd728277b2f5b051c9b8b56cf8270",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署 (BD) 發布 APP-60「認可人士、註冊結構工程師及註冊岩土工程師作業備考」。Practice Note for Authorized Persons, Buildings Department Registered Structural Engineers and APP-60 Registered Geotechnical Engineers Buildings Ordinance (Cap. 123) Specified Forms In exercise of the powers under section 22(4) of the Buildings Ordinance (BO), I have specified the forms listed at Appendix A. 2. Where",
+      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。 核對地基檢測、鋼筋／混凝土／組裝合成（MiC）規格及相關測試報告合規成本。",
+      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
+      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
+      "citations": [
+        "APP-60 (2026-12-09)"
+      ]
+    }
   },
   {
     "id": "hk-nownew-20261208-4074da-20261208",
@@ -605,6 +800,34 @@
       ]
     },
     "news_body": "房屋委員會公布「組裝合成建築法 2.0（MiC 2.0）」及全周期創新建築科技應用成效，指透過把創新科技全面融入設計、製造、吊運、施工及驗收環節，公營房屋建造速度整體提升約 17%，並已提前兩年達成 2026/27 至 2030/31 年度落成項目不少於一半採用 MiC 的目標。\n\n具體技術指標與新合約規定包括：（1）藍田德田街試點運用 AIoT 物流系統安裝逾 900 件組件，現場閒置時間中位數由 38 分鐘減至 25 分鐘（降幅 35%），由 2027/28 年度起房委會新工程招標將強制要求承建商採用 AIoT；（2）白田邨重建 13 期採用 AI 天秤系統，日均吊運達 130 次（效率提升 30%），已於 2026 年 8 月起列入新工程合約條款；（3）機電裝備合成法（MiMEP）已應用於 16 個項目。\n\n此外，房委會研發的「BIM 自動生成地基工程設計（BIM-SAFD）」已用於 14 個項目，估算廣泛應用後平均每座樓宇可節省約 100 萬港元建造成本；累計 85 個項目已用或將用建築機械人（室內油漆噴塗機械人效率升逾 50%），無人機外牆檢測則已覆蓋 15 個項目共 35 座樓宇（效率提升約 80%）。"
+  },
+  {
+    "id": "bd-pnrc-2-20261201",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNRC",
+    "ref_no": "PNRC 2",
+    "title": "PNRC 2",
+    "publish_date": "2026-12-01",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "機電",
+      "安全",
+      "合約管理"
+    ],
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc02.pdf",
+    "content_hash": "b6ce598d8f41b515b48fe9f478f33932cb5eb2f45dd12dfc1f46d06b6290a3e6",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署 (BD) 發布 PNRC 2「PNRC 2」。Buildings Department Practice Note for Registered Contractors 2 Buildings Ordinance (Cap. 123) Specified Forms Where a section of the Buildings Ordinance (BO) or a regulation made under the BO requires an application, a notice or a certificate to be submitted in a specified form, the relevant forms specified by me unde",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。 檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
+      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
+      "citations": [
+        "PNRC 2 (2026-12-01)"
+      ]
+    }
   },
   {
     "id": "hk01-airport-t2-qs-icac-20261130",

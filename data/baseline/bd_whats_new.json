@@ -1,5 +1,29 @@
 [
   {
+    "ref_no": "APP-60",
+    "department": "BD",
+    "title": "認可人士、註冊結構工程師及註冊岩土工程師作業備考",
+    "publish_date": "2026-12-09",
+    "original_url": "https://www.bd.gov.hk/tc/resources/codes-and-references/practice-notes-and-circular-letters/index_pnap.html",
+    "content_hash": "a17821bfb213fe5236cd9abd351f84d8138fd728277b2f5b051c9b8b56cf8270"
+  },
+  {
+    "ref_no": "APP-60",
+    "department": "BD",
+    "title": "更新 APP-60 《建築物條例》(第123章)－指明表格",
+    "publish_date": "2026-12-10",
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP060.pdf",
+    "content_hash": "0e1e022bfa6ec8767083f3ecfd3c97479e0bec37166b18e07c5ff7056950caca"
+  },
+  {
+    "ref_no": "PNRC 2",
+    "department": "BD",
+    "title": "更新 PNRC 2 建築物條例（第123章）- 指明表格",
+    "publish_date": "2026-12-10",
+    "original_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnrc/Pnrc02.pdf",
+    "content_hash": "174f62e84af1e4fbc0645f11c1cf9cdb3457a0bc8334f673fbbb645803a40d1e"
+  },
+  {
     "ref_no": "BD Notice",
     "department": "BD",
     "title": "業主不遵從清拆令被判罰款五萬元",

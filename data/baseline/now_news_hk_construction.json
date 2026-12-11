@@ -1,5 +1,13 @@
 [
   {
+    "ref_no": "NOWNEW-20261211-253D98",
+    "department": "新聞",
+    "title": "建築署擬本月底交付瑪麗醫院新大樓 下月起分階段搬遷臨床服務",
+    "publish_date": "2026-12-11",
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBBa0FTUldTMG5Ya2J3ZUNSR1YwMTAzSkUxYVJzS3drVERHWFI2NFc1NVBHNTZVM1F1N3NjeXp0UF9FV0JqemNELWdxVkFrVWhtTGYtaV8yS3E0NHlOR1h3NHFn?oc=5",
+    "content_hash": "7c58a6db628db3c815291a02ca236c723d00f7ff5eaf2b18792f3d8f542bf91f"
+  },
+  {
     "ref_no": "AWARD-20261210-0E3A0E",
     "department": "新聞",
     "title": "廉署起訴民政總署工程督察及承建商等6人 涉離島小型工程貪污",
@@ -8,19 +16,19 @@
     "content_hash": "0bb032eda5164bd2a943ecb3b605b2a0176d9393018e1a87a7f17e0bb22cd974"
   },
   {
+    "ref_no": "NOWNEW-20261210-FF0A61",
+    "department": "新聞",
+    "title": "五女涉古洞地盤外無牌擺賣飯盒被捕",
+    "publish_date": "2026-12-10",
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE56QmZqNTZlbXBLVGtLOG00a3lkdFpHMlBhdDdzbEJhWWpvOUlQbE9YNjEzdkJ0YjBKRU5HNEpjSnZDZWNmVERUa3QxTGMxODRwQjVBM0pLMnk2UUtjQW1yX1RB?oc=5",
+    "content_hash": "04d5bfb3a87f0ca028785db9a97a471a71fb8a26951c0a29168582fc9bbc42da"
+  },
+  {
     "ref_no": "NOWNEW-20261208-4074DA",
     "department": "新聞",
     "title": "錦綉花園失水多年 水務署指屋苑內部水管老化滲漏 擬發維修通知書",
     "publish_date": "2026-12-08",
     "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ISlZaQktRU1lFclZkcFdLUHZHWERZZUR0NEVRYnVjNHZ6Z1JWWms2UDVvUWhHTnV5MHRFc0FNc2xkaGk2R2Y0bmZDUE5DZElQUHBlYS1TR01xbjlmZm1GRkh3?oc=5",
     "content_hash": "d45d7a153cdd6fd7ba8bea14435847b1c3f229686f0f2cec84a7eff42976bea1"
-  },
-  {
-    "ref_no": "NOWNEW-20261207-AF9A70",
-    "department": "新聞",
-    "title": "深水埗地盤發現二戰時期炮彈尾翼及子彈彈頭",
-    "publish_date": "2026-12-07",
-    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9rSlJueFE4NHBVa21lTmUwTE9iLTRwQWpkel8wM2N2b0tCTDZTZkl6d2ZXNUdkMklGZjZkd212bHd5NGNOOExCVmpsUGZfOWY2aGVfdTJSeUk5R0p4bGNTakl3?oc=5",
-    "content_hash": "8bb98ede412a4425b8756d43964b3d4e6fea7107d0708dd6b2dbe33b0d3e469e"
   }
 ]

@@ -1,5 +1,21 @@
 [
   {
+    "ref_no": "NOWNEW-20261212-218359",
+    "department": "新聞",
+    "title": "荃威花園召開業主大會 打擊圍標特遣隊人員到場視察",
+    "publish_date": "2026-12-12",
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1rQ2oyWWhCOVVhQ0swUUo5dFBPbnhtRmpWUXRtcjUyOHl1YVdycDd1SmczemVCYU9lOFk3WXljSlZHemhRT3BUdHFLR01zcU9SNDU5emcxT0V6aDM3cGN1M2pR?oc=5",
+    "content_hash": "121d104b8fa4487c1f7a9208368d6f7ef309d69dc2f993244cb4e07b63d907fc"
+  },
+  {
+    "ref_no": "NOWNEW-20261212-1C5A9B",
+    "department": "新聞",
+    "title": "水務署擬5年更換350公里高風險水管 首階段斥逾547億元 爆裂嚴重滲漏減兩至三成",
+    "publish_date": "2026-12-12",
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DNWFYdnNvWmV1M3V4QnM5R1JIY2VjaEliS3RfZ3FnMUd4UHlsazY2Ni1hOEh0RVpSd0NUM0hoMVVQXzVaVEttZXduUUNRd1ZnXzltRl9CUmJweTljQUhSOVhB?oc=5",
+    "content_hash": "fba258bd060398ec557cbbf0ea909a8382f5ea47b3e27dfa55eb7557be59bbca"
+  },
+  {
     "ref_no": "NOWNEW-20261211-253D98",
     "department": "新聞",
     "title": "建築署擬本月底交付瑪麗醫院新大樓 下月起分階段搬遷臨床服務",
@@ -22,13 +38,5 @@
     "publish_date": "2026-12-10",
     "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE56QmZqNTZlbXBLVGtLOG00a3lkdFpHMlBhdDdzbEJhWWpvOUlQbE9YNjEzdkJ0YjBKRU5HNEpjSnZDZWNmVERUa3QxTGMxODRwQjVBM0pLMnk2UUtjQW1yX1RB?oc=5",
     "content_hash": "04d5bfb3a87f0ca028785db9a97a471a71fb8a26951c0a29168582fc9bbc42da"
-  },
-  {
-    "ref_no": "NOWNEW-20261208-4074DA",
-    "department": "新聞",
-    "title": "錦綉花園失水多年 水務署指屋苑內部水管老化滲漏 擬發維修通知書",
-    "publish_date": "2026-12-08",
-    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ISlZaQktRU1lFclZkcFdLUHZHWERZZUR0NEVRYnVjNHZ6Z1JWWms2UDVvUWhHTnV5MHRFc0FNc2xkaGk2R2Y0bmZDUE5DZElQUHBlYS1TR01xbjlmZm1GRkh3?oc=5",
-    "content_hash": "d45d7a153cdd6fd7ba8bea14435847b1c3f229686f0f2cec84a7eff42976bea1"
   }
 ]

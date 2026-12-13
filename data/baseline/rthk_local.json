@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "ref_no": "RTHKLO-20261213-F566F2",
+    "department": "新聞",
+    "title": "長沙灣道地盤工業意外 其中一人證實死亡",
+    "publish_date": "2026-12-13",
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1881338-20261213.htm",
+    "content_hash": "63882f1bc78d7c308fc76204bdb2955bab9b057c8caed618e47c9a50410d6045"
+  },
+  {
+    "ref_no": "RTHKLO-20261213-88EE20",
+    "department": "新聞",
+    "title": "長沙灣道地盤兩男子懷疑墮坑昏迷 救護人員正在場拯救",
+    "publish_date": "2026-12-13",
+    "original_url": "https://news.rthk.hk/rthk/ch/component/k2/1881322-20261213.htm",
+    "content_hash": "34a43069787e8860d197d1780a82c2d47806490f02abb47f5cfe6977ab738372"
+  }
+]

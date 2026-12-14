@@ -1,5 +1,60 @@
 [
   {
+    "id": "hk-hkgovd-20261214-e7278a-20261214",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "政府公報",
+    "ref_no": "HKGOVD-20261214-E7278A",
+    "title": "屋宇署十月批出十二份建築圖則",
+    "publish_date": "2026-12-14",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.info.gov.hk/gia/general/202612/14/P2026121400256.htm",
+    "content_hash": "1c2ed81e83403a46f389d091fff795ae70fcbf7ec8c287a88629cef0fa12fb66",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "​屋宇署十月共批出十二份建築圖則，其中港島兩份、九龍兩份及新界八份。上述批出的圖則包括九項住宅及商住發展、一項工廠及工業發展、以及兩項社區服務發展。 ...",
+      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "citations": [
+        "HKGOVD-20261214-E7278A (2026-12-14)"
+      ]
+    },
+    "news_body": "​屋宇署十月共批出十二份建築圖則，其中港島兩份、九龍兩份及新界八份。上述批出的圖則包括九項住宅及商住發展、一項工廠及工業發展、以及兩項社區服務發展。 ..."
+  },
+  {
+    "id": "bd-bd-notice-20261214",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "屋宇署十月批出十二份建築圖則",
+    "publish_date": "2026-12-14",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/whats-new/press-releases/2026/1214-12-building-plans-approved-in-october.html",
+    "content_hash": "9c545768c781076f0c64a3472d358911c075539f24922b4014b877be5255dbc3",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署 (BD) 發布 BD Notice「屋宇署十月批出十二份建築圖則」。建議相關承建商及顧問團隊點擊官方原文查閱最新技術及合規要求。",
+      "tender_impact": "投標部（Estimating QS）宜核對官方原文對物料規格、申報表格或驗收程序的最新要求，避免新標書漏計合規及測試費用。",
+      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
+      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "citations": [
+        "BD Notice (2026-12-14)"
+      ]
+    }
+  },
+  {
     "id": "hk-rthklo-20261213-88ee20-20261213",
     "source_type": "news",
     "department": "新聞",
@@ -278,6 +333,32 @@
       ]
     },
     "news_body": "【Now新聞台】近年多區都出現爆水管引致暫停供水事故，政府計劃推出供水網升級計劃，加快處理老舊水管及升級系統，目標在5年內更換或修復約350公里高風險水管，首階段工程費預計逾547億元。\n\n多區接連發生爆水管事故，街道淹成一片汪洋。為了減低爆水管風險，當局向立法會提交文件，討論供水網升級計劃。"
+  },
+  {
+    "id": "bd-bd-notice-20261212",
+    "source_type": "government",
+    "department": "BD",
+    "doc_type": "PNAP/PNRC/通告",
+    "ref_no": "BD Notice",
+    "title": "「樓宇安全周2026」今日展開（附圖）",
+    "publish_date": "2026-12-12",
+    "effective_date": null,
+    "change_type": "revised",
+    "trades": [
+      "安全"
+    ],
+    "original_url": "https://www.bd.gov.hk/tc/whats-new/press-releases/2026/1212-building-safety-weeks-2026-launches-today.html",
+    "content_hash": "8a783c1a815a0a1b378a1b0f164c3dbc63d6b9d070891dc5a934d19d877a6448",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "屋宇署 (BD) 發布 BD Notice「「樓宇安全周2026」今日展開（附圖）」。建議相關承建商及顧問團隊點擊官方原文查閱最新技術及合規要求。",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
+      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
+      "citations": [
+        "BD Notice (2026-12-12)"
+      ]
+    }
   },
   {
     "id": "hk-rthklo-20261211-c1dc8c-20261211",

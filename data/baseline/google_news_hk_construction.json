@@ -1,5 +1,21 @@
 [
   {
+    "ref_no": "GOOGLE-20261214-D86581",
+    "department": "新聞",
+    "title": "舊樓維修代辦工程質素存隱憂 業主陷「圍標」與「拖延」兩難",
+    "publish_date": "2026-12-14",
+    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBoQ25oa0hrekh4WHhrUmJoREM1VkZvYTdsSG95OWo4eWhLYWtuLU9MNHE4Q1FoRjk5TWRodGJINEI0RWpreGVMNjFIY1B1Rkc5WXM4SDJ5NVlYYUJUcnE3cURuNDhwZ3ZQdWhJMDVqTEs5SWxqVVY4?oc=5",
+    "content_hash": "7b03e813feb2403a196b4d186a9b2524076a5c1ada34bfac2ed66ab3efaf1c4a"
+  },
+  {
+    "ref_no": "GOOGLE-20261214-DCC387",
+    "department": "新聞",
+    "title": "香港屋宇署：10月新落成樓宇的報價總值約為11億港元",
+    "publish_date": "2026-12-14",
+    "original_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE51ZHB1bUF0RWNaV1FzcjVsWVotRGlVRkVFQ21yYTB1QjlpNkRvYnBVYnVFTlNjVFJOR0JHTGE4Um5BaTlyOTJmLXFiYnprQnUwX3JFTEZlanM4VzN5SUNNa3BCWGFJMFZyOTFvR3RQUlFKUQ?oc=5",
+    "content_hash": "7d3d7db7182422c3c64d9e76a018b1cc65bcaba7aeb9515b7f3ebda31cf06209"
+  },
+  {
     "ref_no": "GOOGLE-20261213-1D2F0E",
     "department": "新聞",
     "title": "長沙灣道地盤工傷｜工會批無圍封欠安全 工權會疑周日施工缺監督",
@@ -8,43 +24,19 @@
     "content_hash": "28bc045b9613d43ec432f29eaaea937934895e7a58f99efd14d5032de037ff9a"
   },
   {
+    "ref_no": "GOOGLE-20261213-BA3C69",
+    "department": "新聞",
+    "title": "屋宇署：有制度監督承建商 延誤可追討賠償",
+    "publish_date": "2026-12-13",
+    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5tX3JEVGFFSmhGNDJ0MnRUblRKZ3VfWUNVUTZuVWhGcngzcUhCbC1LQ0FvUHpBbzFzM0luaTZJZjM1d2hYaHpPYmVLbUw4ZHJ0ZEdram9DWENQalVjVjZBUE9KdzVLc0FTdjYwcHJydlhxUGhORVRB?oc=5",
+    "content_hash": "816cb885fe31866a59ff0abb9a2eeb1f09fdee7a78cfda1cfc919279051807d3"
+  },
+  {
     "ref_no": "AWARD-20261213-388285",
     "department": "新聞",
     "title": "講清講楚｜孫東：河套香港園區中標五地30個月內要建成 否則沒收保證金",
     "publish_date": "2026-12-13",
     "original_url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxOcUhtWTA3bVhtTHZDQVh6bXd3dG1fU3AwVXR1d2VwcVBLTFVmNUhRN1FsZnJHV2pJbmdNT01EMGc3RWIxUkRDdUZ5SkdLQk5yMlZOamlORm5XWUpuSzdoanI1bWtfWXlRSEt0RmFRVmhSLWdSQ3dac0lsa3A5NUJqc3VKMnVVZk1BTFhpeFlTdC1Hb0JlRnNTemJaZEdPVy16emdiRmNSVUtXT0N0R29aTk9FWDlhbVgyZkFVMkdrNjJSaEZkVWY0bzBQd3dNYkZ5T3B0eERBWkVMOFAyelRRbXBOcE5pMHRMaVJNMEtCQ3R5S3lHWlJPdEdGVVZrblFkYmFVaDFWeWxmTU5Jb21TS2VWRWwwdFRObURtVGJfbEJJVVFxR3kybjFHb1dHM01vOXg5UnVXc1NPV2w5V2lEdlVyd3BqODlQRWVucURFTHU4aHF6QnhCOWcxQmN6cTFlYmtzN05pVDF6STB1VGJKNFVFeUJGZV9ubFhWcUlWQVlIRW1yNWtNZGVPYUVuMm5LSy1fR3FsR1NqSWVQVWF0NzRRdjBnUQ?oc=5",
     "content_hash": "266a7996dafd8fd36c604cfbceb7cfa8536eda66a702c5c5e3e87e947338648e"
-  },
-  {
-    "ref_no": "GOOGLE-20261213-5534A9",
-    "department": "新聞",
-    "title": "長沙灣道地盤工業事故釀一死一傷 工權質疑為何週日仍安排工人開工",
-    "publish_date": "2026-12-13",
-    "original_url": "https://news.google.com/rss/articles/CBMirARBVV95cUxPTGVmUEh5WlRaSHloSFY5ellmUHo4ejZ1VHdING5hbVQ5MHFNT0ZGcWRYX19WaEhvakw5X1NsS2owNUc3NmdGNHFxV19yemFSa1ptQkpGNHhpbVFfcWVvWl9qUWF3c0dEQnJWdVZ3dGNwd1lvTDVTNlVOWE5RUU43QXlzbjk2RlZabjNkQXFLLV9WQmRtWi15aURKZ0gwOW9rMkRhUVNFM2RCMDNBLTZxTC1raE50QU9CNkNxYXg3d3ZqQzZrVFVhR1M0V0dzUGVyZEdaN0ZmSVNrQTZ1dHRtSS1zcllaYTE1bWc1LWdNb3J4cVIzV1JPdS1hYmpsMVJBMDVCVlpTVFdhME03aC1Tckp2UXp5RV84bUlMaU9pbllYTW5GaGQ2cWE0ZkdwX0pUWDRabVlabGtCQldwc0ZVVzMwMVpETG45N1JhY2dteVBldklvb2dkcEU4bHR0b0lHY3prOThMN2c1Q0ZocEJ5V3hxakhNdk1mT1Y3b2huek8tSThBR2hWdEhkMFdmQXl3VGwxVGVTcVN0YVJlNUlxTkk3YThCekhZQzB0OE5rNTJ6QnB4aV9vWDUwdC1DVlR5cTVkOGxDbEF1Z2JjUmc5TmFLNDRXWmxGRk5pUzZkUUtMUGlJZWJUc25aSDFNOEYtdWIxWURfRXlkeHF1SVpONlV3dGRYNUR2MW1oWnFqMHNQV2NrUjg3alFqcWZWWWl6TnhoU3lUWkRscmR1?oc=5",
-    "content_hash": "cb21c89eda499a0ff3089072c124e89f49c8e448b41bab6511febbace546f859"
-  },
-  {
-    "ref_no": "AWARD-20261213-53722B",
-    "department": "新聞",
-    "title": "講清講楚｜孫東：河套創科園區五幅地中標者須三年完成興建 否則有罰則",
-    "publish_date": "2026-12-13",
-    "original_url": "https://news.google.com/rss/articles/CBMirwNBVV95cUxNelprcy1iTjlvYlNIWlh1ejZxc2RiejNqLXk1LVo0LUQtVVZhMHFkM3RnSHB6ZS1KNFc0MEZCZ1BxRko0WmtqRlZkUFFTZmRUeS1lSjRpZ01iZkNmV3VtS0VzQ0RNU3FZQWs2Wi14OEFoRWpwX3liOWg4LTgwclBURVQ5QUJvbFp3QVBKN0JETjRJbDFROTllTGdwbnRkdjZleGhKT2oxcDREMjBLWXNqVGp1N2pubUR3SW56ZDRsYmp4TEdUdTJZSnptcGItUnBCWnVpOUdYcERDZHZWYmNQTkkxSVIyak9ST28tUklRWWxsY0xmOWcyVHlHOE10Z01nWDBXYy0tcS1STVBRcU9YZjZRWWdlbWlNc3V0dl9QRE1uOUdEQW1jQzlTSzNrNzV0VkJhSjduOFBENm55eWx5eVRYSTN5U1JJVnhqQ3VKVUR0THhHTUszWFYzekJTdFJhTlFQRnA5Q1JIV3hzM3NONUwwVW1rb2ZucTFjLTV6WFFHZnVpR04xejlraTF6emczYXpHZFhfUUhXTmxkRTBhcXhHUzVkdFIzY0dMZGZ2Yw?oc=5",
-    "content_hash": "076ea3cb7a716d0b8b082562f48ba8e7f24d21eb2a8428468c8171d9eaf823e5"
-  },
-  {
-    "ref_no": "GOOGLE-20261211-A1C719",
-    "department": "新聞",
-    "title": "三署夥港鐵合查揭19條用發泡膠沙石等「補鑊」 涉呈交虛假文件 圖瞞東涌西站支柱「未到頂」 承建商14人被捕",
-    "publish_date": "2026-12-11",
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE13OHc5S1VfZGZyTUpPZVBnNEItekhMa1g4VFozWnZJNXlKYlZfZ2JwaUtRN3cwVHpKczNaQU5qLUhQM2JLOU5CR09jdzY3T2NienNQOHZHcWZJQ3I3VGc2VTN3VXZqVlN5RUhYaFhWTmtGT0ZIenow?oc=5",
-    "content_hash": "dea2865c94c043fc8ce9b5a9bdd1018a5118b70f11dc9ddbe620e1feadd5c75f"
-  },
-  {
-    "ref_no": "GOOGLE-20261211-31A123",
-    "department": "新聞",
-    "title": "新近新聞公報 - 廉署「鐵壁」行動拘港鐵東涌西站建造工程總承建商14名職員",
-    "publish_date": "2026-12-11",
-    "original_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBfR2hzWDBqLUYxd0NYcFQyOGFDSnlaZjN0V2pCSnF4b25SMzgwX3lxbV9XcFV4ek9SY0Z4YjBEbU12UmRzVy01dUZLZk11Yk1lVkFONXVIMzJoZ3hOdFJ5SVpOTQ?oc=5",
-    "content_hash": "0a2051130220afa4e01e64b9b3fa5beb7939d95270d92dc5b5cc589a38cb79ad"
   }
 ]

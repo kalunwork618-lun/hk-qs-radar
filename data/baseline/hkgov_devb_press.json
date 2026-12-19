@@ -1,18 +1,34 @@
 [
   {
+    "ref_no": "AWARD-20261218-AE3032",
+    "department": "新聞",
+    "title": "樓宇維修支援及服務局為驗樓顧問服務定期合約進行招標",
+    "publish_date": "2026-12-18",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/18/P2026121800801.htm",
+    "content_hash": "c13fb0377447e2658cb70253dbc1d6a45c2b16596fc903ddaf0039971da5a4e6"
+  },
+  {
+    "ref_no": "AWARD-20261218-58C36E",
+    "department": "新聞",
+    "title": "為新田科技城工程項目提供軟鋼管及相關配件框架合約招標",
+    "publish_date": "2026-12-18",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/18/P2026121800378.htm",
+    "content_hash": "343e149e91c3092c81707f93561560ec525ff98fd3b927ce0d2d93a541fc7312"
+  },
+  {
+    "ref_no": "HKGOVD-20261218-78A582",
+    "department": "新聞",
+    "title": "路政署招標承投「十一號幹線─北大嶼山交匯處」工程",
+    "publish_date": "2026-12-18",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/18/P2026121800290.htm",
+    "content_hash": "066746dae72c933d3f61e5ce235cbf6add37a137a9acbee070642e5e68f61281"
+  },
+  {
     "ref_no": "HKGOVD-20261217-835A0B",
     "department": "新聞",
     "title": "發展局局長完成廣州和深圳訪問行程（附圖）",
     "publish_date": "2026-12-17",
     "original_url": "https://www.info.gov.hk/gia/general/202612/17/P2026121700611.htm",
     "content_hash": "2167675bf8bb32bbbca8e54ad84929ee52cd1566d22065367569c6ae5fb701f9"
-  },
-  {
-    "ref_no": "HKGOVD-20261215-BFC17E",
-    "department": "新聞",
-    "title": "發展局局長在立法會發展事務委員會會議就供水網升級計劃及第一階段工程開場發言（只有中文）",
-    "publish_date": "2026-12-15",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/15/P2026121500598.htm",
-    "content_hash": "d61469aa4858bb827a0cffb2e5c71c62a919d0f3209d082dc0f863ad0a58cc45"
   }
 ]

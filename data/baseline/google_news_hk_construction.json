@@ -1,5 +1,29 @@
 [
   {
+    "ref_no": "GOOGLE-20261223-5AB903",
+    "department": "新聞",
+    "title": "西貢蠔涌地盤欠薪｜工人今日再追薪 危站天台拉橫額示威",
+    "publish_date": "2026-12-23",
+    "original_url": "https://news.google.com/rss/articles/CBMigANBVV95cUxPdnc1TFlwc3Y3MXRiVDV6YjlvQUFldG4wWVRjZWZnaGJDY2hsdTBzTUJNZmlqQXlNbTFJUE9vVXEwUHQ2aGI0dkZjNkVGZ004eHFnUF9XeVNIcnJFUGxfWF82amdHeVZ1czF0UUREYUt2TEpoa1p1T2x1RHowNDFBYlBGanFmVEVOeUlzZFNvNEV3cWNPTEtuM0ZwSU1wUUVNSG1SMmNhV1ZDWnNGdVZhX25URTVUOEUtd3pobUpiQkZYUUxKQnpzaUREOXlMa05ONWV3MXZvc29ZNjlDRnJFLXU4eFF3c3FZdkZjTW5rcDVQYXRUY3JhUTI2bnZzTloycVBvaFJKVWtoTXpoNTFTb2taQnU2Z3VJQlNfa0RoSDJNb0tDNlg4Qi1wZUNHa3FrSTk1QnFUUm5xeWxLMFJhT0hXWUxiamJqX2R3U3pzZEI0b2RvaFpnYThHVTN4YlRkMzU3WDRFZ3NJbVNvZnpaRV8yV25qbk5RbVU0MTExd0M?oc=5",
+    "content_hash": "87c0754b275e7a1a118a9fd48a5207ccf7d78a730324d045cb7e1410ee42b475"
+  },
+  {
+    "ref_no": "GOOGLE-20261222-4CB690",
+    "department": "新聞",
+    "title": "圍標攻防戰⑥/內地善用科技反腐屢建功香港可借鑒AI查圍標專家倡建招標數據平台- 港聞",
+    "publish_date": "2026-12-22",
+    "original_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1kWGEwcnZZaVVDcEZRblJQOG1sZHN1ZlpqaVpHbFItSFlWRFFkQVBxNlhEaGtVaWtuSFJOU25fSHVEVXVEMVVoM29pZ2JjcndjY3FjQkh4WVVDZVMzVTRBeXN1bHR6WHZCR0s5WXFON05ORWhw?oc=5",
+    "content_hash": "f508cff3dc523003f9929148495cdaa27776def5ad434c51232caf4b4308b721"
+  },
+  {
+    "ref_no": "AWARD-20261222-448031",
+    "department": "新聞",
+    "title": "涉串謀詐騙消防處獲批消防裝置承辦商申請 工程公司東主、「合資格人士」認罪候判",
+    "publish_date": "2026-12-22",
+    "original_url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxNZXE3Q2ZyU3huNkJMRmtwTmZRd2xzbXNBbkxzX19PZDlFbE9ZMWJIWkFwZHRVdHBJYlBaNzRXNk4xMUFrZ0dMVVd1NFp0LWlvNTUzZkNGX1FIVUFJU01WRExTVW1xcG5IN3h0T29nQ2hfTUVWcXUxYjJDcS1CcVF1MVI4cUxybGU0M1FqMDllTG83a2NkamhMR3NHb04tQTc2WTJIY2lSYUFHZTdjS1NxYXdMeVBUQ1pYUWFzV1Y4QU1QQWpWRGJ6WXB1TDl6bDcxSjhFT1J1TjJxMUxvOWhRQW9qb1o2OGFOblc5bTVJZXkzdHhrTnpVX3h4Y1JUS015THAxWnRkUkFBdjdIVlpLdFM5Nk9RR19lSXJxRlNsTVpHUUdkV0p0Zzhoay11WTJySW15VVUwMENFUWRXRzRsWldBQzhyVk1T?oc=5",
+    "content_hash": "5b5c9921c76595f4692e68d647d69e27514029f82aa0cb9ad9f9c4f64f981791"
+  },
+  {
     "ref_no": "GOOGLE-20261222-A692CC",
     "department": "新聞",
     "title": "報章要聞｜東方：3郵差拒續聘／大公：大維修後再夾錢做消防工程",
@@ -8,35 +32,11 @@
     "content_hash": "068552df2637c8019b820fae045ad68fbcc65c94f54da1462d25a289ba41117a"
   },
   {
-    "ref_no": "GOOGLE-20261222-174244",
+    "ref_no": "GOOGLE-20261221-CC4D02",
     "department": "新聞",
-    "title": "「跨部門公營房屋項目統籌專隊」奪公務員優質服務獎金獎 房屋署：肯定「以民為本」 服務精神",
-    "publish_date": "2026-12-22",
-    "original_url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxQRXN1cW5LY05rdmotMms4c3JlcUc5SEE5TkhoVWEyUDNNZGM1RGdfWi1IRXZ6Q0pUc0hZMzkzUFMtcm1xX1B1My1sZU9mZEQ3RWRyalBvNU5UdTZ5VjVXV0gyMGNVYkV6ZnJ3UTFKLWNRbDBRbmlwYUJEaFRFWE5aeGRucmt5b05Xem5SUWJJRUllV0J3TXk1QlkzNUhDaVZPUFRTQnpselJyeEhMM0FnbFNWa0g0akhzN3c0bmVDU1QtZkJ3NHVVcXoyQUVVb3JKLVFMaWJhUzc2R2xfemFOcUJHZURTOUxLanBtYTIwYzBYY0gzT0NocHN4NmM2emhOVF9jQVduaE1tTVZPVnFVcWllRHkzS0tFWC1mM01YcVR2UTFtZ2k2MGc3MlJ2OVhqckVtazJ0Qi1PN1pjcG04TkpJalBpczRaR242RW94am1kVHFsRDFacDQ2VHktd0N1dEh6empkQkhzQTlfUlE?oc=5",
-    "content_hash": "4672169f9135475c64a9fc1c6b077173d9693afe19d677c78f3e2036e3db6a4f"
-  },
-  {
-    "ref_no": "GOOGLE-20261221-F740BD",
-    "department": "新聞",
-    "title": "禾輋富蝶等4邨設共享單車泊位試點陳壇丹：減少隨處亂泊亂象房委會長遠或推廣至更多地點- 香港",
+    "title": "九龍灣免費聖誕活動：小朋友可以體驗砌磚玩英泥，10大建造業工作坊詳情",
     "publish_date": "2026-12-21",
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE96NmI3NXRsbmx3b3ZXZGJUME9ocTlic0hfRFNGMXVEY1dMMTVOdHBzWlAwUXg3Nk1kNER2bzc5emJ6bDJ1Sm4yVXBMdmdGMW5xX3FIcFFBdS1jNXpXMHRrWWdLLUxpakptNHVRRlZXaU9XYVBPS0p3?oc=5",
-    "content_hash": "ff8e18fdea415dd0bee8a6ea2014b41a5062ee15f87261314f174e55739473ed"
-  },
-  {
-    "ref_no": "GOOGLE-20261220-351BBE",
-    "department": "新聞",
-    "title": "長沙灣道地盤意外涉黏着劑含毒物勞工處：今年致命工傷偏高港研工人續牌須加強安全培訓- 香港",
-    "publish_date": "2026-12-20",
-    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5NRjFzSl9yNnVUa25ZSThSajJoQlJramRLRmRsN29EcXV4d0lyNld1b0p0SjZHWmtibVFULW1CUTNmQVh4YmMwV1FTRWJiZDl1d2ZWV3hmbklZbDR5d3NPaS0tQ0NxVXdaSW93SFhzUkZUamVZOXNF?oc=5",
-    "content_hash": "1698f2bf7da9aa37ec5d17803a74ba4d14daee159af52c1e3d3ceff2ab60c185"
-  },
-  {
-    "ref_no": "GOOGLE-20261219-D30460",
-    "department": "新聞",
-    "title": "九龍灣零碳天地變身「聖誕精靈村」 免費體驗10項建造業工藝與科技 世賽港隊代表任客席導師",
-    "publish_date": "2026-12-19",
-    "original_url": "https://news.google.com/rss/articles/CBMiogRBVV95cUxNZnV2N0ZOaEpVQ2gzek5fY1pjVV9YM00tRzBWdjNmNFZRNHMzS2l2ZzZXU3ZuZF9fWFRJWUJJTU9WZm1hUl9jdjhPMS1wN19YeW5fYzE0cDU3QjBtLUh0bzdzdzI0RUFlUHdveU8xekpsZURWUzVKcUpKV2RYZk9WN25MdWs5OWJnRXBLZXB5LWpFalBsUVRqT0VLRUR6eEZkZkdSN29uU1RTT2JpZkhHQkhnemtiX2REUmU5S1FjSXJPS0N4Uk4tclRncXVwY1VQMzZ5Y0NoMUgwLVZVRDloX1Q1Ml9udTVxTk9LaXBxdmRCT19kbU9QNzA4ZXBNZVBNVjI3aVdIQmc2MHByZk9lMEhCdHFuQ3FiZ1dQekl5cWRuOENYcUFJb0JCNjJnZHhSS1NiOXJxQkFybG40dU1PX0M1dmdPNEgtNV83R00yb29FZ0FiNkFuYUoxYTg5QUZpb0p6VE40UHl0bTVjYjk5NHQzUkl0UUNkSE90SkMxSUc5Q1RXOFZpMm5PeHFnVWYzblRLYThzUTQxNkVKYmF3UTFKZUpwV25wTnpLZjNYUUVMT0ZBSUN6Ujk1RmZELWVhenFRU3Y3a0JwNTN3VUNqeU9IT0RTRWN5YVE0SW0wbkFlLVVuZ2IxR2U4YVdvb2JzM2prdFZJUnIyekhfZVZrVDV4SG5Jc2RsTEdBVmZOVTZKRXhvY3JuRTZ4WHRmUk80Mmc?oc=5",
-    "content_hash": "cdc20fcc72fb95e23beac82ed794e8593a4646a82d31bc8af4de0cd574bc4cfd"
+    "original_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5nU1ZvSEwtSTIwY3NBSndnMnJzbnRhNG9kQlR1R0FmWkNQZEJtVFFEQ3FIR0hNck9qNnAtOE1KMlBmVGZQVjhneW1yU2drX0ZqOUpLaDJSOFRtbjZlWTZpRVRiQThIUFpLajFPY2h4ZVRxcjVJMVRpTA?oc=5",
+    "content_hash": "a042f5787a623c6aa6bdd3caf8a1bbf548a42e29ab28e4d07d09a82bbd6f41b1"
   }
 ]

@@ -1,5 +1,13 @@
 [
   {
+    "ref_no": "DEVB TC(W) No. 11/2026",
+    "department": "DEVB",
+    "title": "Control of Client-Initiated Changes for Capital Works Projects",
+    "publish_date": "2026-12-22",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1412/1/C-2026-11-1.pdf",
+    "content_hash": "afdbe544d4d39b3d61a50813c5270accfe3013b9890bf5ef691c4f5e971da0c8"
+  },
+  {
     "ref_no": "DEVB TC(W) No. 06/2026",
     "department": "DEVB",
     "title": "Adoption of Digital Twin for Asset Management",
@@ -230,13 +238,5 @@
     "publish_date": "2020-02-26",
     "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/372/1/C-2020-04-02.pdf",
     "content_hash": "f447e3c21d97a9560d5db64e4663af1c4f335c089f8ba890b2e6830c9dfdcc3f"
-  },
-  {
-    "ref_no": "DEVB TC(W) No. 06/2019",
-    "department": "DEVB",
-    "title": "Implementation of Mandatory Construction Industry Collaborative Training Schemes in Public Works Contracts",
-    "publish_date": "2019-09-19",
-    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/370/1/C-2019-06-01.pdf",
-    "content_hash": "5709c36ef1d2521c783ec8f83530ffcaa7b6a74e0d124ae90cfebb92b5ed86e5"
   }
 ]

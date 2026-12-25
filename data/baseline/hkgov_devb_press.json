@@ -1,26 +1,18 @@
 [
   {
+    "ref_no": "HKGOVD-20261224-6B8738",
+    "department": "新聞",
+    "title": "路政署「十一號幹線─青龍大橋及青龍頭交匯處」工程招標期延長",
+    "publish_date": "2026-12-24",
+    "original_url": "https://www.info.gov.hk/gia/general/202612/24/P2026122400227.htm",
+    "content_hash": "75cfae2788d295d7727d68506a7ad5916d6c5b13eacd24f928f5cb0be22ef816"
+  },
+  {
     "ref_no": "HKGOVD-20261221-3B7FCE",
     "department": "新聞",
     "title": "文創處資助業界參與馬來西亞吉隆坡動漫展覽Comic Fiesta 2026（附圖）",
     "publish_date": "2026-12-21",
     "original_url": "https://www.info.gov.hk/gia/general/202612/21/P2026122100577.htm",
     "content_hash": "364134cacc8b0ca0c861bb9c747363b5d3c3db69f6f5126c87e6cbe0621df2f2"
-  },
-  {
-    "ref_no": "AWARD-20261221-86A0CB",
-    "department": "新聞",
-    "title": "地政總署公布沙田用地招標結果",
-    "publish_date": "2026-12-21",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/21/P2026122100529.htm",
-    "content_hash": "97e05eba247ba6360860456f656e38f06b82b29e368e7e9e0f81eff38230e61d"
-  },
-  {
-    "ref_no": "HKGOVD-20261221-3E4618",
-    "department": "新聞",
-    "title": "​發展局局長於立法會政府帳目委員會公開聆訊開場發言（只有中文）",
-    "publish_date": "2026-12-21",
-    "original_url": "https://www.info.gov.hk/gia/general/202612/21/P2026122100260.htm",
-    "content_hash": "fdb9064038049faba17e6f72d68517c24ff16aca2f9a73d1f948b9f74b37279e"
   }
 ]

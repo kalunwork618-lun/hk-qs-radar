@@ -1,5 +1,13 @@
 [
   {
+    "ref_no": "GOOGLE-20261228-3DCA75",
+    "department": "新聞",
+    "title": "飛鵝山護土牆工傷｜工程未獲屋宇署批准 斜坡有危險附近住戶疏散",
+    "publish_date": "2026-12-28",
+    "original_url": "https://news.google.com/rss/articles/CBMisANBVV95cUxPa0VaX2xHZkdHVWZBaURqZDVKRDFzMFRVR0ZxQzRSSEVkd2dscHIxRTNpR015ZFBiSjF3eTlJRDR4SFhGRXhUVktFbkY0Vnpod3BLbmJSN0E5OTBpWHIxUi01TXpOQVVnSnNBbW95WjJRcXZyTG93WFY0allmZXFYeWtRTThuNlA4Ykk5YzFEV2FIaHgxeUZWR3dmdzdkMXVKN0VyZlFxNmxpb0RsMF81MWotUlZab2tYYUFOaW94a1l5ZXI2VmVYUDJOam51WEFDejJHeGlqNDY5bVN0QWw4S3pFWFdwMzU5VTlkNUdRSTRJVXBxYVlMNGVlRWdqZmwtVWZrUzBNUTNVV2MwWVNoekpUV1RXQzdNdHFqWG54dmJsZjRDU0tMYzhMOEdZMHNEWWQyb3pvMVBJTVZOX0JWbkszenA5Umw1Y3RTLUVFTVVYQW02WnJ6V2Q4YXpnZkoxd3c3RzZFdkwtZ2tnaWRVZHdmVnNjNl9FQ0I4c19yXzBxazdVU3dhODhQTU9iV0tWNFdXNk54NzNBTUNkU3Fsa3lQMEJPc25sYWtQaXVLR0o?oc=5",
+    "content_hash": "a26213b6ac467232f810dad2c48bd192f23f12f96d0599e171f75f4f42f10580"
+  },
+  {
     "ref_no": "GOOGLE-20261228-13F6C5",
     "department": "新聞",
     "title": "回顧2026｜宏福苑大火後打擊圍標拘339人次 部份屋苑大維修停擺",
@@ -8,19 +16,27 @@
     "content_hash": "bed4f2dce9b328c82390c3d0d8c5c365e026975ffaf3b6f4cab85cca30518d89"
   },
   {
+    "ref_no": "GOOGLE-20261228-A9421A",
+    "department": "新聞",
+    "title": "飛鵝山致命工傷│（有片）屋宇署：屬違例斜坡工程兩間村屋住戶已疏散- 香港",
+    "publish_date": "2026-12-28",
+    "original_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0tZUlZNXpsMElqOC1vWjBLdkxFVmNkaVFOMG5rZmlvZ2YzU0NLcEZLSl9LbzRCYVpya0x6LW9hang5VTZYeVl3Sng0RDFfTE9URWxqNExzTW4xUy1DT05BdmoyNkhwMGpvUk9SZktvQjdlMkJoMkhJ?oc=5",
+    "content_hash": "428eff594de3dadd28608be3465063a2801d69c4ff4cd3684e6c051d69ae9c4c"
+  },
+  {
+    "ref_no": "GOOGLE-20261228-ADDE5A",
+    "department": "新聞",
+    "title": "政府委任建造業創新及科技基金督導委員會新成員",
+    "publish_date": "2026-12-28",
+    "original_url": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxQblBOd3BDM3ItTGFNb21nRW0zcXloX09WN1U2ZWw3NDJrVHJpdTI5V3BEUzluN1BiN0h6cl95WmRISzlsdzJxR2RkREN2TFJOQnNGS2xpXzd6eWN5MDdSbld1QUZYN1JXRGlnZTFOcUd5eGhxdmNSY0gxU2tIRUFMZFVJdkNNVFJIeElLTkhSdkxaMkh3MlVBZ2l6aGg4U2FDckVJZUxRWURHSWZfOTlSUTM2bDM0bVg2a2YyV01qYTY1Vm1hTE9iZVpta3N3WHRoeEhzM1VNRUJDUDU2SUY5OGQtS1lrU3Jzd3o2Wk1pV3FvWENCbC05WF80RzFGQklBNnFrSmNhTnFuTEF1NXBXZmZrR1hjUXFsXzBRdnJORDVKZ3A2UmNkbU9EalZONXFZci1QbHJkbHM5OGxMbHhhMFRjN08yVlRJdEM1ci0tMzJOakhyckc2SXpQb1lTZUV6MEpiOWJqMVd4NHRuaTlyM2dfeUhEQTNuM2hiM0pB?oc=5",
+    "content_hash": "4dfa73273b9b9271d93eb7a17fc42cc52d83bf08e678074ef476a12c57c7e11a"
+  },
+  {
     "ref_no": "GOOGLE-20261226-3DA42C",
     "department": "新聞",
     "title": "將軍澳公營地盤致命意外 房屋署叫停工序",
     "publish_date": "2026-12-26",
     "original_url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNSmsyWTlvYm1XUURqUGp6b3NsTFFCclo5bjI2OUQ2eV9LYURMbGp2TnNZeGRJV3V1U1ZOUU95TWxoaXJTZU9LLUZvOUl6bnZ4Y0VsN3NLeWZsclJKTXR0LUswZnFMcC1WMk5ZX0sya2tWbEZEclp2RFVzZGVtVnA4cTU0SllvQ2lJWkRic0NOOXBUeGd4bVJvcFM5LWxrZjNDQUcxVWpHMFh2Zlk0ek1xaVNrWkRQMVluQXBocU5rbkdlbE1oWER4YlVyQWRrbld5V3FfLXFaUE1fTTNTYWlsQXVKYjJoUC1mY3NwMFBqSFRWN2FJUDZPVHd3d2o2WXA5YUNKdVV6aUJra0d6NUhtWmNzNkhUX3ZXWUpfcGVsejZZV1RUeThCUjNxejJvaHR3NFBieDR1Zw?oc=5",
     "content_hash": "d5ac3f61155a9c2e53727ca0d6aff9f96ad5504fda71a265f78eea225ec8e740"
-  },
-  {
-    "ref_no": "GOOGLE-20261225-090B9B",
-    "department": "新聞",
-    "title": "發展局與建造業議會於九龍灣設「聖誕精靈村」供市民打卡",
-    "publish_date": "2026-12-25",
-    "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hTy1BSDRxUUVna1NJN1RMM0dWNzBRcjYtcjM2Xy1Tb2g1NW56aEZ3YXEzVzRwS3dUVGZnbW1sU2JTbUdGVjAyX2hhN2xwVFhBdFFRdVZlbTRHVDhlMzZpYVZ6dnBmcmFlMWhoV3ZNcw?oc=5",
-    "content_hash": "cf2f9330dc1efc5561372050940a74d0840dc8b7710fb9f04db46e8c95bddfe5"
   }
 ]

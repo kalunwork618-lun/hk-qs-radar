@@ -1,5 +1,144 @@
 [
   {
+    "id": "hk-nownew-20261230-3c40cb-20261230",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "Now 新聞",
+    "ref_no": "NOWNEW-20261230-3C40CB",
+    "title": "芙蓉泌村黑工身亡｜議員指應即時加固斜坡 未來可借助科技巡查地盤",
+    "publish_date": "2026-12-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "地基",
+      "Preliminaries"
+    ],
+    "original_url": "https://news.now.com/home/local/player?newsId=674992&home=1",
+    "content_hash": "425902c52dfd2c2a7929a2a21a0f631b0d69d811ea186375f1ca793a18005235",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "【Now新聞台】芙蓉泌村斜坡倒塌事故，工程界立法會議員卜國明指，應即時加固斜坡，亦可借助科技巡查地理位置較偏僻的地盤。工程界立法會議員卜國明：「即是斜坡通常有一個斜度，他會是平衡到的，你削得他太直的時候，例如近七十度、八十度的時候是很容易倒下來，通常做這些事，先是要做一些臨時的支撐或打泥釘才可以做。當然政府可以考慮更加積極善用今天的科技去協助監察，例如利用一些高解像的衛星影像、圖片作分析，配合無人機去巡查、拍照拍一些偏遠的地方，再加今天我們可以用一些人工智慧、影像識別的技術，去比對一下地面異常的變化，從而可以更加早鎖定一些地方深入去調查。」",
+      "tender_impact": "核對地基檢測、鋼筋／混凝土／組裝合成（MiC）規格及相關測試報告合規成本。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
+      "citations": [
+        "NOWNEW-20261230-3C40CB (2026-12-30)"
+      ]
+    },
+    "news_body": "【Now新聞台】芙蓉泌村斜坡倒塌事故，工程界立法會議員卜國明指，應即時加固斜坡，亦可借助科技巡查地理位置較偏僻的地盤。\n\n工程界立法會議員卜國明：「即是斜坡通常有一個斜度，他會是平衡到的，你削得他太直的時候，例如近七十度、八十度的時候是很容易倒下來，通常做這些事，先是要做一些臨時的支撐或打泥釘才可以做。當然政府可以考慮更加積極善用今天的科技去協助監察，例如利用一些高解像的衛星影像、圖片作分析，配合無人機去巡查、拍照拍一些偏遠的地方，再加今天我們可以用一些人工智慧、影像識別的技術，去比對一下地面異常的變化，從而可以更加早鎖定一些地方深入去調查。」"
+  },
+  {
+    "id": "hk-google-20261230-3bf21e-20261230",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "星島日報",
+    "ref_no": "GOOGLE-20261230-3BF21E",
+    "title": "建造業議會FCE第三屆畢業禮 見證業界領袖再出發 拓闊國際視野 重塑香港建造模式",
+    "publish_date": "2026-12-30",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "合約管理",
+      "Preliminaries"
+    ],
+    "original_url": "https://www.stheadline.com/ad-edu/3649479/%E5%BB%BA%E9%80%A0%E6%A5%AD%E8%AD%B0%E6%9C%83FCE%E7%AC%AC%E4%B8%89%E5%B1%86%E7%95%A2%E6%A5%AD%E7%A6%AE-%E8%A6%8B%E8%AD%89%E6%A5%AD%E7%95%8C%E9%A0%98%E8%A2%96%E5%86%8D%E5%87%BA%E7%99%BC-%E6%8B%93%E9%97%8A%E5%9C%8B%E9%9A%9B%E8%A6%96%E9%87%8E-%E9%87%8D%E5%A1%91%E9%A6%99%E6%B8%AF%E5%BB%BA%E9%80%A0%E6%A8%A1%E5%BC%8F",
+    "content_hash": "1cf4e476781bdf3e80d85e7cf62822f1a5f05f69f88e338b1d7f4d92e2460986",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "建造業議會第三屆「未來建造英才課程」（FCE）以跨地域學習為核心，帶領二十多名企業管理層走進英國倫敦帝國學院及北京清華大學，重新認識建造業的發展方向。今屆畢業生不僅汲取人工智能、智慧建造及系統思維等新知識，更透過跨專業合作及實踐專案，反思傳統工程管理模式的局限，將所學轉化為企業創新思路，為香港建造業邁向數碼化、智能化及可持續發展開拓更多可能。建造業議會主席何安誠教授工程師在開幕致辭中表示，FCE讓業界管理層融會貫通不同地區的先進技術與實務經驗，並結合香港的專業知識，推動本地建造業創新。學員有機會向超過50位來自不同領域的專家學習，從多角度掌握全球建造業的發展方向。他過去三年亦親身參與課程，從中累積不少有助推動業界發展的新理念，並歸納",
+      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "citations": [
+        "GOOGLE-20261230-3BF21E (2026-12-30)"
+      ]
+    },
+    "news_body": "建造業議會第三屆「未來建造英才課程」（FCE）以跨地域學習為核心，帶領二十多名企業管理層走進英國倫敦帝國學院及北京清華大學，重新認識建造業的發展方向。今屆畢業生不僅汲取人工智能、智慧建造及系統思維等新知識，更透過跨專業合作及實踐專案，反思傳統工程管理模式的局限，將所學轉化為企業創新思路，為香港建造業邁向數碼化、智能化及可持續發展開拓更多可能。\n\n建造業議會主席何安誠教授工程師在開幕致辭中表示，FCE讓業界管理層融會貫通不同地區的先進技術與實務經驗，並結合香港的專業知識，推動本地建造業創新。學員有機會向超過50位來自不同領域的專家學習，從多角度掌握全球建造業的發展方向。他過去三年亦親身參與課程，從中累積不少有助推動業界發展的新理念，並歸納出未來建造業須聚焦的七大領域，分別為系統思維、數碼領導力、人工智能賦能與管治、智能建造、資產生命週期管理、工匠精神以及可持續發展。\n\n建造業議會執行總監鄭定寕工程師表示，FCE不僅是知識及技術培訓，更重要的是培養學員的領導能力，讓他們將所學應用於日常管理及決策之中。他強調：「無論科技如何進步，我們始終需要『人』的力量。」建造業議會將繼續投放資源培育人才，為行業的長遠及可持續發展奠定基礎。他亦期望畢業生積極參與建造業人才培育工作，將所學知識及經驗薪火相傳，為社會帶來更好的發展及生活質素。"
+  },
+  {
+    "id": "hk-hk01hk-20261229-641ac3-20261229",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港01",
+    "ref_no": "HK01HK-20261229-641AC3",
+    "title": "地盤工藤打繼子令其背留傷痕 官問可否對人多點寬容 判感化1年",
+    "publish_date": "2026-12-29",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "Preliminaries"
+    ],
+    "original_url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60426848/%E5%9C%B0%E7%9B%A4%E5%B7%A5%E8%97%A4%E6%89%93%E7%B9%BC%E5%AD%90%E4%BB%A4%E5%85%B6%E8%83%8C%E7%95%99%E5%82%B7%E7%97%95-%E5%AE%98%E5%95%8F%E5%8F%AF%E5%90%A6%E5%B0%8D%E4%BA%BA%E5%A4%9A%E9%BB%9E%E5%AF%AC%E5%AE%B9-%E5%88%A4%E6%84%9F%E5%8C%961%E5%B9%B4",
+    "content_hash": "68b00867c2e225608c084bfc33de30687a1a4628897fea148c52e455bf7ea28a",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "地盤工疑因不滿同居女友的8歲兒子不願上學，趁繼子更衣時用藤條鞭打其背部，令其背留下兩條傷痕，繼子回校告知社工。地盤工早前承認1項虐兒罪，案件今（29日）在屯門裁判法院判刑（TMCC 1726/2026）。署理主任裁判官溫紹明指，被告年少時也曾因打架而要接受警司警誡，反問他是否應對他人多點寬容。溫官又稱，照顧有特殊需要的兒童難免有困難，但被告無病也控制不了情緒，考慮被告初犯，判1年感化令，但明言再犯會判監。被告MKL（34歲），被控對所看管兒童或少年人故意襲擊罪，指他於2026年4月某日在元朗某單位身為年逾16歲而對8歲男童X負有管養、看管或照顧責任的人，故意虐待或忽略X，其⽅式相當可能導致X受到不必要的苦楚或健康損害。",
+      "tender_impact": "屬重點工程動態參考；投標團隊可留意其對未來工務工程量、供應鏈產能及市場承建商報價氣氛的中期影響。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
+      "citations": [
+        "HK01HK-20261229-641AC3 (2026-12-29)"
+      ]
+    },
+    "news_body": "地盤工疑因不滿同居女友的8歲兒子不願上學，趁繼子更衣時用藤條鞭打其背部，令其背留下兩條傷痕，繼子回校告知社工。地盤工早前承認1項虐兒罪，案件今（29日）在屯門裁判法院判刑（TMCC 1726/2026）。\n\n署理主任裁判官溫紹明指，被告年少時也曾因打架而要接受警司警誡，反問他是否應對他人多點寬容。溫官又稱，照顧有特殊需要的兒童難免有困難，但被告無病也控制不了情緒，考慮被告初犯，判1年感化令，但明言再犯會判監。\n\n被告MKL（34歲），被控對所看管兒童或少年人故意襲擊罪，指他於2026年4月某日在元朗某單位身為年逾16歲而對8歲男童X負有管養、看管或照顧責任的人，故意虐待或忽略X，其⽅式相當可能導致X受到不必要的苦楚或健康損害。"
+  },
+  {
+    "id": "hk-hk01hk-20261229-612d42-20261229",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "香港01",
+    "ref_no": "HK01HK-20261229-612D42",
+    "title": "飛鵝山工傷｜工程無入則未知目的 屋宇署緊急維修後將向業主收費",
+    "publish_date": "2026-12-29",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "地基",
+      "安全"
+    ],
+    "original_url": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60427070/%E9%A3%9B%E9%B5%9D%E5%B1%B1%E5%B7%A5%E5%82%B7-%E5%B7%A5%E7%A8%8B%E7%84%A1%E5%85%A5%E5%89%87%E6%9C%AA%E7%9F%A5%E7%9B%AE%E7%9A%84-%E5%B1%8B%E5%AE%87%E7%BD%B2%E7%B7%8A%E6%80%A5%E7%B6%AD%E4%BF%AE%E5%BE%8C%E5%B0%87%E5%90%91%E6%A5%AD%E4%B8%BB%E6%94%B6%E8%B2%BB",
+    "content_hash": "353cef2d2101be9e4f0f2ab02dacbbc6517da457857dc45be5103567fd1acf8a",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "飛鵝山芙蓉泌村周一（28日）發生奪命工業意外，6名非法勞工進行違例斜坡工程期間，其中一人遭塌下的泥石活埋致死，警方經調查後拘捕17人，包括一名涉誤殺的公司董事。由於涉事斜坡經評估後仍有危險，斜坡上兩個搭建物的佔用人要疏散，但當局暫無發現搭建物有即時危險。屋宇署今日（29日）在記者會交代事件時指出，涉事工程進行前未有向該署入則及獲得同意，屬違例斜坡工程。屋宇署正安排進行所需的緊急維修工程，完成後會向有關業主收回所需費用。屋宇署助理署長楊綺雯表示，該署與土力工程處得悉昨日的事故後到場調查。初步調查顯示，現場在事發時正進行斜坡工程，故相信今次事件屬人為倒塌事故，而非自然坍塌。",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。 核對地基檢測、鋼筋／混凝土／組裝合成（MiC）規格及相關測試報告合規成本。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
+      "citations": [
+        "HK01HK-20261229-612D42 (2026-12-29)"
+      ]
+    },
+    "news_body": "飛鵝山芙蓉泌村周一（28日）發生奪命工業意外，6名非法勞工進行違例斜坡工程期間，其中一人遭塌下的泥石活埋致死，警方經調查後拘捕17人，包括一名涉誤殺的公司董事。由於涉事斜坡經評估後仍有危險，斜坡上兩個搭建物的佔用人要疏散，但當局暫無發現搭建物有即時危險。\n\n屋宇署今日（29日）在記者會交代事件時指出，涉事工程進行前未有向該署入則及獲得同意，屬違例斜坡工程。屋宇署正安排進行所需的緊急維修工程，完成後會向有關業主收回所需費用。\n\n屋宇署助理署長楊綺雯表示，該署與土力工程處得悉昨日的事故後到場調查。初步調查顯示，現場在事發時正進行斜坡工程，故相信今次事件屬人為倒塌事故，而非自然坍塌。"
+  },
+  {
+    "id": "hk-google-20261229-8d7d58-20261229",
+    "source_type": "news",
+    "department": "新聞",
+    "doc_type": "大公文匯",
+    "ref_no": "GOOGLE-20261229-8D7D58",
+    "title": "新聞追蹤/飛鵝山致命工傷警拘17人屋宇署：工程違例村民：已進行逾兩年- 港聞",
+    "publish_date": "2026-12-29",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "地基",
+      "混凝土"
+    ],
+    "original_url": "https://epaper.tkww.hk/a/202612/30/AP6b3417f3e4b0c7e15e2206fa.html",
+    "content_hash": "26b41d89e158f67c86c82b416c436156ae5681fc69ee61939f0a178ba1ea5d8e",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "圖：大公報記者現場實地察看，村屋對開斜坡表面泥土嚴重流失，部分混凝土平台懸空。飛鵝山道芙蓉泌村斜坡前日（28日）發生倒塌，50歲持雙程證男工遭活埋死亡。記者昨日到現場觀察，事發現場已被圍起封鎖線，但依然能見到剷泥機及大批建材擺放在工地，部分混凝土平台懸空。有村民告訴記者，這個工程已進行了兩年多，不時有工程車出入，一直以為是普通裝修。屋宇署表示，工程未按《建築物條例》獲批圖則及同意展開，屬違例斜坡工程。警方聯同多個部門拘捕17人，包括49歲公司男董事，涉嫌誤殺及僱用黑工，另外有七個外傭違反逗留條件。亦涉及5名內地黑工，正追緝公司兩名股東。\\大公報記者歐嘉浩（文／圖）飛鵝山芙蓉泌村前日發生奪命工業意外，6名黑工進行未經批准的斜坡工程期間",
+      "tender_impact": "核對地基檢測、鋼筋／混凝土／組裝合成（MiC）規格及相關測試報告合規成本。",
+      "contract_vo_impact": "新聞報道本身不構成合約指令或法定變更（Statutory Change）；如涉及具體政府通告或法例修訂，須以相關部門正式刊憲／通告文件為合約索償依據。",
+      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
+      "citations": [
+        "GOOGLE-20261229-8D7D58 (2026-12-29)"
+      ]
+    },
+    "news_body": "圖：大公報記者現場實地察看，村屋對開斜坡表面泥土嚴重流失，部分混凝土平台懸空。飛鵝山道芙蓉泌村斜坡前日（28日）發生倒塌，50歲持雙程證男工遭活埋死亡。記者昨日到現場觀察，事發現場已被圍起封鎖線，但依然能見到剷泥機及大批建材擺放在工地，部分混凝土平台懸空。有村民告訴記者，這個工程已進行了兩年多，不時有工程車出入，一直以為是普通裝修。屋宇署表示，工程未按《建築物條例》獲批圖則及同意展開，屬違例斜坡工程。警方聯同多個部門拘捕17人，包括49歲公司男董事，涉嫌誤殺及僱用黑工，另外有七個外傭違反逗留條件。亦涉及5名內地黑工，正追緝公司兩名股東。\\大公報記者歐嘉浩（文／圖）\n\n飛鵝山芙蓉泌村前日發生奪命工業意外，6名黑工進行未經批准的斜坡工程期間有沙泥塌下，致一名黑工被活埋死亡。據了解，遭壓死的50歲姓溫的非法勞工，聯同另外五人來自福建，周一凌晨才抵港，下午三點半到達現場，安排進行地基平整及構建斜坡護土牆工程，至五點山泥突然塌下。\n\n記者昨日下午現場所見，土木工程拓展署十多名人員手持工具到場勘察，警方拉起警戒線並派員駐守。山坡上堆滿木梯、鋁梯及多塊石屎等建材。涉事村屋對開斜坡表面布滿大量斷裂的巨型石屎塊、碎石、沙泥及建築廢料。一架青綠色伸縮臂叉裝車停在黃泥地上，貨叉架豎起，車身沾滿泥跡；周圍堆放數十個白色大型編織袋，部分袋身鼓起，疑裝有泥石或建築材料。"
+  },
+  {
     "id": "hk-rthklo-20261228-8c54b5-20261228",
     "source_type": "news",
     "department": "新聞",
@@ -780,6 +919,61 @@
       "preliminaries_risk": "建議商務與地盤團隊持續追蹤相關政策及地盤合規要求，評估對地盤管理開支（Preliminaries）、現金流及分判合約條款的潛在影響。",
       "citations": [
         "DEVB TC(W) No. 11/2026 (2026-12-22)"
+      ]
+    }
+  },
+  {
+    "id": "devb-devb-tc-w-no-09-2026-20261222",
+    "source_type": "government",
+    "department": "DEVB",
+    "doc_type": "TC(W)",
+    "ref_no": "DEVB TC(W) No. 09/2026",
+    "title": "Timely Application of Temporary Electricity and Water Supply for Public Works Contracts and Wider Use of Electric Vehicles in Public Works Contracts",
+    "publish_date": "2026-12-22",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "安全",
+      "合約管理"
+    ],
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1414/1/C-2026-09-1.pdf",
+    "content_hash": "29fc9e6af346aa42efe7d0b5444d697d68f84a61b04d3bb7c3821348d8545570",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "發展局 (DEVB) 發布 DEVB TC(W) No. 09/2026「Timely Application of Temporary Electricity and Water Supply for Public Works Contracts and Wider Use of Electric Vehicles in Public Works Contracts」。香港特別行政區政府 The Government of the Hong Kon g Special Administrative Region 政府總部 Works Branch Development Bureau 發展局 Government Secretariat 工務科 18/F, West Wing, Central Government Offices, 2 Tim Mei Avenue, Tamar, Hong Kong 香港添馬添美道 2 號政府總部西翼 18 樓 Ref : DEVB(W)WP5S-050-020-009 Group : 5, 12 22 December 2026 Development Bur",
+      "tender_impact": "覆核新標書內棚架／防火物料認證、安全智慧工地（4S）及法定安全監管開支是否已足額計入 BQ 與 Preliminaries。",
+      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
+      "preliminaries_risk": "重點留意地盤安全主任巡查、防火防護設施、第三方檢測及分判商安全合規責任，預防因驗收或停工整頓引致的工期延誤。",
+      "citations": [
+        "DEVB TC(W) No. 09/2026 (2026-12-22)"
+      ]
+    }
+  },
+  {
+    "id": "devb-devb-tc-w-no-08-2026-20261222",
+    "source_type": "government",
+    "department": "DEVB",
+    "doc_type": "TC(W)",
+    "ref_no": "DEVB TC(W) No. 08/2026",
+    "title": "Construction Site Electrification",
+    "publish_date": "2026-12-22",
+    "effective_date": null,
+    "change_type": "new",
+    "trades": [
+      "機電",
+      "Preliminaries",
+      "合約管理"
+    ],
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1413/1/C-2026-08-01.pdf",
+    "content_hash": "460f2dbc8132d6122e3ab7cbb3875c9429477681cb0f616cd838bfc677aa6e78",
+    "needs_manual_review": false,
+    "qs_analysis": {
+      "plain_summary": "發展局 (DEVB) 發布 DEVB TC(W) No. 08/2026「Construction Site Electrification」。香港特別行政區政府 The Government of the Hong Kong Special Administrative Region For 政府總部 Works Branch 發展局 Development Bureau Government Secretariat 工務科香港添馬添美道 2 號 18/F, West Wing, 政府總部西翼 18 樓 Central Government Offices, 2 Tim Mei Avenue, Tamar, Hong Kong Ref : DEVB(W)WP5S-050-020-009 Group : 5, 12 22 December 2026 Development",
+      "tender_impact": "檢視機電（E&M）及消防系統規格、法定測試及調試（T&C）單價與物料交期風險。",
+      "contract_vo_impact": "請核對原文生效日期及過渡安排，按進行中合約條款（GCC / HKIS SFBC 法定變更條款，或 NEC4 Option X2 / CE 條文）評估是否具有追溯力及是否構成 VO／CE 申索理據，並留意合約通知時限。",
+      "preliminaries_risk": "關注關鍵工序（地基／結構／機電驗收）的圖則審批、電子測試報告提交及地盤監工資源配置，避免影響入伙紙（OP）或分段完工節點。",
+      "citations": [
+        "DEVB TC(W) No. 08/2026 (2026-12-22)"
       ]
     }
   },

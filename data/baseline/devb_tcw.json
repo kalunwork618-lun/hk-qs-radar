@@ -8,6 +8,22 @@
     "content_hash": "afdbe544d4d39b3d61a50813c5270accfe3013b9890bf5ef691c4f5e971da0c8"
   },
   {
+    "ref_no": "DEVB TC(W) No. 09/2026",
+    "department": "DEVB",
+    "title": "Timely Application of Temporary Electricity and Water Supply for Public Works Contracts and Wider Use of Electric Vehicles in Public Works Contracts",
+    "publish_date": "2026-12-22",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1414/1/C-2026-09-1.pdf",
+    "content_hash": "29fc9e6af346aa42efe7d0b5444d697d68f84a61b04d3bb7c3821348d8545570"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 08/2026",
+    "department": "DEVB",
+    "title": "Construction Site Electrification",
+    "publish_date": "2026-12-22",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1413/1/C-2026-08-01.pdf",
+    "content_hash": "460f2dbc8132d6122e3ab7cbb3875c9429477681cb0f616cd838bfc677aa6e78"
+  },
+  {
     "ref_no": "DEVB TC(W) No. 06/2026",
     "department": "DEVB",
     "title": "Adoption of Digital Twin for Asset Management",
@@ -222,21 +238,5 @@
     "publish_date": "2020-04-27",
     "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/376/1/C-2020-06-03.pdf",
     "content_hash": "1e49a617524f8eba50a1506c8797308561a53d36b57c517adf97cf2471bdc086"
-  },
-  {
-    "ref_no": "DEVB TC(W) No. 05/2020",
-    "department": "DEVB",
-    "title": "Registration and Preservation of Old and Valuable Trees",
-    "publish_date": "2020-02-26",
-    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/373/1/C-2020-05-02.pdf",
-    "content_hash": "e2d384d06d6be329e2c347d2b26cb4983ac32b49f74e8002b83e105f1dc9cd05"
-  },
-  {
-    "ref_no": "DEVB TC(W) No. 04/2020",
-    "department": "DEVB",
-    "title": "Tree Preservation",
-    "publish_date": "2020-02-26",
-    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/372/1/C-2020-04-02.pdf",
-    "content_hash": "f447e3c21d97a9560d5db64e4663af1c4f335c089f8ba890b2e6830c9dfdcc3f"
   }
 ]

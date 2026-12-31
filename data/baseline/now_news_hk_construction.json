@@ -1,11 +1,19 @@
 [
   {
-    "ref_no": "NOWNEW-20261230-3C40CB",
+    "ref_no": "NOWNEW-20261230-B9218B",
     "department": "新聞",
     "title": "芙蓉泌村黑工身亡｜議員指應即時加固斜坡 未來可借助科技巡查地盤",
     "publish_date": "2026-12-30",
-    "original_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1vUk94NFBCaFlnLUlrbVdTQ21ScXRaeHAxQ1d2WlRJTnp4TWlaWW9GR1hQdTZhdkx0dmJEMUxobGhRQXFsaUFsa0RRWnhjVHdJd2dVdHpuTWo5V3FyUko5QUtzRVZWX3lRVlUw?oc=5",
-    "content_hash": "425902c52dfd2c2a7929a2a21a0f631b0d69d811ea186375f1ca793a18005235"
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBHajBGb3c1YzM5N0JZM21hTDd5ZzNqdWhkcS1SUk9weEtfMXN4R3VhQmhqY09tV2hYSF94QW5QNVJhdXgyb2NSbzRJRXlnRlYwblVCN3pxNWJoQ2E4cW10RzhB?oc=5",
+    "content_hash": "4835f6d1907c7acda1b15e358112d7a15e4583eed47c62de3436e31092fe5e3e"
+  },
+  {
+    "ref_no": "NOWNEW-20261230-7B6CE5",
+    "department": "新聞",
+    "title": "飛鵝山黑工致命意外 五名被捕內地男子暫控違反逗留條件 當局不排除考慮重收地段",
+    "publish_date": "2026-12-30",
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1scnVndk5vM1lSSDZrdXVQZ3Utd3pMaGFXbEZyOVFxNF9CMi1zTER6VktNZklOM05zZ3RDa08ySnZhak5rSVVmbFFMcWxPU2dscFVTYkt0SnNTejdZVHlZeFZR?oc=5",
+    "content_hash": "123837cc61ebae0633b2697af9b6c549452e1b54a80de609d18cd775eafd6e8e"
   },
   {
     "ref_no": "NOWNEW-20261228-4DAF80",
@@ -14,13 +22,5 @@
     "publish_date": "2026-12-28",
     "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9uckJGOGpWNFMyUWRpWnJhVUxGUEE1djJ5ZThEZkRoMFg3MFIzVDF1NUxCYkpac1plaHBKNE1zU1JLQVprSHhUbHBHUnA0SkNaWHhQU3dyR3V1dEhSdjAwaEZR?oc=5",
     "content_hash": "c376eb6d5364a48f3b5b4bb2765d50b5294cb231be437f393bb318062c2e6d2f"
-  },
-  {
-    "ref_no": "NOWNEW-20261227-EF279E",
-    "department": "新聞",
-    "title": "公屋富戶｜房委會指截至今年10月底 750戶要交2.5倍或以上租金",
-    "publish_date": "2026-12-27",
-    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBKRlVKNk4tYVN1ZUVTMzEyRU4wbi0yM3FhOHp4eVh0Y0xMM3l6U0ZNYW1DSzl6dmI0OXRpRkZyakM5RU5FR05VLThvZUVqRUloWnZiWUZ3NkxCeXdIaE9aR2J3?oc=5",
-    "content_hash": "c9657b5df43cd830d66a8d5a134ced93fc2656afe096eeb4da43618cd34b07e6"
   }
 ]

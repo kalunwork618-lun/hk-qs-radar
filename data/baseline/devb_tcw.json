@@ -1,5 +1,13 @@
 [
   {
+    "ref_no": "DEVB TC(W) No. 10/2026",
+    "department": "DEVB",
+    "title": "Generalised Green Framework for the Planning of New Development Areas",
+    "publish_date": "2026-12-24",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1416/1/C-2026-10-1.pdf",
+    "content_hash": "72cbe67b5ac11c8f379565f309add7b32205d6fed3eda847a5730b5567739d1a"
+  },
+  {
     "ref_no": "DEVB TC(W) No. 11/2026",
     "department": "DEVB",
     "title": "Control of Client-Initiated Changes for Capital Works Projects",
@@ -22,6 +30,14 @@
     "publish_date": "2026-12-22",
     "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1413/1/C-2026-08-01.pdf",
     "content_hash": "460f2dbc8132d6122e3ab7cbb3875c9429477681cb0f616cd838bfc677aa6e78"
+  },
+  {
+    "ref_no": "DEVB TC(W) No. 07/2026",
+    "department": "DEVB",
+    "title": "Adoption of Off-site Prefabricated Steel Reinforcing Bar Products",
+    "publish_date": "2026-12-22",
+    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1415/1/C-2026-07-01.pdf",
+    "content_hash": "713a01faf7a1cf0d41f5896e3fd1827bd017627533350521fa2443ba08ccc445"
   },
   {
     "ref_no": "DEVB TC(W) No. 06/2026",
@@ -222,21 +238,5 @@
     "publish_date": "2020-09-21",
     "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/378/1/C-2020-13-01.pdf",
     "content_hash": "88981310ecc1992b1bb7737aeb81a356dff6da6d7c66472974b4ce8fa2031e73"
-  },
-  {
-    "ref_no": "DEVB TC(W) No. 09/2020",
-    "department": "DEVB",
-    "title": "Blue-Green Drainage Infrastructure",
-    "publish_date": "2020-07-03",
-    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/377/1/C-2020-09-01.pdf",
-    "content_hash": "613345819cbb0b8b21523cffba3c933b967de55fec5d1c7cb18fb8db0a043c87"
-  },
-  {
-    "ref_no": "DEVB TC(W) No. 06/2020",
-    "department": "DEVB",
-    "title": "Design Review and Implementation of Buildability Evaluation System for Public Engineering Works Projects",
-    "publish_date": "2020-04-27",
-    "original_url": "https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/376/1/C-2020-06-03.pdf",
-    "content_hash": "1e49a617524f8eba50a1506c8797308561a53d36b57c517adf97cf2471bdc086"
   }
 ]
